@@ -2,7 +2,7 @@
 
 use dioxus::prelude::*;
 
-use crate::data::Locale;
+use crate::data::{Lang, Locale};
 
 use super::icons::{Icon, IconName};
 use super::primitives::{ActionLink, ActionVariant};
@@ -16,13 +16,17 @@ pub fn Hero() -> Element {
     let site = locale.site;
     let devwp = locale.devwp;
     let ui = locale.ui;
+    let heading_leading = match locale.lang {
+        Lang::En => "leading-[0.98]",
+        Lang::Sv => "leading-[1.1]",
+    };
     rsx! {
         section { id: "top", class: "pb-20 pt-28 sm:pb-28 sm:pt-36",
             div { class: "mx-auto max-w-[1200px] px-6 sm:px-8 lg:px-12",
                 div { class: "grid gap-14 lg:grid-cols-[minmax(0,1.35fr)_minmax(17rem,0.65fr)] lg:gap-20",
                     div {
                         p { class: "text-sm text-muted", "{site.role}" }
-                        h1 { class: "mt-5 max-w-3xl font-display text-5xl font-normal leading-[0.98] tracking-tight text-balance text-ink sm:text-6xl lg:text-7xl",
+                        h1 { class: "mt-5 max-w-3xl font-display text-5xl font-normal {heading_leading} tracking-tight text-balance text-ink sm:text-6xl lg:text-7xl",
                             "{site.headline}"
                         }
                         p { class: "mt-7 max-w-xl text-base leading-relaxed text-muted sm:text-lg",
