@@ -1,0 +1,27 @@
+[application]
+public_dir = "public"
+
+[web.app]
+
+# HTML title tag content
+title = "Max Trewhitt | Developer tools and web systems"
+
+# wasm-bindgen emits exception-handling tags for JSPI wrappers. Enable them
+# for wasm-opt so release builds validate instead of failing.
+[web.wasm_opt]
+extra_features = ["--enable-exception-handling"]
+
+# include `assets` in web platform
+[web.resource]
+
+# Additional CSS style files
+style = []
+
+# Additional JavaScript files
+script = []
+
+[web.resource.dev]
+
+# Javascript code file
+# serve: [dev-server] only
+script = []

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Max Trewhitt monogram">
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="#0a0b0e" stroke="#262a33" stroke-width="2" />
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="#f97316" stroke-opacity="0.35" stroke-width="2" />
+  <path d="M17 43V21h5.2l9.8 14.4L41.8 21H47v22h-5.4V30.2L32.7 43.2h-1.4L22.4 30.2V43z" fill="#f97316" />
+</svg>

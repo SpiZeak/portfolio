@@ -1,0 +1,111 @@
+/* Base document styles for the editorial portfolio. Layout is handled by
+   Tailwind utilities; this file only owns global defaults and the dialog. */
+
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: optional;
+  src: url("/fonts/instrument-serif-regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: italic;
+  font-weight: 400;
+  font-display: optional;
+  src: url("/fonts/instrument-serif-italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: optional;
+  src: url("/fonts/inter-latin.woff2") format("woff2");
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: #11100e;
+  color: #f3ede3;
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: rgb(217 119 69 / 0.32);
+  color: #fff8ef;
+}
+
+:focus-visible {
+  outline: 2px solid #d97745;
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  border: 1px solid #d97745;
+  background-color: #181512;
+  color: #f3ede3;
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.85rem;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-200%);
+  transition: transform 150ms ease-out, opacity 150ms ease-out;
+}
+
+.skip-link:focus {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.project-dialog {
+  width: 100%;
+  max-width: min(42rem, calc(100vw - 2rem));
+  margin: auto;
+  padding: 0;
+  border: 1px solid #3a332b;
+  border-radius: 0;
+  background-color: #181512;
+  color: #f3ede3;
+  box-shadow: 0 24px 60px -24px rgb(0 0 0 / 0.85);
+}
+
+.project-dialog::backdrop {
+  background-color: rgb(8 7 6 / 0.78);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
+  }
+}

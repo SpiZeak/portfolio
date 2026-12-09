@@ -1,0 +1,92 @@
+//! Fixed navigation: wordmark, section anchors, GitHub link, mobile menu.
+
+use dioxus::prelude::*;
+
+use crate::data::{NAV_LINKS, SITE, UI};
+
+use super::icons::{Icon, IconName};
+
+/// Fixed top navigation shared by the whole page.
+#[component]
+pub fn Navbar() -> Element {
+    let mut menu_open = use_signal(|| false);
+
+    rsx! {
+        header {
+            class: "fixed inset-x-0 top-0 z-50 border-b border-hairline bg-void/95",
+            onkeydown: move |event| {
+                if menu_open() && event.key() == Key::Named(NamedKey::Escape) {
+                    menu_open.set(false);
+                }
+            },
+            nav {
+                class: "mx-auto flex h-[72px] max-w-[1200px] items-center justify-between px-6 sm:px-8 lg:px-12",
+                aria_label: "Primary",
+                a {
+                    href: "#top",
+                    class: "flex items-baseline gap-3",
+                    onclick: move |_| menu_open.set(false),
+                    span { class: "font-display text-xl leading-none text-ink", "{SITE.name}" }
+                    span { class: "hidden text-xs text-dim sm:inline", "{SITE.handle}" }
+                }
+                div { class: "hidden items-center gap-7 md:flex",
+                    for link in NAV_LINKS {
+                        a {
+                            key: "{link.href}",
+                            href: "{link.href}",
+                            class: "text-sm text-muted transition-colors duration-150 hover:text-ink",
+                            "{link.label}"
+                        }
+                    }
+                }
+                div { class: "flex items-center gap-4",
+                    a {
+                        href: "{SITE.github_url}",
+                        target: "_blank",
+                        rel: "noopener noreferrer",
+                        class: "hidden items-center gap-1.5 text-sm text-muted transition-colors duration-150 hover:text-ink md:inline-flex",
+                        span { "{SITE.github_cta}" }
+                        Icon { name: IconName::ArrowUpRight, size: 14 }
+                    }
+                    button {
+                        r#type: "button",
+                        class: "grid h-10 w-10 place-items-center text-ink md:hidden",
+                        aria_label: if menu_open() { UI.close_menu } else { UI.open_menu },
+                        aria_expanded: if menu_open() { "true" } else { "false" },
+                        aria_controls: "mobile-nav",
+                        onclick: move |_| menu_open.set(!menu_open()),
+                        Icon {
+                            name: if menu_open() { IconName::Close } else { IconName::Menu },
+                            size: 22
+                        }
+                    }
+                }
+            }
+            if menu_open() {
+                div {
+                    id: "mobile-nav",
+                    class: "border-t border-hairline bg-void px-6 pb-6 pt-2 md:hidden",
+                    nav { aria_label: "Mobile", class: "flex flex-col",
+                        for link in NAV_LINKS {
+                            a {
+                                key: "{link.href}",
+                                href: "{link.href}",
+                                class: "border-b border-hairline/70 py-3 text-sm text-muted transition-colors duration-150 hover:text-ink",
+                                onclick: move |_| menu_open.set(false),
+                                "{link.label}"
+                            }
+                        }
+                    }
+                    a {
+                        href: "{SITE.github_url}",
+                        target: "_blank",
+                        rel: "noopener noreferrer",
+                        class: "mt-5 inline-flex items-center gap-2 text-sm text-muted transition-colors duration-150 hover:text-ink",
+                        "{SITE.github_cta}"
+                        Icon { name: IconName::ArrowUpRight, size: 14 }
+                    }
+                }
+            }
+        }
+    }
+}

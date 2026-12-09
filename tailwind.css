@@ -1,0 +1,16 @@
+@import "tailwindcss";
+@source "./src";
+
+@theme {
+  --color-void: #11100e;
+  --color-panel: #181512;
+  --color-hairline: #3a332b;
+  --color-ink: #f3ede3;
+  --color-muted: #b6aa9c;
+  --color-dim: #8d8174;
+  --color-rust: #d97745;
+  --color-amber: #e6a36f;
+
+  --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}

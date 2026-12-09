@@ -1,0 +1,37 @@
+# Max Trewhitt
+
+A single-page portfolio for Max Trewhitt (SpiZeak). It covers DevWP, Elezta,
+Trewhitt, Osolo, selected engineering work, short technical notes, and contact
+links.
+
+The Trewhitt site is served in English at `trewhitt.au` and
+`max.trewhitt.au`, and in Swedish at `trewhitt.se` and `max.trewhitt.se`.
+`https://trewhitt.au` is the canonical URL for this build.
+
+## Run
+
+```bash
+dx serve
+```
+
+## Build
+
+```bash
+dx build --web --release
+```
+
+## Structure
+
+- `src/data.rs` - typed content, links, groups, work, notes, and stack data.
+- `src/components/` - page sections, shared primitives, and inline SVG icons.
+- `src/views/` - the single home view.
+- `assets/images/` - real DevWP screenshot and profile avatar.
+- `public/fonts/` - self-hosted Instrument Serif and Inter subsets.
+- `assets/styling/main.css` - global document defaults and the project dialog.
+- `tailwind.css` - Tailwind v4 input and theme tokens.
+
+## Assets
+
+- `assets/images/devwp-ui.webp` - screenshot from the DevWP repository.
+- `assets/images/spizeak-avatar.webp` - public GitHub profile avatar.
+- `public/fonts/` - Instrument Serif and Inter, served locally to avoid third-party font requests.

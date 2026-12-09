@@ -1,0 +1,65 @@
+//! Shared UI primitives: section headings and action links.
+
+use dioxus::prelude::*;
+
+use super::icons::{Icon, IconName};
+
+/// Plain section heading with a short intro.
+#[component]
+pub fn SectionHeader(title: String, intro: String) -> Element {
+    rsx! {
+        header { class: "max-w-2xl",
+            h2 { class: "font-display text-4xl font-normal leading-[1.05] tracking-tight text-balance text-ink sm:text-5xl",
+                "{title}"
+            }
+            p { class: "mt-5 max-w-xl text-base leading-relaxed text-muted", "{intro}" }
+        }
+    }
+}
+
+/// Visual weight for an action link.
+#[derive(Clone, Copy, PartialEq, Eq, Debug, Default)]
+pub enum ActionVariant {
+    Primary,
+    #[default]
+    Text,
+}
+
+/// Link styled as a primary action or an underlined text link. External links
+/// open in a new tab safely; internal hash links stay in the document.
+#[component]
+pub fn ActionLink(
+    label: String,
+    href: String,
+    #[props(default)] variant: ActionVariant,
+    #[props(default)] icon: Option<IconName>,
+    #[props(default)] class: String,
+) -> Element {
+    let external = href.starts_with("http://") || href.starts_with("https://");
+    let variant_class = match variant {
+        ActionVariant::Primary => "bg-rust px-5 py-3 text-void hover:bg-amber",
+        ActionVariant::Text => {
+            "text-ink underline decoration-hairline underline-offset-4 hover:decoration-rust"
+        }
+    };
+    let trailing = icon.unwrap_or(if external {
+        IconName::ArrowUpRight
+    } else {
+        IconName::ArrowRight
+    });
+
+    rsx! {
+        a {
+            href: "{href}",
+            class: "group inline-flex items-center gap-2 text-sm font-medium transition-colors duration-150 {variant_class} {class}",
+            target: external.then_some("_blank"),
+            rel: external.then_some("noopener noreferrer"),
+            span { "{label}" }
+            Icon {
+                name: trailing,
+                size: 15,
+                class: "transition-transform duration-150 group-hover:translate-x-0.5",
+            }
+        }
+    }
+}
