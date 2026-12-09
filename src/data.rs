@@ -39,13 +39,6 @@ pub struct Site {
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
-pub struct NowItem {
-    pub label: &'static str,
-    pub value: &'static str,
-    pub href: &'static str,
-}
-
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub struct Product {
     pub name: &'static str,
     pub description: &'static str,
@@ -209,34 +202,6 @@ pub const HERO_CTAS: &[Link] = &[
     Link {
         label: "Read the notes",
         href: "#notes",
-    },
-];
-
-pub const NOW_ITEMS: &[NowItem] = &[
-    NowItem {
-        label: "Shipping",
-        value: "DevWP v0.16.0, 34 releases",
-        href: "https://github.com/SpiZeak/DevWP/releases",
-    },
-    NowItem {
-        label: "Live",
-        value: "Spira Botanik, Gasjakten, Gyllene Koppen, Maxade Prints",
-        href: "#work",
-    },
-    NowItem {
-        label: "Clients",
-        value: "Fågelskyddsgruppen, Sveriges Tamfågelförening, Ninjatay",
-        href: "#work",
-    },
-    NowItem {
-        label: "Leading",
-        value: "Elezta",
-        href: "https://elezta.se",
-    },
-    NowItem {
-        label: "Upstream",
-        value: "rust-analyzer contributions",
-        href: "https://github.com/rust-lang/rust-analyzer",
     },
 ];
 

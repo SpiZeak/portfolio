@@ -1,8 +1,8 @@
-//! Hero: first-person introduction, portrait, and a short "Now" list.
+//! Hero: first-person introduction, portrait, and current shipping status.
 
 use dioxus::prelude::*;
 
-use crate::data::{HERO_CTAS, NOW_ITEMS, SITE};
+use crate::data::{DEVWP, HERO_CTAS, SITE};
 
 use super::icons::{Icon, IconName};
 use super::primitives::{ActionLink, ActionVariant};
@@ -37,45 +37,44 @@ pub fn Hero() -> Element {
                     }
 
                     aside { class: "lg:pt-1",
-                        figure {
-                            img {
-                                src: AVATAR,
-                                alt: SITE.name,
-                                width: 320,
-                                height: 320,
-                                class: "h-28 w-28 rounded-full object-cover sm:h-32 sm:w-32",
+                        div { class: "grid gap-3 sm:grid-cols-[20rem_minmax(0,1fr)] sm:items-start sm:gap-8 lg:block lg:max-w-[20rem]",
+                            figure { class: "max-w-[20rem]",
+                                img {
+                                    src: AVATAR,
+                                    alt: SITE.name,
+                                    width: 320,
+                                    height: 320,
+                                    class: "aspect-square w-full border border-hairline object-cover grayscale transition-[filter] duration-500 hover:grayscale-0",
+                                }
+                                figcaption { class: "mt-4 flex items-baseline justify-between gap-4 border-t border-hairline pt-3",
+                                    span { class: "text-sm text-ink", "{SITE.name}" }
+                                    span { class: "text-xs text-dim", "{SITE.handle}" }
+                                }
                             }
-                            figcaption { class: "mt-4 max-w-xs text-sm leading-relaxed text-muted",
-                                "Most days: Rust, Docker, and a terminal."
-                            }
-                        }
 
-                        div { class: "mt-10 border-t border-hairline pt-6",
-                            h2 { class: "font-display text-2xl text-ink", "Now" }
-                            ul {
-                                for item in NOW_ITEMS {
-                                    li { key: "{item.href}", class: "border-b border-hairline/70 last:border-0",
-                                        a {
-                                            href: "{item.href}",
-                                            target: "_blank",
-                                            rel: "noopener noreferrer",
-                                            class: "group flex items-baseline justify-between gap-4 py-3",
-                                            span { class: "min-w-0",
-                                                span { class: "block text-xs text-dim", "{item.label}" }
-                                                span { class: "mt-0.5 block text-sm text-ink transition-colors duration-150 group-hover:text-rust",
-                                                    "{item.value}"
-                                                }
+                            div { class: "sm:flex sm:h-80 sm:flex-col sm:justify-center sm:gap-6 lg:block lg:h-auto",
+                                p { class: "text-sm leading-relaxed text-muted lg:mt-3",
+                                    "Most days: Rust, Docker, and a terminal."
+                                }
+
+                                a {
+                                    href: DEVWP.releases_url,
+                                    target: "_blank",
+                                    rel: "noopener noreferrer",
+                                    class: "group mt-3 flex items-center justify-between gap-4 border-t border-hairline pt-4 sm:mt-0 lg:mt-6",
+                                    span { class: "flex items-center gap-2.5",
+                                        span { class: "h-1.5 w-1.5 shrink-0 rounded-full bg-rust" }
+                                        span {
+                                            span { class: "block text-sm text-muted transition-colors duration-150 group-hover:text-ink",
+                                                "Shipping DevWP"
                                             }
-                                            Icon {
-                                                name: if item.href.starts_with('#') {
-                                                    IconName::ArrowRight
-                                                } else {
-                                                    IconName::ArrowUpRight
-                                                },
-                                                size: 14,
-                                                class: "text-dim transition-colors duration-150 group-hover:text-rust",
-                                            }
+                                            span { class: "mt-1 block text-xs text-dim", "{DEVWP.release_line}" }
                                         }
+                                    }
+                                    Icon {
+                                        name: IconName::ArrowUpRight,
+                                        size: 15,
+                                        class: "shrink-0 text-dim transition-colors duration-150 group-hover:text-rust",
                                     }
                                 }
                             }
