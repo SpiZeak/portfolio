@@ -36,5 +36,5 @@ dx build --web --release
 
 - `assets/images/devwp-sites.webp` - DevWP sites list screenshot.
 - `assets/images/devwp-site-detail.webp` - DevWP site detail screenshot.
-- `assets/images/spizeak-avatar.webp` - public GitHub profile avatar.
+- `assets/images/spizeak-avatar.avif` - high-resolution portrait avatar.
 - `public/fonts/` - Instrument Serif and Inter, served locally to avoid third-party font requests.

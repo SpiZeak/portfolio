@@ -7,7 +7,7 @@ use crate::data::{DEVWP, HERO_CTAS, SITE};
 use super::icons::{Icon, IconName};
 use super::primitives::{ActionLink, ActionVariant};
 
-const AVATAR: Asset = asset!("/assets/images/spizeak-avatar.webp");
+const AVATAR: Asset = asset!("/assets/images/spizeak-avatar.avif");
 
 /// Landing hero. Owns the single `h1` on the page.
 #[component]
@@ -44,7 +44,7 @@ pub fn Hero() -> Element {
                                     alt: SITE.name,
                                     width: 320,
                                     height: 320,
-                                    class: "aspect-square w-full border border-hairline object-cover grayscale transition-[filter] duration-500 hover:grayscale-0",
+                                    class: "aspect-square w-full border border-hairline object-cover grayscale-[40%] transition-[filter] duration-500 hover:grayscale-0",
                                 }
                                 figcaption { class: "mt-4 flex items-baseline justify-between gap-4 border-t border-hairline pt-3",
                                     span { class: "text-sm text-ink", "{SITE.name}" }
