@@ -3,11 +3,12 @@
 use dioxus::prelude::*;
 
 use super::primitives::SectionHeader;
-use crate::data::{NOTES, NOTES_SECTION};
+use crate::data::Locale;
 
 /// Notes section for engineering decisions and tradeoffs.
 #[component]
 pub fn NotesSection() -> Element {
+    let locale = use_context::<Locale>();
     rsx! {
         section {
             id: "notes",
@@ -15,12 +16,12 @@ pub fn NotesSection() -> Element {
             div { class: "mx-auto max-w-[1200px] px-6 sm:px-8 lg:px-12",
                 div { class: "grid gap-12 lg:grid-cols-[0.36fr_0.64fr] lg:gap-16",
                     SectionHeader {
-                        title: NOTES_SECTION.title.to_string(),
-                        intro: NOTES_SECTION.intro.to_string(),
+                        title: locale.notes_section.title.to_string(),
+                        intro: locale.notes_section.intro.to_string(),
                     }
 
                     div { class: "border-y border-hairline",
-                        for note in NOTES {
+                        for note in locale.notes {
                             article {
                                 key: "{note.title}",
                                 class: "border-b border-hairline py-8 last:border-0",

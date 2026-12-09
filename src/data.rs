@@ -4,6 +4,30 @@
 //! presentational. Every field is static: no runtime allocation is required to
 //! render the page.
 
+/// The language a page is rendered in. Drives both content selection and
+/// document metadata.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Lang {
+    En,
+    Sv,
+}
+
+impl Lang {
+    pub const fn other(self) -> Self {
+        match self {
+            Self::En => Self::Sv,
+            Self::Sv => Self::En,
+        }
+    }
+
+    pub const fn query_value(self) -> &'static str {
+        match self {
+            Self::En => "en",
+            Self::Sv => "se",
+        }
+    }
+}
+
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub struct Link {
     pub label: &'static str,
@@ -90,14 +114,24 @@ impl ProjectCategory {
         Self::OpenSource,
     ];
 
-    pub const fn label(self) -> &'static str {
-        match self {
-            Self::All => "All",
-            Self::RustSystems => "Rust & systems",
-            Self::WebTooling => "Web & tooling",
-            Self::Sites => "Live sites",
-            Self::ClientWork => "Client work",
-            Self::OpenSource => "Open source",
+    pub const fn label(self, lang: Lang) -> &'static str {
+        match lang {
+            Lang::En => match self {
+                Self::All => "All",
+                Self::RustSystems => "Rust & systems",
+                Self::WebTooling => "Web & tooling",
+                Self::Sites => "Live sites",
+                Self::ClientWork => "Client work",
+                Self::OpenSource => "Open source",
+            },
+            Lang::Sv => match self {
+                Self::All => "Alla",
+                Self::RustSystems => "Rust & system",
+                Self::WebTooling => "Webb & verktyg",
+                Self::Sites => "Aktiva sajter",
+                Self::ClientWork => "Kundarbete",
+                Self::OpenSource => "Öppen källkod",
+            },
         }
     }
 
@@ -147,6 +181,19 @@ pub struct UiCopy {
     pub highlights: &'static str,
     pub links: &'static str,
     pub filter_label: &'static str,
+    pub what_it_is: &'static str,
+    pub what_it_handles: &'static str,
+    pub migration_heading: &'static str,
+    pub source: &'static str,
+    pub releases: &'static str,
+    pub source_on_github: &'static str,
+    pub daily_summary: &'static str,
+    pub shipping_devwp: &'static str,
+    pub devwp_screenshots: &'static str,
+    pub previous_screenshot: &'static str,
+    pub next_screenshot: &'static str,
+    pub primary_nav: &'static str,
+    pub mobile_nav: &'static str,
 }
 
 pub const SITE: Site = Site {
@@ -702,4 +749,61 @@ pub const UI: UiCopy = UiCopy {
     highlights: "Details",
     links: "Links",
     filter_label: "Filter work",
+    what_it_is: "What it is",
+    what_it_handles: "What it handles",
+    migration_heading: "A note on the migration",
+    source: "Source",
+    releases: "Releases",
+    source_on_github: "Source on GitHub",
+    daily_summary: "Most days: Rust, Docker, and a terminal.",
+    shipping_devwp: "Shipping DevWP",
+    devwp_screenshots: "DevWP screenshots",
+    previous_screenshot: "Previous DevWP screenshot",
+    next_screenshot: "Next DevWP screenshot",
+    primary_nav: "Primary",
+    mobile_nav: "Mobile",
+};
+
+/// Every localized string and content collection the page renders. The two
+/// builds share one component tree and select a `Locale` at startup.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub struct Locale {
+    pub lang: Lang,
+    pub site: &'static Site,
+    pub nav_links: &'static [NavLink],
+    pub hero_ctas: &'static [Link],
+    pub devwp_section: &'static SectionCopy,
+    pub devwp: &'static Product,
+    pub notes: &'static [Note],
+    pub notes_section: &'static SectionCopy,
+    pub groups_section: &'static SectionCopy,
+    pub groups: &'static [Group],
+    pub projects_section: &'static SectionCopy,
+    pub projects: &'static [Project],
+    pub stack_section: &'static SectionCopy,
+    pub stack_groups: &'static [StackGroup],
+    pub connect_section: &'static SectionCopy,
+    pub connect_links: &'static [ConnectLink],
+    pub ui: &'static UiCopy,
+}
+
+/// English content, served at `trewhitt.au`.
+pub const EN: Locale = Locale {
+    lang: Lang::En,
+    site: &SITE,
+    nav_links: NAV_LINKS,
+    hero_ctas: HERO_CTAS,
+    devwp_section: &DEVWP_SECTION,
+    devwp: &DEVWP,
+    notes: NOTES,
+    notes_section: &NOTES_SECTION,
+    groups_section: &GROUPS_SECTION,
+    groups: GROUPS,
+    projects_section: &PROJECTS_SECTION,
+    projects: PROJECTS,
+    stack_section: &STACK_SECTION,
+    stack_groups: STACK_GROUPS,
+    connect_section: &CONNECT_SECTION,
+    connect_links: CONNECT_LINKS,
+    ui: &UI,
 };

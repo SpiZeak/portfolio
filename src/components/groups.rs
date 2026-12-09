@@ -4,24 +4,25 @@ use dioxus::prelude::*;
 
 use super::icons::{Icon, IconName};
 use super::primitives::SectionHeader;
-use crate::data::{GROUPS, GROUPS_SECTION};
+use crate::data::Locale;
 
 /// Groups section, intentionally text-first rather than three equal cards.
 #[component]
 pub fn GroupsSection() -> Element {
+    let locale = use_context::<Locale>();
     rsx! {
         section {
-            id: "{GROUPS_SECTION.id}",
+            id: "{locale.groups_section.id}",
             class: "scroll-mt-24 border-t border-hairline py-20 sm:py-28",
             div { class: "mx-auto max-w-[1200px] px-6 sm:px-8 lg:px-12",
                 div { class: "grid gap-12 lg:grid-cols-[0.36fr_0.64fr] lg:gap-16",
                     SectionHeader {
-                        title: GROUPS_SECTION.title.to_string(),
-                        intro: GROUPS_SECTION.intro.to_string(),
+                        title: locale.groups_section.title.to_string(),
+                        intro: locale.groups_section.intro.to_string(),
                     }
 
                     div { class: "border-y border-hairline",
-                        for group in GROUPS {
+                        for group in locale.groups {
                             article {
                                 key: "{group.name}",
                                 class: "grid gap-3 border-b border-hairline py-8 last:border-0 sm:grid-cols-[0.3fr_0.7fr] sm:gap-6",

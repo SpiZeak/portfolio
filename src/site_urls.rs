@@ -5,38 +5,16 @@
 //! parameter on one dev-server origin: `?lang=en` or `?lang=se`.
 
 use crate::data::{
-    ALTERNATE_DOMAIN, ALTERNATE_LABEL, ALTERNATE_LANGUAGE, ALTERNATE_OG_LOCALE, ALTERNATE_URL,
-    LANGUAGE, LANGUAGE_LABEL, OG_LOCALE, SITE, SITE_DOMAIN,
+    Lang, ALTERNATE_DOMAIN, ALTERNATE_LABEL, ALTERNATE_LANGUAGE, ALTERNATE_OG_LOCALE,
+    ALTERNATE_URL, LANGUAGE, LANGUAGE_LABEL, OG_LOCALE, SITE, SITE_DOMAIN,
 };
-
-/// Which side of the language pair the current host represents.
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
-enum Language {
-    English,
-    Swedish,
-}
-
-impl Language {
-    const fn other(self) -> Self {
-        match self {
-            Self::English => Self::Swedish,
-            Self::Swedish => Self::English,
-        }
-    }
-
-    const fn query_value(self) -> &'static str {
-        match self {
-            Self::English => "en",
-            Self::Swedish => "se",
-        }
-    }
-}
 
 /// Canonical and alternate URLs plus the language metadata for this host.
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub struct SiteUrls {
     pub canonical: String,
     pub alternate: String,
+    pub lang: Lang,
     pub language: &'static str,
     pub og_locale: &'static str,
     pub alternate_language: &'static str,
@@ -49,7 +27,7 @@ pub struct SiteUrls {
 pub fn resolve() -> SiteUrls {
     match browser_location() {
         Some(location) => location.resolve(),
-        None => production(Language::English),
+        None => production(Lang::En),
     }
 }
 
@@ -64,7 +42,7 @@ struct BrowserLocation {
 impl BrowserLocation {
     fn resolve(&self) -> SiteUrls {
         if is_local(&self.hostname) {
-            let language = self.query_language().unwrap_or(Language::English);
+            let language = self.query_language().unwrap_or(Lang::En);
             language_site(
                 language,
                 self.local_url(language),
@@ -73,26 +51,26 @@ impl BrowserLocation {
         } else {
             match language_from_host(&self.hostname) {
                 Some(language) => production(language),
-                None => production(Language::English),
+                None => production(Lang::En),
             }
         }
     }
 
-    fn query_language(&self) -> Option<Language> {
+    fn query_language(&self) -> Option<Lang> {
         self.search.strip_prefix('?')?.split('&').find_map(|pair| {
             let (key, value) = pair.split_once('=')?;
             if key != "lang" {
                 return None;
             }
             match value {
-                "en" => Some(Language::English),
-                "se" | "sv" => Some(Language::Swedish),
+                "en" => Some(Lang::En),
+                "se" | "sv" => Some(Lang::Sv),
                 _ => None,
             }
         })
     }
 
-    fn local_url(&self, language: Language) -> String {
+    fn local_url(&self, language: Lang) -> String {
         let path = if self.pathname.is_empty() {
             "/"
         } else {
@@ -114,28 +92,30 @@ impl BrowserLocation {
     }
 }
 
-fn production(language: Language) -> SiteUrls {
+fn production(language: Lang) -> SiteUrls {
     let (canonical, alternate) = match language {
-        Language::English => (SITE.website_url.to_string(), ALTERNATE_URL.to_string()),
-        Language::Swedish => (ALTERNATE_URL.to_string(), SITE.website_url.to_string()),
+        Lang::En => (SITE.website_url.to_string(), ALTERNATE_URL.to_string()),
+        Lang::Sv => (ALTERNATE_URL.to_string(), SITE.website_url.to_string()),
     };
     language_site(language, canonical, alternate)
 }
 
-fn language_site(language: Language, canonical: String, alternate: String) -> SiteUrls {
+fn language_site(language: Lang, canonical: String, alternate: String) -> SiteUrls {
     match language {
-        Language::English => SiteUrls {
+        Lang::En => SiteUrls {
             canonical,
             alternate,
+            lang: Lang::En,
             language: LANGUAGE,
             og_locale: OG_LOCALE,
             alternate_language: ALTERNATE_LANGUAGE,
             alternate_og_locale: ALTERNATE_OG_LOCALE,
             alternate_label: ALTERNATE_LABEL,
         },
-        Language::Swedish => SiteUrls {
+        Lang::Sv => SiteUrls {
             canonical,
             alternate,
+            lang: Lang::Sv,
             language: ALTERNATE_LANGUAGE,
             og_locale: ALTERNATE_OG_LOCALE,
             alternate_language: LANGUAGE,
@@ -145,11 +125,11 @@ fn language_site(language: Language, canonical: String, alternate: String) -> Si
     }
 }
 
-fn language_from_host(hostname: &str) -> Option<Language> {
+fn language_from_host(hostname: &str) -> Option<Lang> {
     if domain_prefix(hostname, SITE_DOMAIN).is_some() {
-        Some(Language::English)
+        Some(Lang::En)
     } else if domain_prefix(hostname, ALTERNATE_DOMAIN).is_some() {
-        Some(Language::Swedish)
+        Some(Lang::Sv)
     } else {
         None
     }
@@ -201,16 +181,10 @@ mod tests {
 
     #[test]
     fn production_domains_pick_their_language() {
-        assert_eq!(language_from_host("trewhitt.au"), Some(Language::English));
-        assert_eq!(
-            language_from_host("max.trewhitt.au"),
-            Some(Language::English)
-        );
-        assert_eq!(language_from_host("trewhitt.se"), Some(Language::Swedish));
-        assert_eq!(
-            language_from_host("max.trewhitt.se"),
-            Some(Language::Swedish)
-        );
+        assert_eq!(language_from_host("trewhitt.au"), Some(Lang::En));
+        assert_eq!(language_from_host("max.trewhitt.au"), Some(Lang::En));
+        assert_eq!(language_from_host("trewhitt.se"), Some(Lang::Sv));
+        assert_eq!(language_from_host("max.trewhitt.se"), Some(Lang::Sv));
         assert_eq!(language_from_host("notreallytrewhitt.au"), None);
     }
 
@@ -219,15 +193,15 @@ mod tests {
         assert_eq!(local("localhost", "").query_language(), None);
         assert_eq!(
             local("localhost", "?lang=en").query_language(),
-            Some(Language::English)
+            Some(Lang::En)
         );
         assert_eq!(
             local("localhost", "?lang=se").query_language(),
-            Some(Language::Swedish)
+            Some(Lang::Sv)
         );
         assert_eq!(
             local("localhost", "?lang=sv").query_language(),
-            Some(Language::Swedish)
+            Some(Lang::Sv)
         );
     }
 
@@ -235,6 +209,7 @@ mod tests {
     fn local_urls_keep_the_current_origin() {
         let english = local("localhost", "?lang=se");
         let urls = english.resolve();
+        assert_eq!(urls.lang, Lang::Sv);
         assert_eq!(urls.language, ALTERNATE_LANGUAGE);
         assert_eq!(urls.canonical, "http://localhost:8080/?lang=se");
         assert_eq!(urls.alternate, "http://localhost:8080/?lang=en");
@@ -244,6 +219,7 @@ mod tests {
     #[test]
     fn loopback_defaults_to_english() {
         let urls = local("127.0.0.1", "").resolve();
+        assert_eq!(urls.lang, Lang::En);
         assert_eq!(urls.language, LANGUAGE);
         assert_eq!(urls.canonical, "http://127.0.0.1:8080/?lang=en");
         assert_eq!(urls.alternate, "http://127.0.0.1:8080/?lang=se");

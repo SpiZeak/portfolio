@@ -2,7 +2,7 @@
 
 use dioxus::prelude::*;
 
-use crate::data::{DEVWP, HERO_CTAS, SITE};
+use crate::data::Locale;
 
 use super::icons::{Icon, IconName};
 use super::primitives::{ActionLink, ActionVariant};
@@ -12,20 +12,24 @@ const AVATAR: Asset = asset!("/assets/images/spizeak-avatar.avif");
 /// Landing hero. Owns the single `h1` on the page.
 #[component]
 pub fn Hero() -> Element {
+    let locale = use_context::<Locale>();
+    let site = locale.site;
+    let devwp = locale.devwp;
+    let ui = locale.ui;
     rsx! {
         section { id: "top", class: "pb-20 pt-28 sm:pb-28 sm:pt-36",
             div { class: "mx-auto max-w-[1200px] px-6 sm:px-8 lg:px-12",
                 div { class: "grid gap-14 lg:grid-cols-[minmax(0,1.35fr)_minmax(17rem,0.65fr)] lg:gap-20",
                     div {
-                        p { class: "text-sm text-muted", "{SITE.role}" }
+                        p { class: "text-sm text-muted", "{site.role}" }
                         h1 { class: "mt-5 max-w-3xl font-display text-5xl font-normal leading-[0.98] tracking-tight text-balance text-ink sm:text-6xl lg:text-7xl",
-                            "{SITE.headline}"
+                            "{site.headline}"
                         }
                         p { class: "mt-7 max-w-xl text-base leading-relaxed text-muted sm:text-lg",
-                            "{SITE.subheadline}"
+                            "{site.subheadline}"
                         }
                         div { class: "mt-8 flex flex-wrap items-center gap-x-6 gap-y-3",
-                            for (index, cta) in HERO_CTAS.iter().enumerate() {
+                            for (index, cta) in locale.hero_ctas.iter().enumerate() {
                                 ActionLink {
                                     key: "{cta.href}",
                                     label: cta.label.to_string(),
@@ -41,24 +45,24 @@ pub fn Hero() -> Element {
                             figure { class: "max-w-[20rem]",
                                 img {
                                     src: AVATAR,
-                                    alt: SITE.name,
+                                    alt: site.name,
                                     width: 320,
                                     height: 320,
                                     class: "aspect-square w-full border border-hairline object-cover grayscale-[40%] transition-[filter] duration-500 hover:grayscale-0",
                                 }
                                 figcaption { class: "mt-4 flex items-baseline justify-between gap-4 border-t border-hairline pt-3",
-                                    span { class: "text-sm text-ink", "{SITE.name}" }
-                                    span { class: "text-xs text-dim", "{SITE.handle}" }
+                                    span { class: "text-sm text-ink", "{site.name}" }
+                                    span { class: "text-xs text-dim", "{site.handle}" }
                                 }
                             }
 
                             div { class: "sm:flex sm:h-80 sm:flex-col sm:justify-center sm:gap-6 lg:block lg:h-auto",
                                 p { class: "text-sm leading-relaxed text-muted lg:mt-3",
-                                    "Most days: Rust, Docker, and a terminal."
+                                    "{ui.daily_summary}"
                                 }
 
                                 a {
-                                    href: DEVWP.releases_url,
+                                    href: devwp.releases_url,
                                     target: "_blank",
                                     rel: "noopener noreferrer",
                                     class: "group mt-3 flex items-center justify-between gap-4 border-t border-hairline pt-4 sm:mt-0 lg:mt-6",
@@ -66,9 +70,9 @@ pub fn Hero() -> Element {
                                         span { class: "h-1.5 w-1.5 shrink-0 rounded-full bg-rust" }
                                         span {
                                             span { class: "block text-sm text-muted transition-colors duration-150 group-hover:text-ink",
-                                                "Shipping DevWP"
+                                                "{ui.shipping_devwp}"
                                             }
-                                            span { class: "mt-1 block text-xs text-dim", "{DEVWP.release_line}" }
+                                            span { class: "mt-1 block text-xs text-dim", "{devwp.release_line}" }
                                         }
                                     }
                                     Icon {

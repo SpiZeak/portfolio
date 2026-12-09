@@ -2,7 +2,7 @@
 
 use dioxus::prelude::*;
 
-use crate::data::{NAV_LINKS, SITE, UI};
+use crate::data::Locale;
 
 use super::icons::{Icon, IconName};
 
@@ -13,6 +13,9 @@ pub fn Navbar(
     alternate_label: String,
     alternate_language: String,
 ) -> Element {
+    let locale = use_context::<Locale>();
+    let site = locale.site;
+    let ui = locale.ui;
     let mut menu_open = use_signal(|| false);
     let alternate_icon = if alternate_language.starts_with("sv") {
         IconName::FlagSweden
@@ -30,16 +33,16 @@ pub fn Navbar(
             },
             nav {
                 class: "mx-auto flex h-[72px] max-w-[1200px] items-center justify-between px-6 sm:px-8 lg:px-12",
-                aria_label: "Primary",
+                aria_label: ui.primary_nav,
                 a {
                     href: "#top",
                     class: "flex items-baseline gap-3",
                     onclick: move |_| menu_open.set(false),
-                    span { class: "font-display text-xl leading-none text-ink", "{SITE.name}" }
-                    span { class: "hidden text-xs text-dim sm:inline", "{SITE.handle}" }
+                    span { class: "font-display text-xl leading-none text-ink", "{site.name}" }
+                    span { class: "hidden text-xs text-dim sm:inline", "{site.handle}" }
                 }
                 div { class: "hidden items-center gap-7 md:flex",
-                    for link in NAV_LINKS {
+                    for link in locale.nav_links {
                         a {
                             key: "{link.href}",
                             href: "{link.href}",
@@ -58,17 +61,17 @@ pub fn Navbar(
                         "{alternate_label}"
                     }
                     a {
-                        href: "{SITE.github_url}",
+                        href: "{site.github_url}",
                         target: "_blank",
                         rel: "noopener noreferrer",
                         class: "hidden items-center gap-1.5 text-sm text-muted transition-colors duration-150 hover:text-ink md:inline-flex",
-                        span { "{SITE.github_cta}" }
+                        span { "{site.github_cta}" }
                         Icon { name: IconName::ArrowUpRight, size: 14 }
                     }
                     button {
                         r#type: "button",
                         class: "grid h-10 w-10 place-items-center text-ink md:hidden",
-                        aria_label: if menu_open() { UI.close_menu } else { UI.open_menu },
+                        aria_label: if menu_open() { ui.close_menu } else { ui.open_menu },
                         aria_expanded: if menu_open() { "true" } else { "false" },
                         aria_controls: "mobile-nav",
                         onclick: move |_| menu_open.set(!menu_open()),
@@ -83,8 +86,8 @@ pub fn Navbar(
                 div {
                     id: "mobile-nav",
                     class: "border-t border-hairline bg-void px-6 pb-6 pt-2 md:hidden",
-                    nav { aria_label: "Mobile", class: "flex flex-col",
-                        for link in NAV_LINKS {
+                    nav { aria_label: ui.mobile_nav, class: "flex flex-col",
+                        for link in locale.nav_links {
                             a {
                                 key: "{link.href}",
                                 href: "{link.href}",
@@ -95,11 +98,11 @@ pub fn Navbar(
                         }
                     }
                     a {
-                        href: "{SITE.github_url}",
+                        href: "{site.github_url}",
                         target: "_blank",
                         rel: "noopener noreferrer",
                         class: "mt-5 inline-flex items-center gap-2 text-sm text-muted transition-colors duration-150 hover:text-ink",
-                        "{SITE.github_cta}"
+                        "{site.github_cta}"
                         Icon { name: IconName::ArrowUpRight, size: 14 }
                     }
                 }

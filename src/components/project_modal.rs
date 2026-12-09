@@ -6,7 +6,7 @@ use dioxus::prelude::*;
 
 use super::icons::{Icon, IconName};
 use super::primitives::{ActionLink, ActionVariant};
-use crate::data::{Project, UI};
+use crate::data::{Locale, Project};
 
 /// Dialog element id used by the tiny open call and `aria-labelledby`.
 const DIALOG_ID: &str = "project-dialog";
@@ -22,6 +22,7 @@ fn close_modal(slug: &'static str, on_close: EventHandler<()>) {
 
 #[component]
 pub fn ProjectModal(project: Project, on_close: EventHandler<()>) -> Element {
+    let ui = use_context::<Locale>().ui;
     use_effect(|| {
         let script = format!(
             "(() => {{ \
@@ -60,7 +61,7 @@ pub fn ProjectModal(project: Project, on_close: EventHandler<()>) -> Element {
                     button {
                         r#type: "button",
                         class: "shrink-0 border border-hairline p-2 text-muted transition-colors duration-150 hover:border-rust hover:text-ink",
-                        aria_label: UI.close_dialog,
+                        aria_label: ui.close_dialog,
                         autofocus: true,
                         onclick: move |_| close_modal(project.slug, on_close),
                         Icon { name: IconName::Close, size: 18 }
@@ -78,15 +79,15 @@ pub fn ProjectModal(project: Project, on_close: EventHandler<()>) -> Element {
 
                 div { class: "mt-8 space-y-7",
                     div {
-                        h4 { class: "font-display text-xl text-ink", "{UI.problem}" }
+                        h4 { class: "font-display text-xl text-ink", "{ui.problem}" }
                         p { class: "mt-2 text-sm leading-relaxed text-ink/80", "{project.problem}" }
                     }
                     div {
-                        h4 { class: "font-display text-xl text-ink", "{UI.solution}" }
+                        h4 { class: "font-display text-xl text-ink", "{ui.solution}" }
                         p { class: "mt-2 text-sm leading-relaxed text-ink/80", "{project.solution}" }
                     }
                     div {
-                        h4 { class: "font-display text-xl text-ink", "{UI.highlights}" }
+                        h4 { class: "font-display text-xl text-ink", "{ui.highlights}" }
                         ul { class: "mt-2 space-y-2",
                             for highlight in project.highlights {
                                 li { key: "{highlight}", class: "flex items-start gap-2 text-sm leading-relaxed text-ink/80",
@@ -97,7 +98,7 @@ pub fn ProjectModal(project: Project, on_close: EventHandler<()>) -> Element {
                         }
                     }
                     div {
-                        h4 { class: "font-display text-xl text-ink", "{UI.links}" }
+                        h4 { class: "font-display text-xl text-ink", "{ui.links}" }
                         div { class: "mt-3 flex flex-wrap gap-x-6 gap-y-3",
                             for link in project.links {
                                 ActionLink {

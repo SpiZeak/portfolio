@@ -4,11 +4,14 @@ use dioxus::prelude::*;
 
 use super::icons::{Icon, IconName};
 use super::primitives::SectionHeader;
-use crate::data::{CONNECT_LINKS, CONNECT_SECTION, SITE};
+use crate::data::Locale;
 
 /// Contact section and site footer.
 #[component]
 pub fn Footer() -> Element {
+    let locale = use_context::<Locale>();
+    let site = locale.site;
+    let ui = locale.ui;
     rsx! {
         footer {
             id: "contact",
@@ -16,12 +19,12 @@ pub fn Footer() -> Element {
             div { class: "mx-auto max-w-[1200px] px-6 py-20 sm:px-8 sm:py-28 lg:px-12",
                 div { class: "grid gap-12 lg:grid-cols-[0.36fr_0.64fr] lg:gap-16",
                     SectionHeader {
-                        title: CONNECT_SECTION.title.to_string(),
-                        intro: CONNECT_SECTION.intro.to_string(),
+                        title: locale.connect_section.title.to_string(),
+                        intro: locale.connect_section.intro.to_string(),
                     }
 
                     div { class: "border-y border-hairline",
-                        for link in CONNECT_LINKS {
+                        for link in locale.connect_links {
                             a {
                                 key: "{link.label}",
                                 href: "{link.href}",
@@ -49,18 +52,18 @@ pub fn Footer() -> Element {
 
                 div { class: "mt-16 border-t border-hairline pt-8",
                     div { class: "flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between",
-                        p { class: "text-sm text-muted", "{SITE.footer_note}" }
+                        p { class: "text-sm text-muted", "{site.footer_note}" }
                         a {
-                            href: "{SITE.github_url}",
+                            href: "{site.github_url}",
                             target: "_blank",
                             rel: "noopener noreferrer",
                             class: "text-sm text-muted underline decoration-hairline underline-offset-4 transition-colors duration-150 hover:text-ink hover:decoration-rust",
-                            "Source on GitHub"
+                            "{ui.source_on_github}"
                         }
                     }
                     blockquote { class: "mt-8 max-w-2xl",
-                        p { class: "font-display text-xl italic leading-snug text-ink", "“{SITE.motto}”" }
-                        cite { class: "mt-2 block text-sm not-italic text-dim", "{SITE.motto_author}" }
+                        p { class: "font-display text-xl italic leading-snug text-ink", "“{site.motto}”" }
+                        cite { class: "mt-2 block text-sm not-italic text-dim", "{site.motto_author}" }
                     }
                 }
             }

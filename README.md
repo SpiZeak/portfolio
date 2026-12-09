@@ -32,7 +32,9 @@ dx build --web --release
 
 ## Structure
 
-- `src/data.rs` - typed content, links, groups, live sites, client work, notes, and stack data.
+- `src/data.rs` - typed content contract, English copy, and the `Locale` type.
+- `src/data_sv/` - Swedish copy for `trewhitt.se`; `content.rs` covers page
+  chrome and sections, `projects.rs` covers selected work.
 - `src/components/` - page sections, shared primitives, and inline SVG icons.
 - `src/views/` - the single home view.
 - `assets/images/` - real DevWP screenshots and profile avatar.

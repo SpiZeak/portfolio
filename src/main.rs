@@ -7,11 +7,13 @@ use dioxus::prelude::*;
 
 mod components;
 mod data;
+mod data_sv;
 mod site_urls;
 mod views;
 
 use components::{Footer, Navbar};
-use data::{SITE, UI};
+use data::{Lang, EN};
+use data_sv::SV;
 use site_urls::SiteUrls;
 use views::Home;
 
@@ -28,23 +30,37 @@ fn main() {
 /// Root document: head metadata, skip link, navbar, home view, footer.
 #[component]
 fn App() -> Element {
-    let og_title = format!("{} | {}", SITE.name, SITE.role);
     let SiteUrls {
         canonical,
         alternate,
+        lang,
         language,
         og_locale,
         alternate_language,
         alternate_og_locale,
         alternate_label,
     } = site_urls::resolve();
+    let locale = match lang {
+        Lang::En => EN,
+        Lang::Sv => SV,
+    };
+    use_context_provider(|| locale);
+
+    let site = locale.site;
+    let ui = locale.ui;
+    let og_title = format!("{} | {}", site.name, site.role);
+
+    use_effect(move || {
+        let _ = document::eval(&format!("document.documentElement.lang = '{language}'"));
+    });
 
     rsx! {
+        document::Title { "{og_title}" }
         document::Meta { charset: "utf-8" }
-        document::Meta { name: "description", content: SITE.subheadline }
+        document::Meta { name: "description", content: site.subheadline }
         document::Meta { name: "theme-color", content: THEME_COLOR }
         document::Meta { property: "og:title", content: og_title }
-        document::Meta { property: "og:description", content: SITE.subheadline }
+        document::Meta { property: "og:description", content: site.subheadline }
         document::Meta { property: "og:type", content: "website" }
         document::Meta { property: "og:url", content: canonical.clone() }
         document::Meta { property: "og:locale", content: og_locale }
@@ -59,7 +75,7 @@ fn App() -> Element {
         document::Link { rel: "stylesheet", href: TAILWIND_CSS }
         document::Link { rel: "stylesheet", href: MAIN_CSS }
 
-        a { class: "skip-link", href: "#content", "{UI.skip_to_content}" }
+        a { class: "skip-link", href: "#content", "{ui.skip_to_content}" }
         Navbar {
             alternate_url: alternate,
             alternate_label: alternate_label.to_string(),
