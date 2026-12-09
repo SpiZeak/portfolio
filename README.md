@@ -3,8 +3,8 @@
 A single-page portfolio for Max Trewhitt (SpiZeak). It covers DevWP, Elezta,
 Trewhitt, Osolo, live sites such as Spira Botanik, Växtquizet, Gasjakten,
 Gyllene Koppen, and Maxade Prints, client builds for Fågelskyddsgruppen and
-Sveriges Tamfågelförening, selected engineering work, short technical notes,
-and contact links.
+Sveriges Tamfågelförening, and Ninjatay, selected engineering work, short
+technical notes, and contact links.
 
 The Trewhitt site is served in English at `trewhitt.au` and
 `max.trewhitt.au`, and in Swedish at `trewhitt.se` and `max.trewhitt.se`.

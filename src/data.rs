@@ -220,7 +220,7 @@ pub const NOW_ITEMS: &[NowItem] = &[
     },
     NowItem {
         label: "Clients",
-        value: "Fågelskyddsgruppen, Sveriges Tamfågelförening",
+        value: "Fågelskyddsgruppen, Sveriges Tamfågelförening, Ninjatay",
         href: "#work",
     },
     NowItem {
@@ -273,8 +273,8 @@ pub const NOTES: &[Note] = &[
         body: "Spira Botanik and Växtquizet share spirabotanik.se but not a runtime. The static site owns the root cache; the Dioxus app is reverse-proxied under /quiz and ships its own manifest, icons, service worker, and lq-* caches. The root worker explicitly skips /quiz. The hard part was Dioxus fullstack's base_path: its server-fn client parsed the /quiz base path as a full URL and panicked on the first call. A small vendored patch was cheaper and safer than giving the app its own domain.",
     },
     Note {
-        title: "Same CMS, different editing models",
-        body: "Fågelskyddsgruppen and Sveriges Tamfågelförening both run WordPress, but they need different editing models. Fågelskyddsgruppen is a Sage 10 and Acorn theme where editors compose pages from ACF blocks (hero, text, parallax, gallery, services, links, form, contacts) backed by a Tjänster post type. Sveriges Tamfågelförening is an Underscores theme with fixed page templates, ACF field groups, and custom post types for articles, bird meetups, and species. The first favors flexible composition; the second keeps a long-running association site predictable for volunteers.",
+        title: "Same CMS, three editing models",
+        body: "Fågelskyddsgruppen, Sveriges Tamfågelförening, and Ninjatay all run WordPress, but they need different editing models. Fågelskyddsgruppen is a Sage 10 and Acorn theme where editors compose pages from ACF blocks (hero, text, parallax, gallery, services, links, form, contacts) backed by a Tjänster post type. Sveriges Tamfågelförening is an Underscores theme with fixed page templates, ACF field groups, and custom post types for articles, bird meetups, and species. Ninjatay is a full-site-editing Ona child theme: the layout lives in block templates and global styles, and WPML keeps the Swedish and English pages in step. The first favors flexible composition, the second keeps a long-running association site predictable, and the third gives a small business an editor-first site with almost no custom PHP.",
     },
     Note {
         title: "Quoting a print without a slicer",
@@ -529,6 +529,33 @@ pub const PROJECTS: &[Project] = &[
             Link {
                 label: "Become a member",
                 href: "https://sverigestamfagel.se/bli-medlem/",
+            },
+        ],
+    },
+    Project {
+        slug: "ninjatay",
+        title: "Ninjatay",
+        subtitle: "A bilingual site for rope access, rigging, and high-altitude rescue",
+        status: "Client",
+        categories: &[ProjectCategory::ClientWork, ProjectCategory::WebTooling],
+        summary: "A Swedish and English business site for a rope-access specialist, built as a full-site-editing WordPress child theme with WPML.",
+        tags: &["WordPress", "Full Site Editing", "Ona", "WPML", "Yoast"],
+        problem: "A specialist working at height needs a compact site that explains technical services, builds trust, and works in both Swedish and English without a heavy build pipeline.",
+        solution: "A block-based Ona child theme keeps the layout in editor-managed templates and global styles, with a small custom style layer. WPML handles the Swedish and English pages, Yoast covers multilingual SEO, and WebP conversion, page caching, SMTP mail, and login-attempt limiting cover the operational side.",
+        highlights: &[
+            "Full-site-editing Ona child theme with a custom style layer",
+            "Swedish and English pages managed through WPML, with multilingual SEO",
+            "Editor-managed home, about, and contact pages built from block templates",
+            "WebP conversion, page caching, SMTP mail, and login-attempt limiting",
+        ],
+        links: &[
+            Link {
+                label: "ninjatay.com",
+                href: "https://ninjatay.com",
+            },
+            Link {
+                label: "English",
+                href: "https://ninjatay.com/en/",
             },
         ],
     },
