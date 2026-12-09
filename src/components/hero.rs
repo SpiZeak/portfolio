@@ -67,7 +67,11 @@ pub fn Hero() -> Element {
                                                 }
                                             }
                                             Icon {
-                                                name: IconName::ArrowUpRight,
+                                                name: if item.href.starts_with('#') {
+                                                    IconName::ArrowRight
+                                                } else {
+                                                    IconName::ArrowUpRight
+                                                },
                                                 size: 14,
                                                 class: "text-dim transition-colors duration-150 group-hover:text-rust",
                                             }

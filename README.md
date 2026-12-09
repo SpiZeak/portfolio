@@ -1,8 +1,10 @@
 # Max Trewhitt
 
 A single-page portfolio for Max Trewhitt (SpiZeak). It covers DevWP, Elezta,
-Trewhitt, Osolo, selected engineering work, short technical notes, and contact
-links.
+Trewhitt, Osolo, live sites such as Spira Botanik, Växtquizet, Gasjakten,
+Gyllene Koppen, and Maxade Prints, client builds for Fågelskyddsgruppen and
+Sveriges Tamfågelförening, selected engineering work, short technical notes,
+and contact links.
 
 The Trewhitt site is served in English at `trewhitt.au` and
 `max.trewhitt.au`, and in Swedish at `trewhitt.se` and `max.trewhitt.se`.
@@ -22,7 +24,7 @@ dx build --web --release
 
 ## Structure
 
-- `src/data.rs` - typed content, links, groups, work, notes, and stack data.
+- `src/data.rs` - typed content, links, groups, live sites, client work, notes, and stack data.
 - `src/components/` - page sections, shared primitives, and inline SVG icons.
 - `src/views/` - the single home view.
 - `assets/images/` - real DevWP screenshot and profile avatar.

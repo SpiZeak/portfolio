@@ -77,6 +77,8 @@ pub enum ProjectCategory {
     All,
     RustSystems,
     WebTooling,
+    Sites,
+    ClientWork,
     OpenSource,
 }
 
@@ -85,6 +87,8 @@ impl ProjectCategory {
         Self::All,
         Self::RustSystems,
         Self::WebTooling,
+        Self::Sites,
+        Self::ClientWork,
         Self::OpenSource,
     ];
 
@@ -93,6 +97,8 @@ impl ProjectCategory {
             Self::All => "All",
             Self::RustSystems => "Rust & systems",
             Self::WebTooling => "Web & tooling",
+            Self::Sites => "Live sites",
+            Self::ClientWork => "Client work",
             Self::OpenSource => "Open source",
         }
     }
@@ -150,7 +156,7 @@ pub const SITE: Site = Site {
     handle: "@SpiZeak",
     role: "Founder & Principal Engineer",
     headline: "I build DevWP, a local WordPress manager written in Rust.",
-    subheadline: "I'm Max Trewhitt. I also lead engineering at Elezta and build my own tools under the Trewhitt name. Most of my time goes into native tooling, WordPress, and the infrastructure underneath both.",
+    subheadline: "I'm Max Trewhitt. I lead engineering at Elezta, and Trewhitt is the alias I use for my own tools and writing. Most of my time goes into native tooling, public sites, and the infrastructure underneath both.",
     motto: "An idiot admires complexity, a genius admires simplicity.",
     motto_author: "Terry A. Davis",
     footer_note: "Max Trewhitt • Built with Dioxus.",
@@ -173,8 +179,8 @@ pub const NAV_LINKS: &[NavLink] = &[
         href: "#devwp",
     },
     NavLink {
-        label: "Groups",
-        href: "#groups",
+        label: "Ventures & aliases",
+        href: "#ventures",
     },
     NavLink {
         label: "Work",
@@ -206,6 +212,16 @@ pub const NOW_ITEMS: &[NowItem] = &[
         label: "Shipping",
         value: "DevWP v0.15.0, 34 releases",
         href: "https://github.com/SpiZeak/DevWP/releases",
+    },
+    NowItem {
+        label: "Live",
+        value: "Spira Botanik, Gasjakten, Gyllene Koppen, Maxade Prints",
+        href: "#work",
+    },
+    NowItem {
+        label: "Clients",
+        value: "Fågelskyddsgruppen, Sveriges Tamfågelförening",
+        href: "#work",
     },
     NowItem {
         label: "Leading",
@@ -252,6 +268,22 @@ pub const NOTES: &[Note] = &[
         title: "Why DevWP runs one shared stack",
         body: "Each site gets its own Caddy config, database, and webroot, but DevWP does not start a full Compose stack per site. One FrankenPHP container, one MariaDB container, one Redis container, and one Mailpit container run for the whole install. That keeps startup and memory predictable, and it matches how most local WordPress work actually happens. The tradeoff is that a broken shared service affects every site, so the service panel and health checks matter.",
     },
+    Note {
+        title: "Two apps, one origin",
+        body: "Spira Botanik and Växtquizet share spirabotanik.se but not a runtime. The static site owns the root cache; the Dioxus app is reverse-proxied under /quiz and ships its own manifest, icons, service worker, and lq-* caches. The root worker explicitly skips /quiz. The hard part was Dioxus fullstack's base_path: its server-fn client parsed the /quiz base path as a full URL and panicked on the first call. A small vendored patch was cheaper and safer than giving the app its own domain.",
+    },
+    Note {
+        title: "Same CMS, different editing models",
+        body: "Fågelskyddsgruppen and Sveriges Tamfågelförening both run WordPress, but they need different editing models. Fågelskyddsgruppen is a Sage 10 and Acorn theme where editors compose pages from ACF blocks (hero, text, parallax, gallery, services, links, form, contacts) backed by a Tjänster post type. Sveriges Tamfågelförening is an Underscores theme with fixed page templates, ACF field groups, and custom post types for articles, bird meetups, and species. The first favors flexible composition; the second keeps a long-running association site predictable for volunteers.",
+    },
+    Note {
+        title: "Quoting a print without a slicer",
+        body: "Maxade Prints estimates weight from mesh volume and surface area using the same shell, skin, and infill model as a slicer. A real MakerWorld slice at 156 g and 306 minutes produced a 162 g and 333 minute quote, close enough for pricing. When a 3MF carries slice_info.config, the app uses the exact grams and minutes instead. Structure-aware parsing matters: multi-plate MakerWorld exports lost up to three times the geometry before components and build transforms were honored.",
+    },
+    Note {
+        title: "Scraping prices without a browser",
+        body: "Gasjakten scrapes 15 provider pages that share no format. The scrapers sit behind an HttpClient trait in a shared core crate, so the same code runs in a Cloudflare Worker and a local Axum server. The Worker writes D1 hourly; the API exposes history, trends, and stats, and a verification pass flags outliers before they reach the map. All sources run concurrently, and a failed selector records one failure instead of aborting the run.",
+    },
 ];
 
 pub const NOTES_SECTION: SectionCopy = SectionCopy {
@@ -261,9 +293,9 @@ pub const NOTES_SECTION: SectionCopy = SectionCopy {
 };
 
 pub const GROUPS_SECTION: SectionCopy = SectionCopy {
-    id: "groups",
-    title: "Groups",
-    intro: "The names I work under. Elezta is the company, Trewhitt is the name I use for my own creations, and Osolo is the consultancy work.",
+    id: "ventures",
+    title: "Ventures & aliases",
+    intro: "Elezta is the company and Osolo is the consultancy. Trewhitt is not a company. It is the alias I use to group my own tools, experiments, writing, and open-source work.",
 };
 
 pub const GROUPS: &[Group] = &[
@@ -284,8 +316,8 @@ pub const GROUPS: &[Group] = &[
     },
     Group {
         name: "Trewhitt",
-        role: "A grouping name for my creations",
-        summary: "The name I use to group my own tools, experiments, writing, and open-source work. English at trewhitt.au and max.trewhitt.au; Swedish at trewhitt.se and max.trewhitt.se.",
+        role: "Alias, not a company",
+        summary: "The alias I use to group my own tools, experiments, writing, and open-source work. English at trewhitt.au and max.trewhitt.au; Swedish at trewhitt.se and max.trewhitt.se.",
         links: &[
             Link {
                 label: "English",
@@ -308,10 +340,198 @@ pub const GROUPS: &[Group] = &[
 pub const PROJECTS_SECTION: SectionCopy = SectionCopy {
     id: "work",
     title: "Selected work",
-    intro: "Open-source and client work outside DevWP. The details include the parts I had to solve, not just the stack.",
+    intro: "Live sites, open-source, and client work outside DevWP. The details include the parts I had to solve, not just the stack.",
 };
 
 pub const PROJECTS: &[Project] = &[
+    Project {
+        slug: "spira-botanik",
+        title: "Spira Botanik",
+        subtitle: "A Swedish plant library with an English edition",
+        status: "Live",
+        categories: &[ProjectCategory::Sites, ProjectCategory::WebTooling],
+        summary: "A Swedish plant library with an English edition: 131 species profiles, care guides, a four-question plant finder, and a comparison tray, served as a static Zola site.",
+        tags: &["Zola", "Tailwind CSS", "Tera", "PWA", "AVIF"],
+        problem: "A plant library lives or dies on browsing speed and trust. Every species needs consistent care data, the Swedish and English editions must stay in step, and the site also has to host a separate Rust app under /quiz without the two service workers fighting over caches.",
+        solution: "Structured Zola content drives typed frontmatter for light, water, humidity, difficulty, pet safety, and size. Tailwind and small vanilla scripts handle search, comparison, and the finder, while a scoped service worker precaches the public pages and explicitly leaves /quiz to its own app.",
+        highlights: &[
+            "131 Swedish species profiles and 71 English translations, plus six care guides in both languages",
+            "Plant finder scores the houseplant library against light, effort, pets, and placement",
+            "Compare tray holds up to three plants in localStorage; search uses a Swedish lunr stemmer",
+            "AVIF hero images at multiple widths, with cache-first assets and network-first pages",
+        ],
+        links: &[
+            Link {
+                label: "spirabotanik.se",
+                href: "https://spirabotanik.se",
+            },
+            Link {
+                label: "Plant library",
+                href: "https://spirabotanik.se/vaxter/",
+            },
+        ],
+    },
+    Project {
+        slug: "vaxtquizet",
+        title: "Växtquizet",
+        subtitle: "Quaestio, a Rust quiz app at spirabotanik.se/quiz",
+        status: "Live",
+        categories: &[ProjectCategory::Sites, ProjectCategory::RustSystems],
+        summary: "A Dioxus fullstack training app for Latin plant names: 120 species, graded exams, multiple-choice standort questions, memory drills, history, and stats.",
+        tags: &["Rust", "Dioxus", "Axum", "SQLite", "PWA"],
+        problem: "Learning plant names needs more than a flashcard list: graded exams, repeated practice, and a record of weak species. The app also has to live under /quiz on a site that already owns the origin root and its own service worker.",
+        solution: "One Dioxus 0.7 fullstack binary renders the client and the server functions, with SQLite for accounts, attempts, and active exams. Argon2 hashes passwords, exam answers autosave, and the app ships its own manifest, icons, and service worker under /quiz.",
+        highlights: &[
+            "120 species across perennials, trees, shrubs, and evergreens, with hints and mnemonics",
+            "Exam grading S–F, standort multiple choice, practice, memory, history, and stats",
+            "Argon2 auth, no-store SSR responses, and a vendored dioxus-fullstack fix for base_path",
+            "Installable PWA with offline support and its own lq-* cache family",
+        ],
+        links: &[
+            Link {
+                label: "spirabotanik.se/quiz",
+                href: "https://spirabotanik.se/quiz",
+            },
+            Link {
+                label: "About the app",
+                href: "https://spirabotanik.se/app/",
+            },
+        ],
+    },
+    Project {
+        slug: "gasjakten",
+        title: "Gasjakten",
+        subtitle: "CNG and biogas price tracking for Sweden",
+        status: "Live",
+        categories: &[ProjectCategory::Sites, ProjectCategory::RustSystems],
+        summary: "A price tracker for vehicle gas: a Rust Cloudflare Worker scrapes 15 provider sources every hour into D1, and a Zola front end compares stations, history, and trends.",
+        tags: &["Rust", "Cloudflare Workers", "D1", "Zola", "Leaflet"],
+        problem: "CNG and biogas prices are scattered across municipal and supplier pages with no common format. A useful comparison needs normalized prices, station coordinates, history, and a way to notice a bad scrape before it reaches the map.",
+        solution: "A shared Rust core holds the provider scrapers behind an HttpClient trait, so the same code runs in a Cloudflare Worker and a standalone Axum server. The Worker writes D1 on an hourly cron; Pages Functions expose prices, trends, stats, and reports, and station pages render SVG history charts.",
+        highlights: &[
+            "15 provider scrapers, an hourly cron, and D1 migrations shared with a standalone Axum/SQLite build",
+            "Leaflet map with priced stations and gray markers for the Energigas station directory",
+            "Outlier verification, scrape health, and visitor reports with a honeypot and in-memory throttle",
+            "Swedish and English UI with search, type filters, distance sort, and a cost calculator",
+        ],
+        links: &[
+            Link {
+                label: "gasjakten.se",
+                href: "https://gasjakten.se",
+            },
+            Link {
+                label: "Data sources",
+                href: "https://gasjakten.se/om-tjansten/data-och-kallor/",
+            },
+        ],
+    },
+    Project {
+        slug: "maxade-prints",
+        title: "Maxade Prints",
+        subtitle: "A self-service 3D printing portal at maxadeprints.se",
+        status: "Live",
+        categories: &[ProjectCategory::Sites, ProjectCategory::RustSystems],
+        summary: "A Dioxus fullstack portal for a home print farm: upload an STL or 3MF, get a slicer-aware quote, follow the queue live, and browse a library of printed models.",
+        tags: &["Rust", "Dioxus", "SQLite", "WebGL2", "Moonraker"],
+        problem: "Quoting a print by hand means opening a slicer, weighing the model, and guessing queue time. Customers then have to ask for status, and the printer's real state lives in Moonraker rather than the shop.",
+        solution: "The quote engine estimates weight from mesh volume and surface area, reads exact values from 3MF slice metadata when present, and prices material, quality, infill, setup, and express fees. Dioxus server functions and SQLite persist orders; a WebSocket pushes changes; Moonraker supplies live printer progress and queue estimates.",
+        highlights: &[
+            "Structure-aware STL/3MF parsing, including components and build transforms, with a calibrated weight/time model",
+            "Custom WebGL2 STL preview with no three.js, plus a public library of past prints",
+            "Admin queue with cookie auth, editable fees, Mailgun order emails, and live Moonraker status",
+            "Single Axum binary and SQLite database, deployed in Docker with persistent /data",
+        ],
+        links: &[
+            Link {
+                label: "maxadeprints.se",
+                href: "https://maxadeprints.se",
+            },
+            Link {
+                label: "Model library",
+                href: "https://maxadeprints.se/bibliotek",
+            },
+        ],
+    },
+    Project {
+        slug: "gyllene-koppen",
+        title: "Gyllene Koppen",
+        subtitle: "A coffee guide and recipe library in Swedish",
+        status: "Live",
+        categories: &[ProjectCategory::Sites, ProjectCategory::WebTooling],
+        summary: "A compact coffee reference: espresso drinks, pour-over and brew guides, each with grind, temperature, ratio, and equipment in a consistent recipe format.",
+        tags: &["Zola", "Tailwind CSS", "Tera", "SEO"],
+        problem: "Coffee recipes are usually buried in long articles, and the numbers that matter (dose, grind, temperature, time) are formatted differently on every site. A home brewer needs to compare methods at a glance.",
+        solution: "Zola sections and typed frontmatter give every drink and guide the same fields. Tera partials render the recipe cards and guide links, Tailwind handles the warm light and dark design, and a pre-paint script applies the saved theme without a flash.",
+        highlights: &[
+            "Ten drink profiles across espresso, pour-over, and bryggkaffe",
+            "Three step-by-step guides with equipment lists and a consistent recipe card",
+            "Dark and light themes with a no-flash boot script and no client framework",
+        ],
+        links: &[
+            Link {
+                label: "gyllenekoppen.se",
+                href: "https://gyllenekoppen.se",
+            },
+            Link {
+                label: "GitHub",
+                href: "https://github.com/SpiZeak/gyllenekoppen",
+            },
+        ],
+    },
+    Project {
+        slug: "fagelskyddsgruppen",
+        title: "Fågelskyddsgruppen",
+        subtitle: "A bird-control service site for property owners",
+        status: "Client",
+        categories: &[ProjectCategory::ClientWork, ProjectCategory::WebTooling],
+        summary: "A Swedish service site for bird control and prevention: a Sage 10 theme, structured service pages, ACF page blocks, and quote-request forms.",
+        tags: &["WordPress", "Roots Sage", "ACF", "Blade", "Bootstrap"],
+        problem: "A service business needs its own staff to publish new services, galleries, and contact people without breaking the layout. Every service page also has to stay consistent enough to compare and request a quote.",
+        solution: "The site runs a Roots Sage 10 theme with Acorn and Blade views. ACF blocks cover hero, text, parallax, gallery, services, links, forms, and contact lists; a Tjänster post type drives service archives, single pages, and service navigation; Ninja Forms handle quote requests.",
+        highlights: &[
+            "Sage 10 and Acorn/Blade theme with ACF Gutenberg blocks and options pages",
+            "Custom Tjänster post type with service archive, single pages, and service navigation",
+            "Editor-managed hero image or video, parallax, gallery, links, form, and contact blocks",
+            "Ninja Forms quote requests and Yoast breadcrumbs",
+        ],
+        links: &[
+            Link {
+                label: "fagelskyddsgruppen.se",
+                href: "https://fagelskyddsgruppen.se",
+            },
+            Link {
+                label: "Services",
+                href: "https://fagelskyddsgruppen.se/tjanster/",
+            },
+        ],
+    },
+    Project {
+        slug: "sveriges-tamfagelforening",
+        title: "Sveriges Tamfågelförening",
+        subtitle: "A membership site for a Swedish domestic-bird association",
+        status: "Client",
+        categories: &[ProjectCategory::ClientWork, ProjectCategory::WebTooling],
+        summary: "A long-running association site with news, articles, bird meetups, species pages, a board directory, and a Swish-based membership flow.",
+        tags: &["WordPress", "Underscores", "ACF", "Sass", "Contact Form 7"],
+        problem: "A volunteer-run association needs to publish news, events, articles, and board contacts without a developer, and membership signup has to work for people paying by Swish.",
+        solution: "A custom Underscores theme uses fixed page templates and ACF field groups for the front page, association pages, board, benefits, header, and footer. Custom post types cover articles, bird meetups, and species; a three-step onboarding slider collects member details and shows the Swish QR code.",
+        highlights: &[
+            "Custom Underscores theme with a Gulp/Sass build and Fontello icon set",
+            "Post types for artiklar, fågelträffar, and arter, with ACF fields for dates, locations, and metadata",
+            "Three-step membership flow with Contact Form 7 and a Swish QR payment step",
+            "Board directory plus fixed templates for the association, benefits, rules, and links pages",
+        ],
+        links: &[
+            Link {
+                label: "sverigestamfagel.se",
+                href: "https://sverigestamfagel.se",
+            },
+            Link {
+                label: "Become a member",
+                href: "https://sverigestamfagel.se/bli-medlem/",
+            },
+        ],
+    },
     Project {
         slug: "upstream-rust",
         title: "Upstream Rust",
@@ -357,7 +577,11 @@ pub const PROJECTS: &[Project] = &[
         title: "Enterprise WordPress & Multisite Tooling",
         subtitle: "Bedrock, Sage, and a 600+ site network",
         status: "Production",
-        categories: &[ProjectCategory::WebTooling, ProjectCategory::OpenSource],
+        categories: &[
+            ProjectCategory::ClientWork,
+            ProjectCategory::WebTooling,
+            ProjectCategory::OpenSource,
+        ],
         summary: "Bedrock and Sage platforms, including a 600+ site multisite network, plus small utilities for recurring problems.",
         tags: &["Bedrock", "Sage", "Multisite", "WooCommerce"],
         problem: "Enterprise WordPress platforms accumulate sites, plugins, and deployment rituals until maintenance dominates feature work. Multisite networks multiply every structural mistake across hundreds of installs.",
@@ -387,11 +611,21 @@ pub const STACK_GROUPS: &[StackGroup] = &[
     },
     StackGroup {
         label: "Web",
-        items: &["WordPress", "FrankenPHP", "TypeScript"],
+        items: &[
+            "Zola",
+            "Tailwind CSS",
+            "WordPress",
+            "Roots Sage",
+            "FrankenPHP",
+        ],
     },
     StackGroup {
         label: "Data",
-        items: &["MariaDB", "Redis"],
+        items: &["SQLite", "Cloudflare D1", "MariaDB", "Redis"],
+    },
+    StackGroup {
+        label: "Runtime",
+        items: &["Axum", "Cloudflare Workers", "TypeScript"],
     },
     StackGroup {
         label: "Hardware",
