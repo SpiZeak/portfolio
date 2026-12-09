@@ -8,8 +8,17 @@ use super::icons::{Icon, IconName};
 
 /// Fixed top navigation shared by the whole page.
 #[component]
-pub fn Navbar() -> Element {
+pub fn Navbar(
+    alternate_url: String,
+    alternate_label: String,
+    alternate_language: String,
+) -> Element {
     let mut menu_open = use_signal(|| false);
+    let alternate_icon = if alternate_language.starts_with("sv") {
+        IconName::FlagSweden
+    } else {
+        IconName::FlagAustralia
+    };
 
     rsx! {
         header {
@@ -40,6 +49,14 @@ pub fn Navbar() -> Element {
                     }
                 }
                 div { class: "flex items-center gap-4",
+                    a {
+                        href: "{alternate_url}",
+                        hreflang: "{alternate_language}",
+                        lang: "{alternate_language}",
+                        class: "flex items-center gap-1.5 text-sm text-muted transition-colors duration-150 hover:text-ink",
+                        Icon { name: alternate_icon, size: 20 }
+                        "{alternate_label}"
+                    }
                     a {
                         href: "{SITE.github_url}",
                         target: "_blank",

@@ -7,10 +7,12 @@ use dioxus::prelude::*;
 
 mod components;
 mod data;
+mod site_urls;
 mod views;
 
 use components::{Footer, Navbar};
-use data::{ALTERNATE_LANGUAGE, ALTERNATE_OG_LOCALE, ALTERNATE_URL, LANGUAGE, OG_LOCALE, SITE, UI};
+use data::{SITE, UI};
+use site_urls::SiteUrls;
 use views::Home;
 
 const FAVICON_SVG: Asset = asset!("/assets/favicon.svg");
@@ -27,6 +29,15 @@ fn main() {
 #[component]
 fn App() -> Element {
     let og_title = format!("{} | {}", SITE.name, SITE.role);
+    let SiteUrls {
+        canonical,
+        alternate,
+        language,
+        og_locale,
+        alternate_language,
+        alternate_og_locale,
+        alternate_label,
+    } = site_urls::resolve();
 
     rsx! {
         document::Meta { charset: "utf-8" }
@@ -35,13 +46,13 @@ fn App() -> Element {
         document::Meta { property: "og:title", content: og_title }
         document::Meta { property: "og:description", content: SITE.subheadline }
         document::Meta { property: "og:type", content: "website" }
-        document::Meta { property: "og:url", content: SITE.website_url }
-        document::Meta { property: "og:locale", content: OG_LOCALE }
-        document::Meta { property: "og:locale:alternate", content: ALTERNATE_OG_LOCALE }
+        document::Meta { property: "og:url", content: canonical.clone() }
+        document::Meta { property: "og:locale", content: og_locale }
+        document::Meta { property: "og:locale:alternate", content: alternate_og_locale }
 
-        document::Link { rel: "canonical", href: SITE.website_url }
-        document::Link { rel: "alternate", hreflang: LANGUAGE, href: SITE.website_url }
-        document::Link { rel: "alternate", hreflang: ALTERNATE_LANGUAGE, href: ALTERNATE_URL }
+        document::Link { rel: "canonical", href: canonical.clone() }
+        document::Link { rel: "alternate", hreflang: language, href: canonical }
+        document::Link { rel: "alternate", hreflang: alternate_language, href: alternate.clone() }
 
         document::Link { rel: "icon", r#type: "image/svg+xml", href: FAVICON_SVG }
         document::Link { rel: "alternate icon", r#type: "image/x-icon", href: FAVICON_ICO }
@@ -49,7 +60,11 @@ fn App() -> Element {
         document::Link { rel: "stylesheet", href: MAIN_CSS }
 
         a { class: "skip-link", href: "#content", "{UI.skip_to_content}" }
-        Navbar {}
+        Navbar {
+            alternate_url: alternate,
+            alternate_label: alternate_label.to_string(),
+            alternate_language: alternate_language.to_string(),
+        }
         main { id: "content", Home {} }
         Footer {}
     }

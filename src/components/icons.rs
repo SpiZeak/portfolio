@@ -13,6 +13,8 @@ pub enum IconName {
     Menu,
     Close,
     Check,
+    FlagSweden,
+    FlagAustralia,
 }
 
 /// Renders a single inline SVG icon.
@@ -70,6 +72,35 @@ fn glyph(name: IconName) -> Element {
         },
         IconName::Check => rsx! {
             path { d: "M20 6 9 17l-5-5" }
+        },
+        IconName::FlagSweden => rsx! {
+            rect { x: "1", y: "5", width: "22", height: "14", rx: "1.5" }
+            path {
+                d: "M7.8 5.5v13",
+                stroke_width: "3",
+                stroke_linecap: "butt"
+            }
+            path {
+                d: "M1.5 12h21",
+                stroke_width: "3",
+                stroke_linecap: "butt"
+            }
+        },
+        IconName::FlagAustralia => rsx! {
+            rect { x: "1", y: "5", width: "22", height: "14", rx: "1.5" }
+            path { d: "M12 5v7H1" }
+            path { d: "M1 5l11 7M12 5 1 12" }
+            path { d: "M6.5 5v7M1 8.5h11" }
+            path {
+                d: "M6.5 14l.38 1.17 1.23.01-.99.73.37 1.18-1-.73-1 .73.37-1.18-.99-.73 1.23-.01Z",
+                fill: "currentColor",
+                stroke: "none"
+            }
+            circle { cx: "17.5", cy: "9.5", r: "0.85", fill: "currentColor", stroke: "none" }
+            circle { cx: "15", cy: "12", r: "0.75", fill: "currentColor", stroke: "none" }
+            circle { cx: "20", cy: "12", r: "0.75", fill: "currentColor", stroke: "none" }
+            circle { cx: "17.5", cy: "14.5", r: "0.75", fill: "currentColor", stroke: "none" }
+            circle { cx: "17", cy: "11.7", r: "0.45", fill: "currentColor", stroke: "none" }
         },
     }
 }

@@ -16,6 +16,14 @@ The Trewhitt site is served in English at `trewhitt.au` and
 dx serve
 ```
 
+The canonical and hreflang URLs follow the request host. On the default port
+the same dev server serves both languages through a query parameter:
+
+- `http://localhost:8080/?lang=en` for English
+- `http://localhost:8080/?lang=se` for Swedish
+
+Production keeps `https://trewhitt.au` and `https://trewhitt.se`.
+
 ## Build
 
 ```bash

@@ -169,7 +169,13 @@ pub const LANGUAGE: &str = "en-AU";
 pub const OG_LOCALE: &str = "en_AU";
 pub const ALTERNATE_LANGUAGE: &str = "sv-SE";
 pub const ALTERNATE_OG_LOCALE: &str = "sv_SE";
+pub const SITE_DOMAIN: &str = "trewhitt.au";
+pub const ALTERNATE_DOMAIN: &str = "trewhitt.se";
 pub const ALTERNATE_URL: &str = "https://trewhitt.se";
+/// Label for the header language link, written in the alternate language.
+pub const ALTERNATE_LABEL: &str = "Svenska";
+/// Label for the header language link when the current page is Swedish.
+pub const LANGUAGE_LABEL: &str = "English";
 
 pub const NAV_LINKS: &[NavLink] = &[
     NavLink {
