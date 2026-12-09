@@ -27,13 +27,14 @@ dx build --web --release
 - `src/data.rs` - typed content, links, groups, live sites, client work, notes, and stack data.
 - `src/components/` - page sections, shared primitives, and inline SVG icons.
 - `src/views/` - the single home view.
-- `assets/images/` - real DevWP screenshot and profile avatar.
+- `assets/images/` - real DevWP screenshots and profile avatar.
 - `public/fonts/` - self-hosted Instrument Serif and Inter subsets.
 - `assets/styling/main.css` - global document defaults and the project dialog.
 - `tailwind.css` - Tailwind v4 input and theme tokens.
 
 ## Assets
 
-- `assets/images/devwp-ui.webp` - screenshot from the DevWP repository.
+- `assets/images/devwp-sites.webp` - DevWP sites list screenshot.
+- `assets/images/devwp-site-detail.webp` - DevWP site detail screenshot.
 - `assets/images/spizeak-avatar.webp` - public GitHub profile avatar.
 - `public/fonts/` - Instrument Serif and Inter, served locally to avoid third-party font requests.

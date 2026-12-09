@@ -53,9 +53,14 @@ pub struct Product {
     pub repo_url: &'static str,
     pub releases_url: &'static str,
     pub release_line: &'static str,
-    pub screenshot_alt: &'static str,
-    pub screenshot_caption: &'static str,
+    pub screenshots: &'static [Screenshot],
     pub capabilities: &'static [&'static str],
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub struct Screenshot {
+    pub alt: &'static str,
+    pub caption: &'static str,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -210,7 +215,7 @@ pub const HERO_CTAS: &[Link] = &[
 pub const NOW_ITEMS: &[NowItem] = &[
     NowItem {
         label: "Shipping",
-        value: "DevWP v0.15.0, 34 releases",
+        value: "DevWP v0.16.0, 34 releases",
         href: "https://github.com/SpiZeak/DevWP/releases",
     },
     NowItem {
@@ -247,14 +252,23 @@ pub const DEVWP: Product = Product {
     migration_note: "The first version was a Tauri app with a React and TypeScript renderer. The current version is one Dioxus binary. The React components became RSX, the IPC layer disappeared, and the UI now calls Rust functions directly. The hardest part was moving shared state into process-wide signals so Docker log streams and certificate threads could write to it safely. Packaging moved to cargo-packager, so the release path no longer includes a Node toolchain.",
     repo_url: "https://github.com/SpiZeak/DevWP",
     releases_url: "https://github.com/SpiZeak/DevWP/releases",
-    release_line: "v0.15.0 · 34 releases · MIT",
-    screenshot_alt: "The DevWP desktop app showing a list of local WordPress sites and service controls.",
-    screenshot_caption: "DevWP 0.15.0: site list, service status, and per-site actions.",
+    release_line: "v0.16.0 · 34 releases · MIT",
+    screenshots: &[
+        Screenshot {
+            alt: "The DevWP desktop app showing Docker service status, a site list, and per-site WordPress update counts.",
+            caption: "DevWP 0.16.0: service health, site list, and WordPress update counts.",
+        },
+        Screenshot {
+            alt: "The DevWP site detail view showing directory, URL, git activity, and WordPress core updates.",
+            caption: "Site detail: directory, URL, git activity, and WordPress core updates.",
+        },
+    ],
     capabilities: &[
         "Single Rust binary with a Dioxus UI",
         "Docker Engine API through Bollard, no Docker CLI",
         "FrankenPHP, MariaDB, Redis, and Mailpit",
         "Per-site Caddy config, database, WP-CLI, and export/import",
+        "Per-site WordPress update counts, git status, and activity",
         "CLI and GUI from the same binary",
     ],
 };

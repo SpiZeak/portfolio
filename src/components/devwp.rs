@@ -6,12 +6,22 @@ use dioxus::prelude::*;
 use crate::components::{ActionLink, ActionVariant, Icon, IconName, SectionHeader};
 use crate::data::{DEVWP, DEVWP_SECTION};
 
-const DEVWP_SCREENSHOT: Asset = asset!("/assets/images/devwp-ui.webp");
+const DEVWP_SCREENSHOTS: [Asset; 2] = [
+    asset!("/assets/images/devwp-sites.webp"),
+    asset!("/assets/images/devwp-site-detail.webp"),
+];
 
-/// DevWP case study with the current product screenshot and implementation
+/// DevWP case study with the current product screenshots and implementation
 /// details.
 #[component]
 pub fn DevWpSpotlight() -> Element {
+    let mut slide = use_signal(|| 0usize);
+    let count = DEVWP.screenshots.len();
+    let active = slide();
+    let screenshot = DEVWP.screenshots[active];
+    let previous = (active + count - 1) % count;
+    let next = (active + 1) % count;
+
     rsx! {
         section {
             id: "devwp",
@@ -22,17 +32,47 @@ pub fn DevWpSpotlight() -> Element {
                     intro: DEVWP_SECTION.intro.to_string(),
                 }
 
-                figure { class: "mt-10",
+                figure {
+                    class: "mt-10",
+                    role: "group",
+                    aria_roledescription: "carousel",
+                    aria_label: "DevWP screenshots",
                     img {
-                        src: DEVWP_SCREENSHOT,
-                        alt: DEVWP.screenshot_alt,
-                        width: 1600,
-                        height: 1072,
+                        key: "{active}",
+                        src: DEVWP_SCREENSHOTS[active],
+                        alt: screenshot.alt,
+                        width: 1200,
+                        height: 800,
                         decoding: "async",
                         class: "w-full border border-hairline bg-panel",
                     }
-                    figcaption { class: "mt-3 text-xs leading-relaxed text-dim",
-                        "{DEVWP.screenshot_caption}"
+                    div { class: "mt-4 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between",
+                        figcaption {
+                            class: "max-w-xl text-xs leading-relaxed text-dim",
+                            aria_live: "polite",
+                            "{screenshot.caption}"
+                        }
+                        div { class: "flex shrink-0 items-center gap-2",
+                            button {
+                                r#type: "button",
+                                class: "grid h-10 w-10 place-items-center border border-hairline text-muted transition-colors duration-150 hover:border-rust hover:text-ink",
+                                aria_label: "Previous DevWP screenshot",
+                                onclick: move |_| slide.set(previous),
+                                Icon { name: IconName::ArrowLeft, size: 18 }
+                            }
+                            span {
+                                class: "min-w-12 text-center text-xs text-dim",
+                                aria_hidden: "true",
+                                "{active + 1} / {count}"
+                            }
+                            button {
+                                r#type: "button",
+                                class: "grid h-10 w-10 place-items-center border border-hairline text-muted transition-colors duration-150 hover:border-rust hover:text-ink",
+                                aria_label: "Next DevWP screenshot",
+                                onclick: move |_| slide.set(next),
+                                Icon { name: IconName::ArrowRight, size: 18 }
+                            }
+                        }
                     }
                 }
 

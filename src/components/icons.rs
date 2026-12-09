@@ -8,6 +8,7 @@ use dioxus::prelude::*;
 pub enum IconName {
     Github,
     ArrowUpRight,
+    ArrowLeft,
     ArrowRight,
     Menu,
     Close,
@@ -49,6 +50,10 @@ fn glyph(name: IconName) -> Element {
         IconName::ArrowUpRight => rsx! {
             path { d: "M7 17 17 7" }
             path { d: "M7 7h10v10" }
+        },
+        IconName::ArrowLeft => rsx! {
+            path { d: "M19 12H5" }
+            path { d: "m12 19-7-7 7-7" }
         },
         IconName::ArrowRight => rsx! {
             path { d: "M5 12h14" }
