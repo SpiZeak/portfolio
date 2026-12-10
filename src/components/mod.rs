@@ -6,6 +6,9 @@ pub use icons::{Icon, IconName};
 mod primitives;
 pub use primitives::{ActionLink, ActionVariant, SectionHeader};
 
+mod page_meta;
+pub use page_meta::PageMeta;
+
 mod navbar;
 pub use navbar::Navbar;
 
@@ -19,9 +22,10 @@ mod groups;
 pub use groups::GroupsSection;
 
 mod projects;
-pub use projects::ProjectsGrid;
+pub use projects::ProjectList;
 
-mod project_modal;
+mod gallery;
+pub use gallery::DeviceGallery;
 
 mod notes;
 pub use notes::NotesSection;

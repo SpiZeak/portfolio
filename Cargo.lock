@@ -140,6 +140,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "base16"
+version = "0.2.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d27c3610c36aee21ce8ac510e6224498de4228ad772a171ed65643a24693a5a8"
+
+[[package]]
 name = "base64"
 version = "0.22.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -681,6 +687,7 @@ dependencies = [
  "dioxus-fullstack",
  "dioxus-history",
  "dioxus-logger",
+ "dioxus-router",
  "dioxus-web",
  "manganis",
  "subsecond",
@@ -1044,6 +1051,42 @@ dependencies = [
  "tracing",
  "tracing-subscriber",
  "wasm-bindgen",
+]
+
+[[package]]
+name = "dioxus-router"
+version = "0.8.0-alpha.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "476c7732a639cd07f45fbb41f0bb1d33cf597781883dfe8c07bc52a3c16daba1"
+dependencies = [
+ "dioxus-history",
+ "dioxus-hooks",
+ "dioxus-html",
+ "dioxus-router-macro",
+ "dioxus-signals",
+ "dioxus-vdom",
+ "dioxus-vdom-macro",
+ "dx-env",
+ "percent-encoding",
+ "rustversion",
+ "tracing",
+ "url",
+]
+
+[[package]]
+name = "dioxus-router-macro"
+version = "0.8.0-alpha.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8fdad9dcb22b9d86e4332df45c1972f379e9e52c11cc34c996d3c23a15575b58"
+dependencies = [
+ "base16",
+ "digest",
+ "proc-macro-crate 3.5.0",
+ "proc-macro2",
+ "quote",
+ "sha2",
+ "slab",
+ "syn 2.0.119",
 ]
 
 [[package]]

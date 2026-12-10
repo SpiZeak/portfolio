@@ -1,10 +1,11 @@
 # Max Trewhitt
 
-A single-page portfolio for Max Trewhitt (SpiZeak). It covers DevWP, Elezta,
-Trewhitt, Osolo, live sites such as Spira Botanik, Växtquizet, Gasjakten,
-Gyllene Koppen, and Maxade Prints, client builds for Fågelskyddsgruppen and
-Sveriges Tamfågelförening, and Ninjatay, selected engineering work, short
-technical notes, and contact links.
+A portfolio for Max Trewhitt (SpiZeak). The home page covers DevWP, Elezta,
+Trewhitt, Osolo, selected work, short technical notes, and contact links. Work
+has its own index at `/work` and one detail page per project at
+`/work/{slug}`, with desktop, tablet, and mobile screenshots for the live
+sites. Client builds include Fågelskyddsgruppen, Sveriges Tamfågelförening,
+and Ninjatay.
 
 The Trewhitt site is served in English at `trewhitt.au` and
 `max.trewhitt.au`, and in Swedish at `trewhitt.se` and `max.trewhitt.se`.
@@ -35,16 +36,26 @@ dx build --web --release
 - `src/data.rs` - typed content contract, English copy, and the `Locale` type.
 - `src/data_sv/` - Swedish copy for `trewhitt.se`; `content.rs` covers page
   chrome and sections, `projects.rs` covers selected work.
-- `src/components/` - page sections, shared primitives, and inline SVG icons.
-- `src/views/` - the single home view.
+- `src/routes.rs` - client-side routes and the shared page shell.
+- `src/components/` - page sections, the device gallery, shared primitives,
+  and inline SVG icons.
+- `src/views/` - the home, work index, project detail, and not found views.
+- `src/screenshots.rs` - per-project desktop, tablet, and mobile assets.
 - `assets/images/` - real DevWP screenshots and profile avatar.
+- `assets/images/work/{slug}/` - responsive screenshots for each live site.
 - `public/fonts/` - self-hosted Instrument Serif and Inter subsets.
-- `assets/styling/main.css` - global document defaults and the project dialog.
+- `assets/styling/main.css` - global document defaults.
 - `tailwind.css` - Tailwind v4 input and theme tokens.
+
+The web build is a client-rendered SPA. `public/_redirects` maps deep links
+such as `/work/spira-botanik` back to `index.html` on hosts that support
+Netlify-style redirects, including Cloudflare Pages.
 
 ## Assets
 
 - `assets/images/devwp-sites.webp` - DevWP sites list screenshot.
 - `assets/images/devwp-site-detail.webp` - DevWP site detail screenshot.
+- `assets/images/work/{slug}/desktop.webp`, `tablet.webp`, and `mobile.webp` -
+  responsive screenshots for each live site.
 - `assets/images/spizeak-avatar.avif` - high-resolution portrait avatar.
 - `public/fonts/` - Instrument Serif and Inter, served locally to avoid third-party font requests.

@@ -4,7 +4,7 @@ public_dir = "public"
 [web.app]
 
 # HTML title tag content
-title = "Max Trewhitt | Developer tools and web systems"
+title = "Max Trewhitt | Founder & Principal Engineer"
 
 # wasm-bindgen emits exception-handling tags for JSPI wrappers. Enable them
 # for wasm-opt so release builds validate instead of failing.

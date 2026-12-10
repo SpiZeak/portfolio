@@ -22,34 +22,34 @@ pub const SITE: Site = Site {
 pub const NAV_LINKS: &[NavLink] = &[
     NavLink {
         label: "DevWP",
-        href: "#devwp",
+        href: "/#devwp",
     },
     NavLink {
         label: "Bolag & alias",
-        href: "#ventures",
+        href: "/#ventures",
     },
     NavLink {
         label: "Arbete",
-        href: "#work",
+        href: "/work",
     },
     NavLink {
         label: "Anteckningar",
-        href: "#notes",
+        href: "/#notes",
     },
     NavLink {
         label: "Kontakt",
-        href: "#contact",
+        href: "/#contact",
     },
 ];
 
 pub const HERO_CTAS: &[Link] = &[
     Link {
         label: "Se DevWP",
-        href: "#devwp",
+        href: "/#devwp",
     },
     Link {
         label: "Läs anteckningarna",
-        href: "#notes",
+        href: "/#notes",
     },
 ];
 
@@ -249,8 +249,21 @@ pub const UI: UiCopy = UiCopy {
     skip_to_content: "Hoppa till innehållet",
     open_menu: "Öppna menyn",
     close_menu: "Stäng menyn",
-    view_project: "Öppna projekt",
-    close_dialog: "Stäng dialogen",
+    view_project: "Visa projekt",
+    all_work: "Allt arbete",
+    back_home: "Tillbaka till startsidan",
+    previous_project: "Föregående projekt",
+    next_project: "Nästa projekt",
+    project_navigation: "Projektnavigering",
+    screenshots_heading: "Responsiva skärmbilder",
+    screenshots_intro: "Samma sida i dator-, surfplatte- och mobilbredd.",
+    screenshot_label: "Skärmbild",
+    open_screenshot: "Öppna i full storlek",
+    device_desktop: "Dator",
+    device_tablet: "Surfplatta",
+    device_mobile: "Mobil",
+    not_found_title: "Sidan hittades inte",
+    not_found_body: "Sidan du letade efter finns inte.",
     problem: "Problemet",
     solution: "Vad jag gjorde",
     highlights: "Detaljer",

@@ -35,7 +35,7 @@ pub fn Navbar(
                 class: "mx-auto flex h-[72px] max-w-[1200px] items-center justify-between px-6 sm:px-8 lg:px-12",
                 aria_label: ui.primary_nav,
                 a {
-                    href: "#top",
+                    href: "/",
                     class: "flex items-baseline gap-3",
                     onclick: move |_| menu_open.set(false),
                     span { class: "font-display text-xl leading-none text-ink", "{site.name}" }

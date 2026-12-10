@@ -1,0 +1,164 @@
+//! Project detail page: case study, responsive screenshots, links, and
+//! previous/next navigation.
+
+use dioxus::prelude::*;
+
+use crate::components::{ActionLink, ActionVariant, DeviceGallery, Icon, IconName, PageMeta};
+use crate::data::Locale;
+use crate::screenshots::{self, Device};
+
+#[component]
+pub fn ProjectPage(slug: String) -> Element {
+    let locale = use_context::<Locale>();
+    let ui = locale.ui;
+    let site = locale.site;
+    let projects = locale.projects;
+    let Some(index) = projects.iter().position(|project| project.slug == slug) else {
+        return rsx! {
+            super::NotFound { segments: vec!["work".to_string(), slug] }
+        };
+    };
+
+    let project = projects[index];
+    let previous = projects[(index + projects.len() - 1) % projects.len()];
+    let next = projects[(index + 1) % projects.len()];
+    let screens = screenshots::for_slug(project.slug);
+    let og_image = screens
+        .iter()
+        .find(|shot| shot.device == Device::Desktop)
+        .map(|shot| shot.src.to_string());
+    let category_line = project
+        .categories
+        .iter()
+        .map(|category| category.label(locale.lang))
+        .collect::<Vec<_>>()
+        .join(" · ");
+    let tag_line = project.tags.join(" · ");
+
+    rsx! {
+        PageMeta {
+            title: format!("{} | {}", project.title, site.name),
+            description: project.summary.to_string(),
+            path: format!("/work/{}", project.slug),
+            image: og_image,
+        }
+        article { class: "pb-20 pt-28 sm:pb-28 sm:pt-36",
+            div { class: "mx-auto max-w-[1200px] px-6 sm:px-8 lg:px-12",
+                a {
+                    href: "/work",
+                    class: "inline-flex items-center gap-2 text-sm text-muted transition-colors duration-150 hover:text-ink",
+                    Icon {
+                        name: IconName::ArrowLeft,
+                        size: 15,
+                        class: "text-dim",
+                    }
+                    span { "{ui.all_work} ({projects.len()})" }
+                }
+
+                header { class: "mt-8 grid gap-10 lg:grid-cols-[0.64fr_0.36fr] lg:gap-16",
+                    div {
+                        p { class: "text-xs text-dim", "{project.status} · {category_line}" }
+                        h1 { class: "mt-3 max-w-3xl font-display text-5xl font-normal leading-[1.02] tracking-tight text-balance text-ink sm:text-6xl",
+                            "{project.title}"
+                        }
+                        p { class: "mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg",
+                            "{project.subtitle}"
+                        }
+                        p { class: "mt-6 max-w-2xl text-base leading-relaxed text-muted",
+                            "{project.summary}"
+                        }
+                        p { class: "mt-5 text-sm text-dim", "{tag_line}" }
+                    }
+
+                    aside { class: "lg:pt-1",
+                        h2 { class: "text-xs text-dim", "{ui.links}" }
+                        div { class: "mt-4 flex flex-col items-start gap-3",
+                            for (index, link) in project.links.iter().enumerate() {
+                                ActionLink {
+                                    key: "{link.href}",
+                                    label: link.label.to_string(),
+                                    href: link.href.to_string(),
+                                    variant: if index == 0 { ActionVariant::Primary } else { ActionVariant::Text },
+                                }
+                            }
+                        }
+                    }
+                }
+
+                if !screens.is_empty() {
+                    section {
+                        class: "mt-14 border-t border-hairline pt-10",
+                        aria_labelledby: "screenshots-title",
+                        h2 {
+                            id: "screenshots-title",
+                            class: "scroll-mt-28 font-display text-3xl leading-tight text-ink",
+                            "{ui.screenshots_heading}"
+                        }
+                        p { class: "mt-2 max-w-xl text-sm leading-relaxed text-muted",
+                            "{ui.screenshots_intro}"
+                        }
+                        DeviceGallery { project }
+                    }
+                }
+
+                div { class: "mt-16 grid gap-10 border-t border-hairline pt-10 lg:grid-cols-[0.36fr_0.64fr] lg:gap-16",
+                    div {
+                        h2 { class: "font-display text-2xl text-ink", "{ui.problem}" }
+                        p { class: "mt-3 text-base leading-relaxed text-muted", "{project.problem}" }
+                    }
+                    div {
+                        h2 { class: "font-display text-2xl text-ink", "{ui.solution}" }
+                        p { class: "mt-3 text-base leading-relaxed text-muted", "{project.solution}" }
+                    }
+                }
+
+                section {
+                    class: "mt-12 border-t border-hairline pt-10",
+                    aria_labelledby: "highlights-title",
+                    h2 {
+                        id: "highlights-title",
+                        class: "scroll-mt-28 font-display text-2xl text-ink",
+                        "{ui.highlights}"
+                    }
+                    ul { class: "mt-4 grid gap-3 sm:grid-cols-2 sm:gap-x-10",
+                        for highlight in project.highlights {
+                            li {
+                                key: "{highlight}",
+                                class: "flex items-start gap-3 text-sm leading-relaxed text-muted",
+                                Icon { name: IconName::Check, size: 16, class: "mt-0.5 text-rust" }
+                                span { "{highlight}" }
+                            }
+                        }
+                    }
+                }
+
+                nav {
+                    class: "mt-16 grid gap-6 border-t border-hairline pt-8 sm:grid-cols-2",
+                    aria_label: ui.project_navigation,
+                    a {
+                        href: format!("/work/{}", previous.slug),
+                        class: "group border border-hairline p-5 transition-colors duration-150 hover:border-rust",
+                        span { class: "flex items-center gap-2 text-xs text-dim",
+                            Icon { name: IconName::ArrowLeft, size: 14 }
+                            "{ui.previous_project}"
+                        }
+                        span { class: "mt-2 block font-display text-2xl leading-tight text-ink transition-colors duration-150 group-hover:text-rust",
+                            "{previous.title}"
+                        }
+                    }
+                    a {
+                        href: format!("/work/{}", next.slug),
+                        class: "group border border-hairline p-5 text-right transition-colors duration-150 hover:border-rust",
+                        span { class: "flex items-center justify-end gap-2 text-xs text-dim",
+                            "{ui.next_project}"
+                            Icon { name: IconName::ArrowRight, size: 14 }
+                        }
+                        span { class: "mt-2 block font-display text-2xl leading-tight text-ink transition-colors duration-150 group-hover:text-rust",
+                            "{next.title}"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

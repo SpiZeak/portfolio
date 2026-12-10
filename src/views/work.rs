@@ -1,0 +1,43 @@
+//! Work index: every project with category filters.
+
+use dioxus::prelude::*;
+
+use crate::components::{PageMeta, ProjectList};
+use crate::data::Locale;
+
+#[component]
+pub fn WorkIndex() -> Element {
+    let locale = use_context::<Locale>();
+    let site = locale.site;
+
+    rsx! {
+        PageMeta {
+            title: format!("{} | {}", locale.projects_section.title, site.name),
+            description: locale.projects_section.intro.to_string(),
+            path: "/work".to_string(),
+        }
+        section {
+            id: "work",
+            class: "pb-20 pt-28 sm:pb-28 sm:pt-36",
+            div { class: "mx-auto max-w-[1200px] px-6 sm:px-8 lg:px-12",
+                a {
+                    href: "/",
+                    class: "inline-flex items-center gap-2 text-sm text-muted transition-colors duration-150 hover:text-ink",
+                    "← {locale.ui.back_home}"
+                }
+                header { class: "mt-8 max-w-2xl",
+                    h1 { class: "font-display text-4xl font-normal leading-[1.05] tracking-tight text-balance text-ink sm:text-5xl",
+                        "{locale.projects_section.title}"
+                    }
+                    p { class: "mt-5 max-w-xl text-base leading-relaxed text-muted",
+                        "{locale.projects_section.intro}"
+                    }
+                }
+                ProjectList {
+                    projects: locale.projects.to_vec(),
+                    show_filters: true,
+                }
+            }
+        }
+    }
+}

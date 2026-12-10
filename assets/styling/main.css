@@ -79,22 +79,6 @@ body {
   transform: translateY(0);
 }
 
-.project-dialog {
-  width: 100%;
-  max-width: min(42rem, calc(100vw - 2rem));
-  margin: auto;
-  padding: 0;
-  border: 1px solid #3a332b;
-  border-radius: 0;
-  background-color: #181512;
-  color: #f3ede3;
-  box-shadow: 0 24px 60px -24px rgb(0 0 0 / 0.85);
-}
-
-.project-dialog::backdrop {
-  background-color: rgb(8 7 6 / 0.78);
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
