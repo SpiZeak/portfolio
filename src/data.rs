@@ -255,8 +255,8 @@ pub struct UiCopy {
 pub const SITE: Site = Site {
     name: "Max Trewhitt",
     handle: "@SpiZeak",
-    role: "Founder & Principal Engineer",
-    headline: "I build DevWP, a local WordPress manager written in Rust.",
+    role: "Co-Founder & CTO",
+    headline: "I build the platform Swedish electricians run their business on.",
     subheadline: "I'm Max Trewhitt. I lead engineering at Elezta, and Trewhitt is the alias I use for my own tools and writing. Most of my time goes into native tooling, public sites, and the infrastructure underneath both.",
     motto: "An idiot admires complexity, a genius admires simplicity.",
     motto_author: "Terry A. Davis",
@@ -432,7 +432,7 @@ pub const GROUPS_SECTION: SectionCopy = SectionCopy {
 pub const GROUPS: &[Group] = &[
     Group {
         name: "Elezta",
-        role: "Co-Founder & Lead Engineer",
+        role: "Co-Founder & CTO",
         summary: "Quoting, work orders, supplier catalogs, and Swish/Stripe invoicing for electrical contractors.",
         links: &[
             Link {
@@ -480,7 +480,7 @@ pub const PROJECTS: &[Project] = &[
         title: "Elezta",
         subtitle: "An operations platform for Swedish electrical contractors",
         status: "Live",
-        role: "Co-founder & CTO",
+        role: "Co-Founder & CTO",
         period: "Ongoing",
         team: "Product team",
         result: "Quoting, invoicing, self-inspection, and CAD are in production with electrical contractors.",

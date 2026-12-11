@@ -14,7 +14,7 @@ pub const PROJECTS: &[Project] = &[
         title: "Elezta",
         subtitle: "En plattform för hela vardagen hos svenska elentreprenörer",
         status: "Live",
-        role: "Medgrundare & CTO",
+        role: "Medgrundare och teknisk chef",
         period: "Pågående",
         team: "Produktteam",
         result: "Offerter, fakturor, egenkontroll och CAD är i produktion hos elentreprenörer.",

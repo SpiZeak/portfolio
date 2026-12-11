@@ -8,8 +8,8 @@ use crate::data::{
 pub const SITE: Site = Site {
     name: "Max Trewhitt",
     handle: "@SpiZeak",
-    role: "Grundare & chefsingenjör",
-    headline: "Jag bygger DevWP, en lokal WordPress-hanterare i Rust.",
+    role: "Medgrundare och teknisk chef",
+    headline: "Jag bygger plattformen som svenska elektriker driver sina företag med.",
     subheadline: "Jag heter Max Trewhitt, medgrundare med ansvar för tekniken på Elezta. Trewhitt är aliaset jag använder för mina egna verktyg och texter. Det mesta av min tid går till native verktyg, publika sajter och infrastrukturen bakom dem.",
     motto: "An idiot admires complexity, a genius admires simplicity.",
     motto_author: "Terry A. Davis",
@@ -171,7 +171,7 @@ pub const GROUPS_SECTION: SectionCopy = SectionCopy {
 pub const GROUPS: &[Group] = &[
     Group {
         name: "Elezta",
-        role: "Medgrundare & chefsingenjör",
+        role: "Medgrundare och teknisk chef",
         summary: "Offerter, arbetsorder, leverantörskataloger och Swish/Stripe-fakturering för elentreprenörer.",
         links: &[
             Link {
