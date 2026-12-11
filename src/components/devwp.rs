@@ -47,7 +47,7 @@ pub fn DevWpSpotlight() -> Element {
                         width: 1200,
                         height: 800,
                         decoding: "async",
-                        class: "w-full border border-hairline bg-panel",
+                        class: "media-swap w-full border border-hairline bg-panel",
                     }
                     div { class: "mt-4 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between",
                         figcaption {
@@ -58,7 +58,7 @@ pub fn DevWpSpotlight() -> Element {
                         div { class: "flex shrink-0 items-center gap-2",
                             button {
                                 r#type: "button",
-                                class: "grid h-10 w-10 place-items-center border border-hairline text-muted transition-colors duration-150 hover:border-rust hover:text-ink",
+                                class: "grid h-10 w-10 place-items-center border border-hairline text-muted transition duration-150 hover:border-rust hover:text-ink active:translate-y-px",
                                 aria_label: ui.previous_screenshot,
                                 onclick: move |_| slide.set(previous),
                                 Icon { name: IconName::ArrowLeft, size: 18 }
@@ -70,7 +70,7 @@ pub fn DevWpSpotlight() -> Element {
                             }
                             button {
                                 r#type: "button",
-                                class: "grid h-10 w-10 place-items-center border border-hairline text-muted transition-colors duration-150 hover:border-rust hover:text-ink",
+                                class: "grid h-10 w-10 place-items-center border border-hairline text-muted transition duration-150 hover:border-rust hover:text-ink active:translate-y-px",
                                 aria_label: ui.next_screenshot,
                                 onclick: move |_| slide.set(next),
                                 Icon { name: IconName::ArrowRight, size: 18 }

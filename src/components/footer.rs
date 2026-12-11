@@ -40,7 +40,7 @@ pub fn Footer() -> Element {
                                         Icon {
                                             name: IconName::ArrowUpRight,
                                             size: 15,
-                                            class: "shrink-0 text-dim transition-colors duration-150 group-hover:text-rust",
+                                            class: "shrink-0 text-dim transition duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-rust",
                                         }
                                     }
                                     span { class: "mt-1 block text-sm leading-relaxed text-muted", "{link.description}" }

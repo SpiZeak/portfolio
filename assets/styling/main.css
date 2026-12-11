@@ -79,6 +79,137 @@ body {
   transform: translateY(0);
 }
 
+/* Motion helpers. Distances stay small and durations short so the page keeps
+   its editorial calm; the reduced-motion rule below disables all of it. */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes media-swap {
+  from {
+    opacity: 0.4;
+    transform: scale(1.01);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes details-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes status-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(217 119 69 / 0);
+  }
+  50% {
+    box-shadow: 0 0 0 3px rgb(217 119 69 / 0.16);
+  }
+}
+
+.rise-in {
+  animation: rise-in 500ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.rise-in-delay-1 {
+  animation-delay: 70ms;
+}
+
+.rise-in-delay-2 {
+  animation-delay: 140ms;
+}
+
+.rise-in-delay-3 {
+  animation-delay: 210ms;
+}
+
+.page-in {
+  animation: rise-in 400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.menu-in {
+  animation: menu-in 200ms ease-out;
+}
+
+.media-swap {
+  animation: media-swap 320ms ease-out;
+}
+
+.status-pulse {
+  animation: status-pulse 3.2s ease-in-out infinite;
+}
+
+/* Nav links grow a hairline under the pointer. `aria-current="page"` keeps the
+   current section marked after the transition finishes. */
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  position: absolute;
+  right: 0;
+  bottom: -0.4rem;
+  left: 0;
+  height: 1px;
+  background-color: #d97745;
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 200ms ease-out;
+}
+
+.nav-link:hover::after,
+.nav-link:focus-visible::after,
+.nav-link[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+/* Rows fade in when a filter inserts them, and when the list first mounts. */
+.project-row {
+  transition: opacity 220ms ease-out, translate 220ms ease-out;
+}
+
+@starting-style {
+  .project-row {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+
+/* Native disclosure jumps open; ease the body in while keeping the element a
+   plain <details> for keyboard and screen-reader behaviour. */
+details[open] > p {
+  animation: details-reveal 220ms ease-out;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -88,8 +219,10 @@ body {
   *::before,
   *::after {
     animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
     transition-duration: 0.001ms !important;
+    transition-delay: 0ms !important;
   }
 }

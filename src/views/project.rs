@@ -39,21 +39,21 @@ pub fn ProjectPage(slug: String) -> Element {
     let tag_line = project.tags.join(" · ");
 
     rsx! {
-        PageMeta {
-            title: format!("{} | {}", project.title, site.name),
-            description: project.summary.to_string(),
-            path: format!("/work/{}", project.slug),
-            image: og_image,
-        }
-        article { class: "pb-20 pt-28 sm:pb-28 sm:pt-36",
+        article { key: "{slug}", class: "page-in pb-20 pt-28 sm:pb-28 sm:pt-36",
+            PageMeta {
+                title: format!("{} | {}", project.title, site.name),
+                description: project.summary.to_string(),
+                path: format!("/work/{}", project.slug),
+                image: og_image,
+            }
             div { class: "mx-auto max-w-[1200px] px-6 sm:px-8 lg:px-12",
                 a {
                     href: "/work",
-                    class: "inline-flex items-center gap-2 text-sm text-muted transition-colors duration-150 hover:text-ink",
+                    class: "group inline-flex items-center gap-2 text-sm text-muted transition-colors duration-150 hover:text-ink",
                     Icon {
                         name: IconName::ArrowLeft,
                         size: 15,
-                        class: "text-dim",
+                        class: "text-dim transition duration-150 group-hover:-translate-x-0.5 group-hover:text-rust",
                     }
                     span { "{ui.all_work} ({projects.len()})" }
                 }
@@ -169,9 +169,9 @@ pub fn ProjectPage(slug: String) -> Element {
                     aria_label: ui.project_navigation,
                     a {
                         href: format!("/work/{}", previous.slug),
-                        class: "group border border-hairline p-5 transition-colors duration-150 hover:border-rust",
+                        class: "group border border-hairline p-5 transition-colors duration-150 hover:border-rust hover:bg-panel/40",
                         span { class: "flex items-center gap-2 text-xs text-dim",
-                            Icon { name: IconName::ArrowLeft, size: 14 }
+                            Icon { name: IconName::ArrowLeft, size: 14, class: "transition duration-150 group-hover:-translate-x-0.5 group-hover:text-rust" }
                             "{ui.previous_project}"
                         }
                         span { class: "mt-2 block font-display text-2xl leading-tight text-ink transition-colors duration-150 group-hover:text-rust",
@@ -180,10 +180,10 @@ pub fn ProjectPage(slug: String) -> Element {
                     }
                     a {
                         href: format!("/work/{}", next.slug),
-                        class: "group border border-hairline p-5 text-right transition-colors duration-150 hover:border-rust",
+                        class: "group border border-hairline p-5 text-right transition-colors duration-150 hover:border-rust hover:bg-panel/40",
                         span { class: "flex items-center justify-end gap-2 text-xs text-dim",
                             "{ui.next_project}"
-                            Icon { name: IconName::ArrowRight, size: 14 }
+                            Icon { name: IconName::ArrowRight, size: 14, class: "transition duration-150 group-hover:translate-x-0.5 group-hover:text-rust" }
                         }
                         span { class: "mt-2 block font-display text-2xl leading-tight text-ink transition-colors duration-150 group-hover:text-rust",
                             "{next.title}"

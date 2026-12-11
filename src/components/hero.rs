@@ -25,14 +25,14 @@ pub fn Hero() -> Element {
             div { class: "mx-auto max-w-[1200px] px-6 sm:px-8 lg:px-12",
                 div { class: "grid gap-14 lg:grid-cols-[minmax(0,1.35fr)_minmax(17rem,0.65fr)] lg:gap-20",
                     div {
-                        p { class: "text-sm text-muted", "{site.role}" }
-                        h1 { class: "mt-5 max-w-3xl font-display text-5xl font-normal {heading_leading} tracking-tight text-balance text-ink sm:text-6xl lg:text-7xl",
+                        p { class: "rise-in text-sm text-muted", "{site.role}" }
+                        h1 { class: "rise-in rise-in-delay-1 mt-5 max-w-3xl font-display text-5xl font-normal {heading_leading} tracking-tight text-balance text-ink sm:text-6xl lg:text-7xl",
                             "{site.headline}"
                         }
-                        p { class: "mt-7 max-w-xl text-base leading-relaxed text-muted sm:text-lg",
+                        p { class: "rise-in rise-in-delay-2 mt-7 max-w-xl text-base leading-relaxed text-muted sm:text-lg",
                             "{site.subheadline}"
                         }
-                        div { class: "mt-8 flex flex-wrap items-center gap-x-6 gap-y-3",
+                        div { class: "rise-in rise-in-delay-3 mt-8 flex flex-wrap items-center gap-x-6 gap-y-3",
                             for (index, cta) in locale.hero_ctas.iter().enumerate() {
                                 ActionLink {
                                     key: "{cta.href}",
@@ -44,7 +44,7 @@ pub fn Hero() -> Element {
                         }
                     }
 
-                    aside { class: "lg:pt-1",
+                    aside { class: "rise-in rise-in-delay-2 lg:pt-1",
                         div { class: "grid gap-3 sm:grid-cols-[20rem_minmax(0,1fr)] sm:items-start sm:gap-8 lg:block lg:max-w-[20rem]",
                             figure { class: "max-w-[20rem]",
                                 img {
@@ -71,7 +71,7 @@ pub fn Hero() -> Element {
                                     rel: "noopener noreferrer",
                                     class: "group mt-3 flex items-center justify-between gap-4 border-t border-hairline pt-4 sm:mt-0 lg:mt-6",
                                     span { class: "flex items-center gap-2.5",
-                                        span { class: "h-1.5 w-1.5 shrink-0 rounded-full bg-rust" }
+                                        span { class: "status-pulse h-1.5 w-1.5 shrink-0 rounded-full bg-rust" }
                                         span {
                                             span { class: "block text-sm text-muted transition-colors duration-150 group-hover:text-ink",
                                                 "{ui.shipping_devwp}"
@@ -82,7 +82,7 @@ pub fn Hero() -> Element {
                                     Icon {
                                         name: IconName::ArrowUpRight,
                                         size: 15,
-                                        class: "shrink-0 text-dim transition-colors duration-150 group-hover:text-rust",
+                                        class: "shrink-0 text-dim transition duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-rust",
                                     }
                                 }
                             }

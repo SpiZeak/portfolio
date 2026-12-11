@@ -37,7 +37,9 @@ pub fn ActionLink(
 ) -> Element {
     let external = href.starts_with("http://") || href.starts_with("https://");
     let variant_class = match variant {
-        ActionVariant::Primary => "bg-rust px-5 py-3 text-void hover:bg-amber",
+        ActionVariant::Primary => {
+            "bg-rust px-5 py-3 text-void hover:bg-amber active:translate-y-px"
+        }
         ActionVariant::Text => {
             "text-ink underline decoration-hairline underline-offset-4 hover:decoration-rust"
         }
@@ -51,7 +53,7 @@ pub fn ActionLink(
     rsx! {
         a {
             href: "{href}",
-            class: "group inline-flex items-center gap-2 text-sm font-medium transition-colors duration-150 {variant_class} {class}",
+            class: "group inline-flex items-center gap-2 text-sm font-medium transition duration-150 {variant_class} {class}",
             target: external.then_some("_blank"),
             rel: external.then_some("noopener noreferrer"),
             span { "{label}" }

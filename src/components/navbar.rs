@@ -3,6 +3,7 @@
 use dioxus::prelude::*;
 
 use crate::data::Locale;
+use crate::routes::Route;
 
 use super::icons::{Icon, IconName};
 
@@ -17,6 +18,10 @@ pub fn Navbar(
     let site = locale.site;
     let ui = locale.ui;
     let mut menu_open = use_signal(|| false);
+    let work_active = matches!(
+        use_route::<Route>(),
+        Route::WorkIndex {} | Route::ProjectPage { .. }
+    );
     let alternate_icon = if alternate_language.starts_with("sv") {
         IconName::FlagSweden
     } else {
@@ -46,7 +51,8 @@ pub fn Navbar(
                         a {
                             key: "{link.href}",
                             href: "{link.href}",
-                            class: "text-sm text-muted transition-colors duration-150 hover:text-ink",
+                            class: "nav-link text-sm text-muted transition-colors duration-150 hover:text-ink",
+                            aria_current: if work_active && link.href == "/work" { "page" } else { "false" },
                             "{link.label}"
                         }
                     }
@@ -85,13 +91,18 @@ pub fn Navbar(
             if menu_open() {
                 div {
                     id: "mobile-nav",
-                    class: "border-t border-hairline bg-void px-6 pb-6 pt-2 md:hidden",
+                    class: "menu-in border-t border-hairline bg-void px-6 pb-6 pt-2 md:hidden",
                     nav { aria_label: ui.mobile_nav, class: "flex flex-col",
                         for link in locale.nav_links {
                             a {
                                 key: "{link.href}",
                                 href: "{link.href}",
-                                class: "border-b border-hairline/70 py-3 text-sm text-muted transition-colors duration-150 hover:text-ink",
+                                class: if work_active && link.href == "/work" {
+                                    "border-b border-hairline/70 py-3 text-sm text-ink transition-colors duration-150 hover:text-ink"
+                                } else {
+                                    "border-b border-hairline/70 py-3 text-sm text-muted transition-colors duration-150 hover:text-ink"
+                                },
+                                aria_current: if work_active && link.href == "/work" { "page" } else { "false" },
                                 onclick: move |_| menu_open.set(false),
                                 "{link.label}"
                             }

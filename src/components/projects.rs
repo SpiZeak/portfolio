@@ -104,7 +104,7 @@ fn ProjectRow(project: Project) -> Element {
         a {
             id: format!("project-card-{}", project.slug),
             href: "{href}",
-            class: "group block w-full border-b border-hairline py-10 text-left",
+            class: "project-row group block w-full border-b border-hairline py-10 text-left",
             span { class: "sr-only", "{ui.view_project}: " }
             span { class: "grid gap-6 lg:grid-cols-[0.42fr_0.58fr] lg:items-center lg:gap-10",
                 ProjectThumb { project }
@@ -148,19 +148,22 @@ fn ProjectThumb(project: Project) -> Element {
     let locale = use_context::<Locale>();
     let ui = locale.ui;
     let shots = screenshots::for_slug(project.slug);
-    let frame_class = "aspect-[16/10] w-full border border-hairline bg-panel object-cover object-top transition-colors duration-150 group-hover:border-rust";
+    let frame_class =
+        "h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]";
 
     if let Some(shot) = shots.first() {
         let alt = format!("{}: {}", ui.screenshot_label, project.title);
         rsx! {
-            img {
-                src: shot.src,
-                alt,
-                width: shot.width,
-                height: shot.height,
-                loading: "lazy",
-                decoding: "async",
-                class: "{frame_class}",
+            div { class: "aspect-[16/10] w-full overflow-hidden border border-hairline bg-panel transition-colors duration-150 group-hover:border-rust",
+                img {
+                    src: shot.src,
+                    alt,
+                    width: shot.width,
+                    height: shot.height,
+                    loading: "lazy",
+                    decoding: "async",
+                    class: "{frame_class}",
+                }
             }
         }
     } else {
@@ -171,8 +174,8 @@ fn ProjectThumb(project: Project) -> Element {
             .take(3)
             .collect();
         rsx! {
-            div { class: "grid aspect-[16/10] w-full place-items-center border border-hairline bg-panel transition-colors duration-150 group-hover:border-rust",
-                span { class: "font-display text-3xl text-dim", "{initials}" }
+            div { class: "grid aspect-[16/10] w-full place-items-center overflow-hidden border border-hairline bg-panel transition-colors duration-150 group-hover:border-rust",
+                span { class: "font-display text-3xl text-dim transition-transform duration-500 group-hover:scale-[1.04]", "{initials}" }
             }
         }
     }

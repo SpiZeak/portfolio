@@ -73,7 +73,7 @@ fn DeviceFrame(shot: DeviceShot, alt: String) -> Element {
     match shot.device {
         Device::Desktop => rsx! {
             div { class: "flex w-full flex-col items-center",
-                div { class: "relative w-full rounded-[0.85rem] border border-[#4a4239]/70 bg-[linear-gradient(145deg,#2f2a24,#171410)] p-[7px] shadow-[0_30px_60px_-28px_rgba(0,0,0,0.95)] transition-colors duration-150 group-hover:border-rust/60",
+                div { class: "relative w-full rounded-[0.85rem] border border-[#4a4239]/70 bg-[linear-gradient(145deg,#2f2a24,#171410)] p-[7px] shadow-[0_30px_60px_-28px_rgba(0,0,0,0.95)] transition duration-300 group-hover:-translate-y-0.5 group-hover:border-rust/60",
                     div { class: "relative overflow-hidden rounded-[0.45rem] border border-black/60 bg-panel",
                         div { class: "flex items-center gap-1.5 border-b border-hairline bg-[#1b1815] px-3 py-2",
                             span { class: "h-1.5 w-1.5 rounded-full bg-rust/80" }
@@ -107,7 +107,7 @@ fn DeviceFrame(shot: DeviceShot, alt: String) -> Element {
                 div { class: "absolute -right-[3px] top-[18%] h-12 w-[3px] rounded-r-full bg-[#4a4239]" }
                 div { class: "absolute -left-[3px] top-[14%] h-8 w-[3px] rounded-l-full bg-[#3a332b]" }
                 div { class: "absolute -left-[3px] top-[24%] h-8 w-[3px] rounded-l-full bg-[#3a332b]" }
-                div { class: "relative rounded-[1.6rem] border border-[#4a4239]/70 bg-[linear-gradient(145deg,#2f2a24,#171410)] p-[10px] shadow-[0_28px_55px_-28px_rgba(0,0,0,0.95)] transition-colors duration-150 group-hover:border-rust/60",
+                div { class: "relative rounded-[1.6rem] border border-[#4a4239]/70 bg-[linear-gradient(145deg,#2f2a24,#171410)] p-[10px] shadow-[0_28px_55px_-28px_rgba(0,0,0,0.95)] transition duration-300 group-hover:-translate-y-0.5 group-hover:border-rust/60",
                     div { class: "relative overflow-hidden rounded-[1.05rem] border border-black/60 bg-panel",
                         img {
                             src: shot.src,
@@ -129,7 +129,7 @@ fn DeviceFrame(shot: DeviceShot, alt: String) -> Element {
                 div { class: "absolute -right-[3px] top-[22%] h-10 w-[3px] rounded-r-full bg-[#4a4239]" }
                 div { class: "absolute -left-[3px] top-[16%] h-7 w-[3px] rounded-l-full bg-[#3a332b]" }
                 div { class: "absolute -left-[3px] top-[24%] h-7 w-[3px] rounded-l-full bg-[#3a332b]" }
-                div { class: "relative rounded-[2.35rem] border border-[#4a4239]/70 bg-[linear-gradient(145deg,#2f2a24,#171410)] p-[9px] shadow-[0_30px_60px_-26px_rgba(0,0,0,0.95)] transition-colors duration-150 group-hover:border-rust/60",
+                div { class: "relative rounded-[2.35rem] border border-[#4a4239]/70 bg-[linear-gradient(145deg,#2f2a24,#171410)] p-[9px] shadow-[0_30px_60px_-26px_rgba(0,0,0,0.95)] transition duration-300 group-hover:-translate-y-0.5 group-hover:border-rust/60",
                     div { class: "relative overflow-hidden rounded-[1.85rem] border border-black/60 bg-panel",
                         img {
                             src: shot.src,

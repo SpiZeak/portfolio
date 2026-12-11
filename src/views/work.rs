@@ -18,7 +18,7 @@ pub fn WorkIndex() -> Element {
         }
         section {
             id: "work",
-            class: "pb-20 pt-28 sm:pb-28 sm:pt-36",
+            class: "page-in pb-20 pt-28 sm:pb-28 sm:pt-36",
             div { class: "mx-auto max-w-[1200px] px-6 sm:px-8 lg:px-12",
                 a {
                     href: "/",
