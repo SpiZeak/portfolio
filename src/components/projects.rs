@@ -1,11 +1,12 @@
-//! Selected work: a featured project followed by compact rows, with optional
-//! filters and a link to the full work index.
+//! Selected work: large project rows with optional filters and a link to the
+//! full work index.
 
 use dioxus::prelude::*;
 
 use super::icons::{Icon, IconName};
 use super::primitives::ActionLink;
 use crate::data::{Locale, Project, ProjectCategory};
+use crate::screenshots;
 
 /// Number of projects matching a category filter.
 fn project_count(projects: &[Project], category: ProjectCategory) -> usize {
@@ -24,9 +25,9 @@ fn filter_class(active: bool) -> &'static str {
     }
 }
 
-/// Project list with optional category filters. The first visible project is
-/// rendered as a larger feature. `limit` truncates the filtered list, which
-/// keeps the home page short while the index page shows everything.
+/// Project list with optional category filters. Every project uses the same
+/// large image-left layout. `limit` truncates the filtered list, which keeps
+/// the home page short while the index page shows everything.
 #[component]
 pub fn ProjectList(
     projects: Vec<Project>,
@@ -75,11 +76,10 @@ pub fn ProjectList(
         }
 
         div { class: "mt-10 border-t border-hairline",
-            for (index, project) in filtered().into_iter().enumerate() {
+            for project in filtered() {
                 ProjectRow {
                     key: "{project.slug}",
                     project,
-                    featured: index == 0,
                 }
             }
         }
@@ -95,79 +95,84 @@ pub fn ProjectList(
     }
 }
 
-/// One project row. The first result is rendered as a larger feature.
+/// One project row: a large screenshot with the case study text to the right.
 #[component]
-fn ProjectRow(project: Project, featured: bool) -> Element {
+fn ProjectRow(project: Project) -> Element {
     let ui = use_context::<Locale>().ui;
     let href = format!("/work/{}", project.slug);
-    if featured {
-        rsx! {
-            a {
-                id: format!("project-card-{}", project.slug),
-                href: "{href}",
-                class: "group block w-full border-b border-hairline py-10 text-left",
-                span { class: "sr-only", "{ui.view_project}: " }
-                span { class: "grid gap-6 lg:grid-cols-[0.62fr_0.38fr] lg:gap-12",
-                    span { class: "block",
-                        span { class: "block text-xs text-dim", "{project.status}" }
-                        span { class: "mt-2 block max-w-2xl font-display text-3xl leading-tight text-ink transition-colors duration-150 group-hover:text-rust sm:text-4xl",
-                            "{project.title}"
-                        }
-                        span { class: "mt-4 block max-w-2xl text-base leading-relaxed text-muted", "{project.summary}" }
+    rsx! {
+        a {
+            id: format!("project-card-{}", project.slug),
+            href: "{href}",
+            class: "group block w-full border-b border-hairline py-10 text-left",
+            span { class: "sr-only", "{ui.view_project}: " }
+            span { class: "grid gap-6 lg:grid-cols-[0.42fr_0.58fr] lg:items-center lg:gap-10",
+                ProjectThumb { project }
+                span { class: "block min-w-0",
+                    span { class: "block text-xs text-dim", "{project.status}" }
+                    span { class: "mt-2 block max-w-2xl font-display text-3xl leading-tight text-ink transition-colors duration-150 group-hover:text-rust sm:text-4xl",
+                        "{project.title}"
                     }
-                    span { class: "block lg:pt-1",
-                        span { class: "block text-sm text-dim", "{project.subtitle}" }
-                        span { class: "mt-3 block text-sm text-muted",
-                            for (index, tag) in project.tags.iter().enumerate() {
-                                if index > 0 {
-                                    span { " · " }
-                                }
-                                span { "{tag}" }
+                    span { class: "mt-2 block max-w-2xl text-sm text-dim", "{project.subtitle}" }
+                    span { class: "mt-4 block max-w-2xl text-base leading-relaxed text-muted", "{project.summary}" }
+                    span { class: "mt-4 flex items-start gap-3 text-sm leading-relaxed text-ink",
+                        span { class: "mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-rust" }
+                        span { "{project.result}" }
+                    }
+                    span { class: "mt-4 block text-sm text-dim",
+                        for (index, tag) in project.tags.iter().enumerate() {
+                            if index > 0 {
+                                span { " · " }
                             }
+                            span { "{tag}" }
                         }
-                        span { class: "mt-6 inline-flex items-center gap-2 text-sm text-ink",
-                            "{ui.view_project}"
-                            Icon {
-                                name: IconName::ArrowRight,
-                                size: 15,
-                                class: "text-dim transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-rust",
-                            }
+                    }
+                    span { class: "mt-6 inline-flex items-center gap-2 text-sm text-ink",
+                        "{ui.view_project}"
+                        Icon {
+                            name: IconName::ArrowRight,
+                            size: 15,
+                            class: "text-dim transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-rust",
                         }
                     }
                 }
             }
         }
-    } else {
+    }
+}
+
+/// A screenshot thumbnail for project rows. Projects without a public site
+/// fall back to a monogram so every row keeps the same visual rhythm.
+#[component]
+fn ProjectThumb(project: Project) -> Element {
+    let locale = use_context::<Locale>();
+    let ui = locale.ui;
+    let shots = screenshots::for_slug(project.slug);
+    let frame_class = "aspect-[16/10] w-full border border-hairline bg-panel object-cover object-top transition-colors duration-150 group-hover:border-rust";
+
+    if let Some(shot) = shots.first() {
+        let alt = format!("{}: {}", ui.screenshot_label, project.title);
         rsx! {
-            a {
-                id: format!("project-card-{}", project.slug),
-                href: "{href}",
-                class: "group grid w-full gap-3 border-b border-hairline py-7 text-left sm:grid-cols-[0.34fr_0.66fr] sm:items-baseline sm:gap-8",
-                span { class: "sr-only", "{ui.view_project}: " }
-                span { class: "block",
-                    span { class: "block text-xs text-dim", "{project.status}" }
-                    span { class: "mt-1 block font-display text-2xl leading-tight text-ink transition-colors duration-150 group-hover:text-rust",
-                        "{project.title}"
-                    }
-                }
-                span { class: "block",
-                    span { class: "block text-sm leading-relaxed text-muted", "{project.summary}" }
-                    span { class: "mt-3 flex items-baseline justify-between gap-4",
-                        span { class: "block text-sm text-dim",
-                            for (index, tag) in project.tags.iter().enumerate() {
-                                if index > 0 {
-                                    span { " · " }
-                                }
-                                span { "{tag}" }
-                            }
-                        }
-                        Icon {
-                            name: IconName::ArrowRight,
-                            size: 15,
-                            class: "shrink-0 text-dim transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-rust",
-                        }
-                    }
-                }
+            img {
+                src: shot.src,
+                alt,
+                width: shot.width,
+                height: shot.height,
+                loading: "lazy",
+                decoding: "async",
+                class: "{frame_class}",
+            }
+        }
+    } else {
+        let initials: String = project
+            .title
+            .split(|character: char| character.is_whitespace() || character == '-')
+            .filter_map(|word| word.chars().next())
+            .take(3)
+            .collect();
+        rsx! {
+            div { class: "grid aspect-[16/10] w-full place-items-center border border-hairline bg-panel transition-colors duration-150 group-hover:border-rust",
+                span { class: "font-display text-3xl text-dim", "{initials}" }
             }
         }
     }

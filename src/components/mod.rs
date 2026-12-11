@@ -18,6 +18,9 @@ pub use hero::Hero;
 mod devwp;
 pub use devwp::DevWpSpotlight;
 
+mod elezta_architecture;
+pub use elezta_architecture::EleztaArchitecture;
+
 mod groups;
 pub use groups::GroupsSection;
 
@@ -29,6 +32,9 @@ pub use gallery::DeviceGallery;
 
 mod notes;
 pub use notes::NotesSection;
+
+mod related_notes;
+pub use related_notes::RelatedNotes;
 
 mod stack;
 pub use stack::StackSection;

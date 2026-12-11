@@ -3,9 +3,15 @@
 A portfolio for Max Trewhitt (SpiZeak). The home page covers DevWP, Elezta,
 Trewhitt, Osolo, selected work, short technical notes, and contact links. Work
 has its own index at `/work` and one detail page per project at
-`/work/{slug}`, with desktop, tablet, and mobile screenshots for the live
-sites. Client builds include Fågelskyddsgruppen, Sveriges Tamfågelförening,
-and Ninjatay.
+`/work/{slug}`. Each case study includes role, period, team, outcome, related
+notes, and desktop, tablet, and mobile screenshots for the live sites. The
+Elezta case study covers the SaaS platform, admin panel, and marketing site,
+with an architecture diagram and a note on the shared backend. Client builds
+include Fågelskyddsgruppen, Sveriges Tamfågelförening, and Ninjatay.
+
+The Notes section on the home page is a set of collapsed native `<details>`
+accordions. Project pages link to the relevant notes, and the matching
+accordion opens when the home page loads.
 
 The Trewhitt site is served in English at `trewhitt.au` and
 `max.trewhitt.au`, and in Swedish at `trewhitt.se` and `max.trewhitt.se`.
@@ -57,5 +63,7 @@ Netlify-style redirects, including Cloudflare Pages.
 - `assets/images/devwp-site-detail.webp` - DevWP site detail screenshot.
 - `assets/images/work/{slug}/desktop.webp`, `tablet.webp`, and `mobile.webp` -
   responsive screenshots for each live site.
+- `assets/images/work/elezta/` - the Elezta marketing site at desktop, tablet,
+  and mobile widths.
 - `assets/images/spizeak-avatar.avif` - high-resolution portrait avatar.
 - `public/fonts/` - Instrument Serif and Inter, served locally to avoid third-party font requests.

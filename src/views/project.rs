@@ -3,7 +3,10 @@
 
 use dioxus::prelude::*;
 
-use crate::components::{ActionLink, ActionVariant, DeviceGallery, Icon, IconName, PageMeta};
+use crate::components::{
+    ActionLink, ActionVariant, DeviceGallery, EleztaArchitecture, Icon, IconName, PageMeta,
+    RelatedNotes,
+};
 use crate::data::Locale;
 use crate::screenshots::{self, Device};
 
@@ -67,6 +70,22 @@ pub fn ProjectPage(slug: String) -> Element {
                         p { class: "mt-6 max-w-2xl text-base leading-relaxed text-muted",
                             "{project.summary}"
                         }
+                        dl {
+                            class: "mt-6 grid max-w-xl grid-cols-2 gap-x-6 gap-y-4 border-y border-hairline py-4 sm:grid-cols-3",
+                            aria_label: ui.project_at_a_glance,
+                            div {
+                                dt { class: "text-xs text-dim", "{ui.role}" }
+                                dd { class: "mt-1 text-sm text-ink", "{project.role}" }
+                            }
+                            div {
+                                dt { class: "text-xs text-dim", "{ui.period}" }
+                                dd { class: "mt-1 text-sm text-ink", "{project.period}" }
+                            }
+                            div {
+                                dt { class: "text-xs text-dim", "{ui.team}" }
+                                dd { class: "mt-1 text-sm text-ink", "{project.team}" }
+                            }
+                        }
                         p { class: "mt-5 text-sm text-dim", "{tag_line}" }
                     }
 
@@ -85,6 +104,11 @@ pub fn ProjectPage(slug: String) -> Element {
                     }
                 }
 
+                div { class: "mt-10 border-l-2 border-rust bg-panel/40 px-5 py-4 sm:px-6",
+                    p { class: "text-xs text-dim", "{ui.result}" }
+                    p { class: "mt-2 max-w-3xl text-base leading-relaxed text-ink", "{project.result}" }
+                }
+
                 if !screens.is_empty() {
                     section {
                         class: "mt-14 border-t border-hairline pt-10",
@@ -99,6 +123,10 @@ pub fn ProjectPage(slug: String) -> Element {
                         }
                         DeviceGallery { project }
                     }
+                }
+
+                if project.slug == "elezta" {
+                    EleztaArchitecture {}
                 }
 
                 div { class: "mt-16 grid gap-10 border-t border-hairline pt-10 lg:grid-cols-[0.36fr_0.64fr] lg:gap-16",
@@ -130,6 +158,10 @@ pub fn ProjectPage(slug: String) -> Element {
                             }
                         }
                     }
+                }
+
+                RelatedNotes {
+                    ids: project.related_notes.iter().map(|id| id.to_string()).collect(),
                 }
 
                 nav {

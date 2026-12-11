@@ -60,10 +60,41 @@ mod tests {
         for (sv, en) in SV.projects.iter().zip(EN.projects.iter()) {
             assert_eq!(sv.slug, en.slug);
             assert_eq!(sv.categories, en.categories);
+            assert_eq!(sv.related_notes, en.related_notes);
             assert_eq!(sv.links.len(), en.links.len());
             for (sv_link, en_link) in sv.links.iter().zip(en.links.iter()) {
                 assert_eq!(sv_link.href, en_link.href);
             }
+        }
+    }
+
+    #[test]
+    fn every_project_has_metadata_and_valid_related_notes() {
+        for project in EN.projects {
+            assert!(!project.role.is_empty(), "{}", project.slug);
+            assert!(!project.period.is_empty(), "{}", project.slug);
+            assert!(!project.team.is_empty(), "{}", project.slug);
+            assert!(!project.result.is_empty(), "{}", project.slug);
+            for id in project.related_notes {
+                assert!(
+                    EN.notes.iter().any(|note| note.id == *id),
+                    "{} points at missing note {id}",
+                    project.slug
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn note_ids_are_unique() {
+        for (index, note) in EN.notes.iter().enumerate() {
+            assert!(
+                !EN.notes[index + 1..]
+                    .iter()
+                    .any(|other| other.id == note.id),
+                "duplicate note id {}",
+                note.id
+            );
         }
     }
 

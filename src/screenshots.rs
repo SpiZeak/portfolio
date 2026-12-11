@@ -61,6 +61,27 @@ const fn shot(device: Device, src: Asset, width: u32, height: u32) -> DeviceShot
     }
 }
 
+const ELEZTA: &[DeviceShot] = &[
+    shot(
+        Device::Desktop,
+        asset!("/assets/images/work/elezta/desktop.webp"),
+        1440,
+        900,
+    ),
+    shot(
+        Device::Tablet,
+        asset!("/assets/images/work/elezta/tablet.webp"),
+        834,
+        1112,
+    ),
+    shot(
+        Device::Mobile,
+        asset!("/assets/images/work/elezta/mobile.webp"),
+        390,
+        844,
+    ),
+];
+
 const SPIRA_BOTANIK: &[DeviceShot] = &[
     shot(
         Device::Desktop,
@@ -233,6 +254,7 @@ const NINJATAY: &[DeviceShot] = &[
 /// an empty slice and render without the gallery.
 pub fn for_slug(slug: &str) -> &'static [DeviceShot] {
     match slug {
+        "elezta" => ELEZTA,
         "spira-botanik" => SPIRA_BOTANIK,
         "vaxtquizet" => VAXTQUIZET,
         "gasjakten" => GASJAKTEN,
@@ -249,7 +271,8 @@ pub fn for_slug(slug: &str) -> &'static [DeviceShot] {
 mod tests {
     use super::*;
 
-    const WEBSITE_SLUGS: [&str; 8] = [
+    const WEBSITE_SLUGS: [&str; 9] = [
+        "elezta",
         "spira-botanik",
         "vaxtquizet",
         "gasjakten",

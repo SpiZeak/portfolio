@@ -3,7 +3,7 @@
 
 use dioxus::prelude::*;
 
-use crate::components::{ActionLink, ActionVariant, Icon, IconName, SectionHeader};
+use crate::components::{ActionLink, ActionVariant, Icon, IconName, RelatedNotes, SectionHeader};
 use crate::data::Locale;
 
 const DEVWP_SCREENSHOTS: [Asset; 2] = [
@@ -115,6 +115,13 @@ pub fn DevWpSpotlight() -> Element {
                 div { class: "mt-12 border-t border-hairline pt-8",
                     h3 { class: "font-display text-2xl text-ink", "{ui.migration_heading}" }
                     p { class: "mt-3 max-w-3xl text-base leading-relaxed text-muted", "{devwp.migration_note}" }
+                }
+
+                RelatedNotes {
+                    ids: vec![
+                        "devwp-migration".to_string(),
+                        "devwp-shared-stack".to_string(),
+                    ],
                 }
             }
         }
