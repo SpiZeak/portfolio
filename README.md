@@ -41,6 +41,16 @@ Production keeps `https://trewhitt.au` and `https://trewhitt.se`.
 dx build --web --release
 ```
 
+## Docker
+
+```bash
+docker compose up --build
+```
+
+Runs the release web build behind Caddy at <http://localhost:7880>. Caddy
+serves the SPA fallback so deep links such as `/work/devwp` and
+`/notes/devwp-migration` resolve without a separate redirect host.
+
 ## Structure
 
 - `src/data.rs` - typed content contract, English copy, and the `Locale` type.

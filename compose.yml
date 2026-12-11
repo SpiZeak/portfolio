@@ -1,0 +1,9 @@
+name: portfolio
+
+services:
+  web:
+    container_name: portfolio
+    build: .
+    ports:
+      - "7880:7880"
+    restart: unless-stopped
