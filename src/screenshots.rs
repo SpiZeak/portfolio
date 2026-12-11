@@ -91,6 +91,13 @@ const ELEZTA: &[DeviceShot] = &[
     ),
 ];
 
+const DEVWP: &[DeviceShot] = &[shot(
+    Device::Desktop,
+    asset!("/assets/images/devwp-sites.webp"),
+    1200,
+    800,
+)];
+
 const SPIRA_BOTANIK: &[DeviceShot] = &[
     shot(
         Device::Desktop,
@@ -263,6 +270,7 @@ const NINJATAY: &[DeviceShot] = &[
 /// an empty slice and render without the gallery.
 pub fn for_slug(slug: &str) -> &'static [DeviceShot] {
     match slug {
+        "devwp" => DEVWP,
         "elezta" => ELEZTA,
         "spira-botanik" => SPIRA_BOTANIK,
         "vaxtquizet" => VAXTQUIZET,
@@ -312,6 +320,13 @@ mod tests {
         assert!(for_slug("embedded-rust").is_empty());
         assert!(for_slug("enterprise-wordpress").is_empty());
         assert!(for_slug("missing").is_empty());
+    }
+
+    #[test]
+    fn devwp_has_a_product_screenshot() {
+        let shots = for_slug("devwp");
+        assert_eq!(shots.len(), 1);
+        assert_eq!((shots[0].width, shots[0].height), (1200, 800));
     }
 
     #[test]

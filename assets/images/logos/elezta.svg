@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+  <!-- Självbärande ikon: mörk platta bakom vitt märke, identisk med hemskärms-
+       ikonen (icon-512.png). Ingen prefers-color-scheme här — crawlers som
+       Googles favicon-hämtare rasteriserar utan färgschema, och en vit path på
+       transparent bakgrund blir då osynlig i sökresultaten.
+
+       Transformen skalar märket till samma proportion som icon-512.png
+       (38,9 % av bredden, 45,5 % av höjden, centrerat). Utan den fyller pathen
+       nästan hela viewBox:en, och fliken skulle visa en annan ikon än den
+       Google och hemskärmen visar. -->
+  <rect width="500" height="500" fill="#0a1a1f"/>
+  <g transform="translate(133.6 134.6) scale(0.4618)">
+    <path fill="#ffffff" d="M267.4,399.329c-11.193-3.148-0.701-13.644-0.701-13.644l160.92-177.012c7.695-13.994-4.199-13.994-4.199-13.994H299.581L427.619,54.75V18.366c-1.402-16.792-18.892-15.742-18.892-15.742H77.451c-9.816,0-17.85,8.033-17.85,17.85v58.755c0,9.817,8.033,17.85,17.85,17.85h177.354L112.073,261.149c0,0-13.292,18.892,3.5,20.289h99.353L44.906,472.444c0,0-16.093,21.688,11.194,24.487h387.605c9.817,0,17.85-8.03,17.85-17.85v-61.903c0-9.817-8.032-17.85-17.85-17.85H264.601"/>
+  </g>
+</svg>

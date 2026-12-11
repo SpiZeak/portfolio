@@ -5,6 +5,7 @@ use crate::components::{
     SectionHeader,
 };
 use crate::data::Locale;
+use crate::logos;
 
 /// The home view: a hub that introduces the work and links to the deeper pages.
 /// `Shell` wraps this in the `main` landmark.
@@ -19,6 +20,8 @@ pub fn Home() -> Element {
         .map(|group| group.name)
         .collect::<Vec<_>>()
         .join(" · ");
+    let mut projects = locale.projects.to_vec();
+    projects.push(*locale.devwp_project);
 
     rsx! {
         PageMeta {
@@ -37,7 +40,7 @@ pub fn Home() -> Element {
                     intro: locale.projects_section.intro.to_string(),
                 }
                 ProjectList {
-                    projects: locale.projects.to_vec(),
+                    projects,
                     limit: Some(3),
                     show_all_link: true,
                 }
@@ -51,11 +54,24 @@ pub fn Home() -> Element {
                 }
                 div { class: "mt-10 grid gap-6 lg:grid-cols-2",
                     a {
-                        href: "/devwp",
+                        href: "/work/devwp",
                         class: "group block border border-hairline bg-panel p-6 transition-colors duration-150 hover:border-rust sm:p-8",
                         p { class: "text-xs uppercase tracking-[0.18em] text-rust", "{locale.devwp.release_line}" }
-                        h3 { class: "mt-4 font-display text-3xl leading-tight text-ink transition-colors duration-150 group-hover:text-rust",
-                            "{locale.devwp_section.title}"
+                        div { class: "mt-4 flex items-center gap-3",
+                            span { class: "flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden",
+                                img {
+                                    src: logos::DEVWP,
+                                    alt: "",
+                                    aria_hidden: "true",
+                                    width: 48,
+                                    height: 48,
+                                    decoding: "async",
+                                    class: "h-full w-full object-contain",
+                                }
+                            }
+                            h3 { class: "font-display text-3xl leading-tight text-ink transition-colors duration-150 group-hover:text-rust",
+                                "{locale.devwp_section.title}"
+                            }
                         }
                         p { class: "mt-3 max-w-md text-sm leading-relaxed text-muted",
                             "{locale.devwp_section.intro}"

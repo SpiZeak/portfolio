@@ -1,9 +1,10 @@
 # Max Trewhitt
 
 A portfolio for Max Trewhitt (SpiZeak). The home page is a hub that links into
-the deeper pages. DevWP has its own page at `/devwp`, ventures at `/ventures`,
-selected work at `/work`, notes at `/notes`, the biography at `/about`, and
-contact details at `/contact`. There are no section anchors in the navigation.
+the deeper pages. Selected work lives at `/work`, including DevWP at
+`/work/devwp`, ventures at `/ventures`, notes at `/notes`, the biography at
+`/about`, and contact details at `/contact`. There are no section anchors in
+the navigation.
 Every standalone page starts with a breadcrumb trail instead of a back link.
 
 Work has one detail page per project at `/work/{slug}`. Each case study
@@ -67,6 +68,8 @@ Netlify-style redirects, including Cloudflare Pages.
 - `assets/images/devwp-site-detail.webp` - DevWP site detail screenshot.
 - `assets/images/work/{slug}/desktop.webp`, `tablet.webp`, and `mobile.webp` -
   responsive screenshots for each live site.
+- `assets/images/logos/{slug}.svg`, `.png`, `.webp`, and `.jpg` - brand marks
+  for projects and ventures that have an owned logo.
 - `assets/images/work/elezta/` - the Elezta marketing site at desktop, tablet,
   and mobile widths.
 - `assets/images/spizeak-avatar.avif` - high-resolution portrait avatar.

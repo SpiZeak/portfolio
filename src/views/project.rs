@@ -8,6 +8,7 @@ use crate::components::{
     IconName, PageMeta, RelatedNotes,
 };
 use crate::data::Locale;
+use crate::logos;
 use crate::screenshots::{self, Device};
 
 #[component]
@@ -57,6 +58,19 @@ pub fn ProjectPage(slug: String) -> Element {
 
                 header { class: "mt-8 grid gap-10 lg:grid-cols-[0.64fr_0.36fr] lg:gap-16",
                     div {
+                        if let Some(logo) = logos::for_project(project.slug) {
+                            div { class: "mb-5 flex h-14 w-14 items-center justify-center overflow-hidden",
+                                img {
+                                    src: logo,
+                                    alt: "",
+                                    aria_hidden: "true",
+                                    width: 56,
+                                    height: 56,
+                                    decoding: "async",
+                                    class: "h-full w-full object-contain",
+                                }
+                            }
+                        }
                         p { class: "text-xs text-dim", "{project.status} · {category_line}" }
                         h1 { class: "mt-3 max-w-3xl font-display text-5xl font-normal leading-[1.02] tracking-tight text-balance text-ink sm:text-6xl",
                             "{project.title}"

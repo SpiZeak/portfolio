@@ -1,9 +1,10 @@
 //! Client-side routes and the shared page shell.
 //!
 //! Every section has its own route: the home page is a hub, work has an index
-//! and one detail page per project, and DevWP, ventures, notes, about, and
-//! contact each render as standalone pages. The shell recomputes canonical and
-//! alternate URLs from the current route so the language link follows the page.
+//! and one detail page per project, DevWP is a work item at `/work/devwp`, and
+//! ventures, notes, about, and contact render as standalone pages. The shell
+//! recomputes canonical and alternate URLs from the current route so the
+//! language link follows the page.
 //!
 //! The `unreachable_code` allowance covers a false positive in the 0.8 alpha
 //! `Routable` derive for the catch-all route.
@@ -27,10 +28,10 @@ pub enum Route {
     Home {},
     #[route("/work")]
     WorkIndex {},
+    #[route("/work/devwp")]
+    DevWpPage {},
     #[route("/work/:slug")]
     ProjectPage { slug: String },
-    #[route("/devwp")]
-    DevWpPage {},
     #[route("/ventures")]
     VenturesPage {},
     #[route("/notes")]

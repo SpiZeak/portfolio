@@ -32,6 +32,7 @@ pub fn PageHeader(
     #[props(default)] intro: String,
     #[props(default)] id: Option<String>,
     #[props(default)] breadcrumbs: Vec<Crumb>,
+    #[props(default)] logo: Option<Asset>,
 ) -> Element {
     let has_breadcrumbs = !breadcrumbs.is_empty();
     rsx! {
@@ -39,9 +40,22 @@ pub fn PageHeader(
             if has_breadcrumbs {
                 Breadcrumbs { items: breadcrumbs }
             }
+            if let Some(logo) = logo {
+                div { class: "mt-8 flex h-16 w-16 items-center justify-center overflow-hidden",
+                    img {
+                        src: logo,
+                        alt: "",
+                        aria_hidden: "true",
+                        width: 64,
+                        height: 64,
+                        decoding: "async",
+                        class: "h-full w-full object-contain",
+                    }
+                }
+            }
             h1 {
                 id: id,
-                class: "mt-6 font-display text-5xl font-normal leading-[1.02] tracking-tight text-balance text-ink sm:text-6xl",
+                class: "mt-5 font-display text-5xl font-normal leading-[1.02] tracking-tight text-balance text-ink sm:text-6xl",
                 "{title}"
             }
             if !intro.is_empty() {

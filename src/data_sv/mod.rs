@@ -24,6 +24,7 @@ pub const SV: Locale = Locale {
     groups: content::GROUPS,
     projects_section: &projects::PROJECTS_SECTION,
     projects: projects::PROJECTS,
+    devwp_project: &content::DEVWP_PROJECT,
     stack_section: &content::STACK_SECTION,
     stack_groups: content::STACK_GROUPS,
     connect_section: &content::CONNECT_SECTION,
@@ -57,6 +58,8 @@ mod tests {
         assert_eq!(SV.bio.facts.len(), EN.bio.facts.len());
         assert_eq!(SV.bio.timeline.len(), EN.bio.timeline.len());
         assert_eq!(SV.projects.len(), EN.projects.len());
+        assert_eq!(SV.devwp_project.slug, EN.devwp_project.slug);
+        assert_eq!(SV.devwp_project.links.len(), EN.devwp_project.links.len());
         assert_eq!(SV.devwp.capabilities.len(), EN.devwp.capabilities.len());
         assert_eq!(SV.devwp.screenshots.len(), EN.devwp.screenshots.len());
         assert_eq!(SV.template.id, EN.template.id);
@@ -87,7 +90,7 @@ mod tests {
 
     #[test]
     fn every_project_has_metadata_and_valid_related_notes() {
-        for project in EN.projects {
+        for project in EN.projects.iter().chain(std::iter::once(EN.devwp_project)) {
             assert!(!project.role.is_empty(), "{}", project.slug);
             assert!(!project.period.is_empty(), "{}", project.slug);
             assert!(!project.team.is_empty(), "{}", project.slug);

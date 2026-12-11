@@ -37,10 +37,14 @@
                 // Old section links used hashes. The router strips them before
                 // the app mounts, so map them to the pages that now own the
                 // sections before Dioxus starts.
+                if (location.pathname === "/devwp" || location.pathname === "/devwp/") {
+                    location.replace("/work/devwp" + location.search);
+                    return;
+                }
                 var hash = location.hash;
                 if (!hash || hash === "#content") return;
                 var targets = {
-                    "#devwp": "/devwp",
+                    "#devwp": "/work/devwp",
                     "#ventures": "/ventures",
                     "#notes": "/notes",
                     "#contact": "/contact",

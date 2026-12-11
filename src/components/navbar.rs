@@ -20,8 +20,7 @@ pub fn Navbar(
     let ui = locale.ui;
     let mut menu_open = use_signal(|| false);
     let current_path = match use_route::<Route>() {
-        Route::WorkIndex {} | Route::ProjectPage { .. } => "/work",
-        Route::DevWpPage {} => "/devwp",
+        Route::WorkIndex {} | Route::ProjectPage { .. } | Route::DevWpPage {} => "/work",
         Route::VenturesPage {} => "/ventures",
         Route::NotesIndex {} | Route::NotePage { .. } => "/notes",
         Route::AboutPage {} => "/about",

@@ -9,6 +9,8 @@ use crate::data::Locale;
 pub fn WorkIndex() -> Element {
     let locale = use_context::<Locale>();
     let site = locale.site;
+    let mut projects = vec![*locale.devwp_project];
+    projects.extend_from_slice(locale.projects);
 
     rsx! {
         PageMeta {
@@ -35,7 +37,7 @@ pub fn WorkIndex() -> Element {
                     }
                 }
                 ProjectList {
-                    projects: locale.projects.to_vec(),
+                    projects,
                     show_filters: true,
                 }
             }

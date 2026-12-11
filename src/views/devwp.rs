@@ -1,9 +1,10 @@
-//! DevWP product page.
+//! DevWP work item page.
 
 use dioxus::prelude::*;
 
 use crate::components::{Crumb, DevWpCaseStudy, PageHeader, PageMeta};
 use crate::data::Locale;
+use crate::logos;
 
 #[component]
 pub fn DevWpPage() -> Element {
@@ -15,7 +16,7 @@ pub fn DevWpPage() -> Element {
         PageMeta {
             title: format!("{} | {}", locale.devwp_section.title, site.name),
             description: locale.devwp_section.intro.to_string(),
-            path: "/devwp".to_string(),
+            path: "/work/devwp".to_string(),
         }
         section {
             class: "page-in pb-20 pt-28 sm:pb-28 sm:pt-36",
@@ -27,8 +28,10 @@ pub fn DevWpPage() -> Element {
                     intro: locale.devwp_section.intro.to_string(),
                     breadcrumbs: vec![
                         Crumb::link(ui.home, "/"),
+                        Crumb::link(locale.projects_section.title, "/work"),
                         Crumb::current(locale.devwp_section.title),
                     ],
+                    logo: Some(logos::DEVWP),
                 }
                 DevWpCaseStudy {}
             }

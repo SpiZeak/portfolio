@@ -5,7 +5,7 @@ use crate::data::{Link, Project, ProjectCategory, SectionCopy};
 pub const PROJECTS_SECTION: SectionCopy = SectionCopy {
     id: "work",
     title: "Utvalt arbete",
-    intro: "Aktiva sajter, öppen källkod och kundarbete utanför DevWP. Varje fallstudie täcker problemet, vad jag byggde, vilka jag byggde med och resultatet.",
+    intro: "Aktiva sajter, öppen källkod och kundarbete. Varje fallstudie täcker problemet, vad jag byggde, vilka jag byggde med och resultatet.",
 };
 
 pub const PROJECTS: &[Project] = &[

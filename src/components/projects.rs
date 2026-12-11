@@ -6,6 +6,7 @@ use dioxus::prelude::*;
 use super::icons::{Icon, IconName};
 use super::primitives::ActionLink;
 use crate::data::{Locale, Project, ProjectCategory};
+use crate::logos;
 use crate::screenshots;
 
 /// Number of projects matching a category filter.
@@ -109,7 +110,23 @@ fn ProjectRow(project: Project) -> Element {
             span { class: "grid gap-6 lg:grid-cols-[0.42fr_0.58fr] lg:items-center lg:gap-10",
                 ProjectThumb { project }
                 span { class: "block min-w-0",
-                    span { class: "block text-xs text-dim", "{project.status}" }
+                    span { class: "flex min-h-8 items-center gap-3",
+                        if let Some(logo) = logos::for_project(project.slug) {
+                            span { class: "flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden",
+                                img {
+                                    src: logo,
+                                    alt: "",
+                                    aria_hidden: "true",
+                                    width: 32,
+                                    height: 32,
+                                    loading: "lazy",
+                                    decoding: "async",
+                                    class: "h-full w-full object-contain",
+                                }
+                            }
+                        }
+                        span { class: "text-xs text-dim", "{project.status}" }
+                    }
                     span { class: "mt-2 block max-w-2xl font-display text-3xl leading-tight text-ink transition-colors duration-150 group-hover:text-rust sm:text-4xl",
                         "{project.title}"
                     }

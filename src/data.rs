@@ -326,16 +326,12 @@ pub const LANGUAGE_LABEL: &str = "English";
 
 pub const NAV_LINKS: &[NavLink] = &[
     NavLink {
-        label: "DevWP",
-        href: "/devwp",
+        label: "Work",
+        href: "/work",
     },
     NavLink {
         label: "Ventures",
         href: "/ventures",
-    },
-    NavLink {
-        label: "Work",
-        href: "/work",
     },
     NavLink {
         label: "Notes",
@@ -354,7 +350,7 @@ pub const NAV_LINKS: &[NavLink] = &[
 pub const HERO_CTAS: &[Link] = &[
     Link {
         label: "See DevWP",
-        href: "/devwp",
+        href: "/work/devwp",
     },
     Link {
         label: "Read the notes",
@@ -392,6 +388,36 @@ pub const DEVWP: Product = Product {
         "Per-site Caddy config, database, WP-CLI, and export/import",
         "Per-site WordPress update counts, git status, and activity",
         "CLI and GUI from the same binary",
+    ],
+};
+
+/// DevWP as a work item. The rich case study still uses `DEVWP` and
+/// `DEVWP_SECTION`; this entry lets the work index list and filter it.
+pub const DEVWP_PROJECT: Project = Project {
+    slug: "devwp",
+    title: "DevWP",
+    subtitle: "A local WordPress manager written in Rust",
+    status: "Open source",
+    role: "Creator & maintainer",
+    period: "Ongoing",
+    team: "Solo",
+    result: "One Rust binary replaces the local shell scripts and Compose files.",
+    related_notes: &["devwp-migration", "devwp-shared-stack"],
+    categories: &[ProjectCategory::RustSystems, ProjectCategory::OpenSource],
+    summary: DEVWP.description,
+    tags: &["Rust", "Dioxus", "Docker", "WordPress"],
+    problem: "Local WordPress setups were doing too much by hand: containers, databases, Caddy configs, WP-CLI, updates, and per-site ports.",
+    solution: "DevWP talks to the Docker Engine API directly, runs one shared FrankenPHP, MariaDB, Redis, and Mailpit stack, and gives every site its own Caddy config, database, and webroot.",
+    highlights: DEVWP.capabilities,
+    links: &[
+        Link {
+            label: "Source",
+            href: DEVWP.repo_url,
+        },
+        Link {
+            label: "Releases",
+            href: DEVWP.releases_url,
+        },
     ],
 };
 
@@ -504,7 +530,7 @@ pub const GROUPS: &[Group] = &[
 pub const PROJECTS_SECTION: SectionCopy = SectionCopy {
     id: "work",
     title: "Selected work",
-    intro: "Live sites, open-source, and client work outside DevWP. Each case study covers the problem, what I built, who I built it with, and the result.",
+    intro: "Live sites, open-source, and client work. Each case study covers the problem, what I built, who I built it with, and the result.",
 };
 
 pub const PROJECTS: &[Project] = &[
@@ -1090,6 +1116,7 @@ pub struct Locale {
     pub groups: &'static [Group],
     pub projects_section: &'static SectionCopy,
     pub projects: &'static [Project],
+    pub devwp_project: &'static Project,
     pub stack_section: &'static SectionCopy,
     pub stack_groups: &'static [StackGroup],
     pub connect_section: &'static SectionCopy,
@@ -1114,6 +1141,7 @@ pub const EN: Locale = Locale {
     groups: GROUPS,
     projects_section: &PROJECTS_SECTION,
     projects: PROJECTS,
+    devwp_project: &DEVWP_PROJECT,
     stack_section: &STACK_SECTION,
     stack_groups: STACK_GROUPS,
     connect_section: &CONNECT_SECTION,

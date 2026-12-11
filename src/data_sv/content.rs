@@ -1,8 +1,8 @@
 //! Swedish copy for page chrome and the non-project sections.
 
 use crate::data::{
-    Bio, BioEntry, BioFact, ConnectLink, Consulting, Group, Link, NavLink, Note, Product,
-    Screenshot, SectionCopy, Site, StackGroup, Template, UiCopy,
+    Bio, BioEntry, BioFact, ConnectLink, Consulting, Group, Link, NavLink, Note, Product, Project,
+    ProjectCategory, Screenshot, SectionCopy, Site, StackGroup, Template, UiCopy,
 };
 
 pub const SITE: Site = Site {
@@ -22,16 +22,12 @@ pub const SITE: Site = Site {
 
 pub const NAV_LINKS: &[NavLink] = &[
     NavLink {
-        label: "DevWP",
-        href: "/devwp",
+        label: "Arbete",
+        href: "/work",
     },
     NavLink {
         label: "Bolag",
         href: "/ventures",
-    },
-    NavLink {
-        label: "Arbete",
-        href: "/work",
     },
     NavLink {
         label: "Anteckningar",
@@ -50,7 +46,7 @@ pub const NAV_LINKS: &[NavLink] = &[
 pub const HERO_CTAS: &[Link] = &[
     Link {
         label: "Se DevWP",
-        href: "/devwp",
+        href: "/work/devwp",
     },
     Link {
         label: "Läs anteckningarna",
@@ -88,6 +84,36 @@ pub const DEVWP: Product = Product {
         "Egen Caddy-konfiguration, databas, WP-CLI och export/import per sajt",
         "WordPress-uppdateringar, git-status och aktivitet per sajt",
         "CLI och GUI i samma binär",
+    ],
+};
+
+/// DevWP som arbetsitem. Fallstudien använder fortfarande `DEVWP` och
+/// `DEVWP_SECTION`; den här posten låter arbetsindexet lista och filtrera den.
+pub const DEVWP_PROJECT: Project = Project {
+    slug: "devwp",
+    title: "DevWP",
+    subtitle: "En lokal WordPress-hanterare skriven i Rust",
+    status: "Öppen källkod",
+    role: "Skapare och underhållare",
+    period: "Pågående",
+    team: "Solo",
+    result: "En enda Rust-binär ersätter de lokala skalskripten och Compose-filerna.",
+    related_notes: &["devwp-migration", "devwp-shared-stack"],
+    categories: &[ProjectCategory::RustSystems, ProjectCategory::OpenSource],
+    summary: DEVWP.description,
+    tags: &["Rust", "Dioxus", "Docker", "WordPress"],
+    problem: "Lokala WordPress-miljöer krävde för mycket handpåläggning: containrar, databaser, Caddy-konfigurationer, WP-CLI, uppdateringar och portar per sajt.",
+    solution: "DevWP kommunicerar direkt med Docker Engine API, kör en gemensam stack med FrankenPHP, MariaDB, Redis och Mailpit och ger varje sajt egen Caddy-konfiguration, databas och webbrot.",
+    highlights: DEVWP.capabilities,
+    links: &[
+        Link {
+            label: "Källkod",
+            href: DEVWP.repo_url,
+        },
+        Link {
+            label: "Utgåvor",
+            href: DEVWP.releases_url,
+        },
     ],
 };
 
