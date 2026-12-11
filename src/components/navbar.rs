@@ -63,8 +63,8 @@ pub fn Navbar(
                         href: "{alternate_url}",
                         hreflang: "{alternate_language}",
                         lang: "{alternate_language}",
-                        class: "flex items-center gap-1.5 text-sm text-muted transition-colors duration-150 hover:text-ink",
-                        Icon { name: alternate_icon, size: 20 }
+                        class: "lang-link nav-link flex items-center gap-1.5 text-sm text-muted transition-colors duration-150 hover:text-rust",
+                        Icon { name: alternate_icon, size: 20, class: "lang-flag" }
                         "{alternate_label}"
                     }
                     a {

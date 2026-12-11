@@ -105,13 +105,24 @@ pub fn Footer() -> Element {
                     div { class: "mt-16 border-t border-hairline pt-8",
                         div { class: "flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between",
                             p { class: "text-sm text-muted", "{site.footer_note}" }
-                            a {
-                                href: "{site.github_url}",
-                                target: "_blank",
-                                rel: "noopener noreferrer",
-                                class: "text-sm text-muted underline decoration-hairline underline-offset-4 transition-colors duration-150 hover:text-ink hover:decoration-rust",
-                                "{ui.source_on_github}"
-                                span { class: "sr-only", " ({ui.opens_in_new_tab})" }
+                            div { class: "flex flex-wrap items-center gap-x-5 gap-y-2",
+                                a {
+                                    href: "{site.kofi_url}",
+                                    target: "_blank",
+                                    rel: "noopener noreferrer",
+                                    class: "inline-flex items-center gap-1.5 text-sm text-muted transition-colors duration-150 hover:text-rust",
+                                    Icon { name: IconName::Coffee, size: 15 }
+                                    "{ui.support_on_kofi}"
+                                    span { class: "sr-only", " ({ui.opens_in_new_tab})" }
+                                }
+                                a {
+                                    href: "{site.github_url}",
+                                    target: "_blank",
+                                    rel: "noopener noreferrer",
+                                    class: "text-sm text-muted underline decoration-hairline underline-offset-4 transition-colors duration-150 hover:text-ink hover:decoration-rust",
+                                    "{ui.source_on_github}"
+                                    span { class: "sr-only", " ({ui.opens_in_new_tab})" }
+                                }
                             }
                         }
                     }

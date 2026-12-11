@@ -116,6 +116,19 @@ mod tests {
     }
 
     #[test]
+    fn support_link_only_appears_on_open_source_project_pages() {
+        for locale in [EN, SV] {
+            let open_source = locale
+                .projects
+                .iter()
+                .filter(|project| project.is_open_source())
+                .map(|project| project.slug)
+                .collect::<Vec<_>>();
+            assert_eq!(open_source, vec!["upstream-rust"]);
+        }
+    }
+
+    #[test]
     fn consulting_routes_through_osolo() {
         for locale in [EN, SV] {
             assert_eq!(locale.consulting.name, "Osolo");

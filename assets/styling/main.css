@@ -46,6 +46,12 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+/* Instrument Serif's f hook meets the dots of a following ö at display sizes.
+   The hero wraps that ö so it can be nudged clear without loosening the line. */
+.umlaut-gap {
+  padding-left: 0.02em;
+}
+
 ::selection {
   background-color: rgb(217 119 69 / 0.32);
   color: #fff8ef;
@@ -190,6 +196,46 @@ body {
 .nav-link:focus-visible::after,
 .nav-link[aria-current="page"]::after {
   transform: scaleX(1);
+}
+
+/* The alternate-language flag stays monochrome until the link is hovered or
+   focused, then switches to the flag's real colours. */
+.lang-flag
+  :is(
+    .flag-se-field,
+    .flag-se-cross,
+    .flag-au-field,
+    .flag-au-jack-white,
+    .flag-au-jack-red,
+    .flag-au-star
+  ) {
+  transition: fill 150ms ease-out, stroke 150ms ease-out;
+}
+
+.lang-link:is(:hover, :focus-visible) .flag-se-field {
+  fill: #006aa7;
+  stroke: #006aa7;
+}
+
+.lang-link:is(:hover, :focus-visible) .flag-se-cross {
+  stroke: #fecc00;
+}
+
+.lang-link:is(:hover, :focus-visible) .flag-au-field {
+  fill: #012169;
+  stroke: #012169;
+}
+
+.lang-link:is(:hover, :focus-visible) .flag-au-jack-white {
+  stroke: #fff;
+}
+
+.lang-link:is(:hover, :focus-visible) .flag-au-jack-red {
+  stroke: #e4002b;
+}
+
+.lang-link:is(:hover, :focus-visible) .flag-au-star {
+  fill: #fff;
 }
 
 /* Rows fade in when a filter inserts them, and when the list first mounts. */

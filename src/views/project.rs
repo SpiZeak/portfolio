@@ -164,6 +164,23 @@ pub fn ProjectPage(slug: String) -> Element {
                     ids: project.related_notes.iter().map(|id| id.to_string()).collect(),
                 }
 
+                if project.is_open_source() {
+                    div { class: "mt-12 flex flex-col gap-4 border-t border-hairline pt-6 sm:flex-row sm:items-center sm:justify-between sm:gap-8",
+                        p { class: "max-w-xl text-sm leading-relaxed text-muted",
+                            "{ui.support_open_source}"
+                        }
+                        a {
+                            href: "{site.kofi_url}",
+                            target: "_blank",
+                            rel: "noopener noreferrer",
+                            class: "inline-flex shrink-0 items-center gap-1.5 text-sm text-ink transition-colors duration-150 hover:text-rust",
+                            Icon { name: IconName::Coffee, size: 15 }
+                            "{ui.support_on_kofi}"
+                            span { class: "sr-only", " ({ui.opens_in_new_tab})" }
+                        }
+                    }
+                }
+
                 nav {
                     class: "mt-16 grid gap-6 border-t border-hairline pt-8 sm:grid-cols-2",
                     aria_label: ui.project_navigation,

@@ -20,6 +20,17 @@ pub fn Hero() -> Element {
         Lang::En => "leading-[0.98]",
         Lang::Sv => "leading-[1.1]",
     };
+    // Instrument Serif lets the f's hook collide with the dots of a following
+    // ö at display sizes; give the umlaut a hair of extra space.
+    let headline = if let Some((before, after)) = site.headline.split_once('ö') {
+        rsx! {
+            "{before}"
+            span { class: "umlaut-gap", "ö" }
+            "{after}"
+        }
+    } else {
+        rsx! { "{site.headline}" }
+    };
     rsx! {
         section { id: "top", class: "pb-20 pt-28 sm:pb-28 sm:pt-36",
             div { class: "mx-auto max-w-[1200px] px-6 sm:px-8 lg:px-12",
@@ -27,7 +38,7 @@ pub fn Hero() -> Element {
                     div {
                         p { class: "rise-in text-sm text-muted", "{site.role}" }
                         h1 { class: "rise-in rise-in-delay-1 mt-5 max-w-3xl font-display text-5xl font-normal {heading_leading} tracking-tight text-balance text-ink sm:text-6xl lg:text-7xl",
-                            "{site.headline}"
+                            {headline}
                         }
                         p { class: "rise-in rise-in-delay-2 mt-7 max-w-xl text-base leading-relaxed text-muted sm:text-lg",
                             "{site.subheadline}"

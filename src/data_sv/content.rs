@@ -15,6 +15,7 @@ pub const SITE: Site = Site {
     motto_author: "Terry A. Davis",
     footer_note: "Max Trewhitt • Byggd med Dioxus.",
     github_url: "https://github.com/SpiZeak",
+    kofi_url: "https://ko-fi.com/spizeak",
     website_url: "https://trewhitt.se",
     github_cta: "GitHub",
 };
@@ -348,6 +349,9 @@ pub const UI: UiCopy = UiCopy {
     contact_consulting: "Konsultverksamhet",
     contact_elsewhere: "Övrigt",
     discuss_with_osolo: "Diskutera ett projekt med Osolo",
+    support_on_kofi: "Stöd på Ko-fi",
+    support_open_source:
+        "Det här arbetet är öppen källkod. Om det hjälpte dig kan du bjuda mig på en kaffe.",
     opens_in_new_tab: "öppnas i en ny flik",
     bio_timeline: "Tidslinje",
 };

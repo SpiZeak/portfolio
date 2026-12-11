@@ -58,6 +58,7 @@ pub struct Site {
     pub motto_author: &'static str,
     pub footer_note: &'static str,
     pub github_url: &'static str,
+    pub kofi_url: &'static str,
     pub website_url: &'static str,
     pub github_cta: &'static str,
 }
@@ -177,6 +178,15 @@ pub struct Project {
     pub links: &'static [Link],
 }
 
+impl Project {
+    /// True for case studies about open-source work that is not also client
+    /// work. Those pages offer one quiet way to support the work.
+    pub fn is_open_source(&self) -> bool {
+        self.categories.contains(&ProjectCategory::OpenSource)
+            && !self.categories.contains(&ProjectCategory::ClientWork)
+    }
+}
+
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub struct StackGroup {
     pub label: &'static str,
@@ -271,6 +281,8 @@ pub struct UiCopy {
     pub contact_consulting: &'static str,
     pub contact_elsewhere: &'static str,
     pub discuss_with_osolo: &'static str,
+    pub support_on_kofi: &'static str,
+    pub support_open_source: &'static str,
     pub opens_in_new_tab: &'static str,
     pub bio_timeline: &'static str,
 }
@@ -285,6 +297,7 @@ pub const SITE: Site = Site {
     motto_author: "Terry A. Davis",
     footer_note: "Max Trewhitt • Built with Dioxus.",
     github_url: "https://github.com/SpiZeak",
+    kofi_url: "https://ko-fi.com/spizeak",
     website_url: "https://trewhitt.au",
     github_cta: "GitHub",
 };
@@ -1038,6 +1051,8 @@ pub const UI: UiCopy = UiCopy {
     contact_consulting: "Consulting",
     contact_elsewhere: "Elsewhere",
     discuss_with_osolo: "Discuss a project with Osolo",
+    support_on_kofi: "Support on Ko-fi",
+    support_open_source: "This work is open source. If it helped you, you can buy me a coffee.",
     opens_in_new_tab: "opens in a new tab",
     bio_timeline: "Timeline",
 };
