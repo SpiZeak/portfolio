@@ -1,8 +1,8 @@
 //! Swedish copy for page chrome and the non-project sections.
 
 use crate::data::{
-    ConnectLink, Consulting, Group, Link, NavLink, Note, Product, Screenshot, SectionCopy, Site,
-    StackGroup, Template, UiCopy,
+    Bio, BioEntry, BioFact, ConnectLink, Consulting, Group, Link, NavLink, Note, Product,
+    Screenshot, SectionCopy, Site, StackGroup, Template, UiCopy,
 };
 
 pub const SITE: Site = Site {
@@ -10,7 +10,7 @@ pub const SITE: Site = Site {
     handle: "@SpiZeak",
     role: "Medgrundare och teknisk chef",
     headline: "Jag bygger plattformen som svenska elektriker driver sina företag med.",
-    subheadline: "Jag heter Max Trewhitt, medgrundare med ansvar för tekniken på Elezta. Trewhitt är aliaset jag använder för mina egna verktyg och texter. Det mesta av min tid går till native verktyg, publika sajter och infrastrukturen bakom dem.",
+    subheadline: "Jag heter Max Trewhitt, medgrundare med ansvar för tekniken på Elezta. Det mesta av min tid går till native verktyg, publika sajter och infrastrukturen bakom dem.",
     motto: "An idiot admires complexity, a genius admires simplicity.",
     motto_author: "Terry A. Davis",
     footer_note: "Max Trewhitt • Byggd med Dioxus.",
@@ -25,7 +25,7 @@ pub const NAV_LINKS: &[NavLink] = &[
         href: "/#devwp",
     },
     NavLink {
-        label: "Bolag & alias",
+        label: "Bolag",
         href: "/#ventures",
     },
     NavLink {
@@ -35,6 +35,10 @@ pub const NAV_LINKS: &[NavLink] = &[
     NavLink {
         label: "Anteckningar",
         href: "/#notes",
+    },
+    NavLink {
+        label: "Om",
+        href: "/about",
     },
     NavLink {
         label: "Kontakt",
@@ -164,8 +168,8 @@ pub const NOTES_SECTION: SectionCopy = SectionCopy {
 
 pub const GROUPS_SECTION: SectionCopy = SectionCopy {
     id: "ventures",
-    title: "Bolag & alias",
-    intro: "Elezta är bolaget och Osolo är konsultverksamheten. Trewhitt är inget bolag, utan det alias jag använder för att samla mina egna verktyg, experiment, texter och öppen källkod.",
+    title: "Bolag",
+    intro: "Elezta är bolaget och Osolo är konsultverksamheten.",
 };
 
 pub const GROUPS: &[Group] = &[
@@ -181,21 +185,6 @@ pub const GROUPS: &[Group] = &[
             Link {
                 label: "SaaS-app",
                 href: "https://app.elezta.se",
-            },
-        ],
-    },
-    Group {
-        name: "Trewhitt",
-        role: "Alias, inte ett bolag",
-        summary: "Aliaset jag använder för mina egna verktyg, experiment, texter och öppen källkod. Engelska på trewhitt.au och max.trewhitt.au, svenska på trewhitt.se och max.trewhitt.se.",
-        links: &[
-            Link {
-                label: "English",
-                href: "https://trewhitt.au",
-            },
-            Link {
-                label: "Svenska",
-                href: "https://trewhitt.se",
             },
         ],
     },
@@ -266,6 +255,53 @@ pub const CONSULTING: Consulting = Consulting {
     summary: "Allt konsult- och kontraktsarbete går via Osolo, från nya förfrågningar till pågående uppdrag.",
 };
 
+pub const BIO: Bio = Bio {
+    eyebrow: "Om",
+    intro: "Jag bygger native verktyg och webbplattformar, mest i Rust och TypeScript. Jag leder tekniken på Elezta och tar kunduppdrag via Osolo.",
+    paragraphs: &[
+        "Jag heter Max Trewhitt. Jag leder tekniken på Elezta, där vi bygger en plattform för svenska elentreprenörer: offerter, arbetsorder, tidrapportering, fakturering, egenkontroll och CAD. Jag arbetar över appen, adminpanelen och den publika sajten.",
+        "Kund- och kontraktsuppdrag går via Osolo, en webbyrå i Stockholm och Örebro. Där arbetar jag som senior webbutvecklare med WordPress, WooCommerce, medlemsplattformar och stora multisite-nätverk. Det är där jag har lärt mig att hålla sajter med höga besöksvolymer underhållbara under verklig redaktionell och kommersiell press.",
+        "Jag bygger också egna verktyg. DevWP är det viktigaste: en lokal WordPress-hanterare skriven i Rust, med ett Dioxus-gränssnitt, Docker-tjänster och en enda binär som ersätter en hög med skalskript. Jag underhåller också zola-tailwind, Zola- och Tailwind-mallen bakom Zola-sajterna här.",
+        "Jag föredrar små system med tydliga gränser. Det mesta av min stack är Rust, TypeScript, Docker, SQLite och Linux. Jag bryr mig om verktyg som håller sig ur vägen, sajter som laddar snabbt och infrastruktur som går att förstå för den som tar över den.",
+        "Sajten är tvåspråkig: engelska på trewhitt.au och svenska på trewhitt.se. Anteckningarna är korta texter om beslut jag har behövt förklara mer än en gång.",
+    ],
+    facts: &[
+        BioFact {
+            label: "Fokus nu",
+            value: "Elezta, DevWP, Osolo",
+        },
+        BioFact {
+            label: "Konsultverksamhet",
+            value: "Osolo",
+        },
+        BioFact {
+            label: "Språk",
+            value: "Engelska, svenska",
+        },
+        BioFact {
+            label: "Öppen källkod",
+            value: "@SpiZeak",
+        },
+    ],
+    timeline: &[
+        BioEntry {
+            period: "Nu",
+            title: "Elezta",
+            body: "Medgrundare och chefsingenjör för appen, adminpanelen och den publika sajten.",
+        },
+        BioEntry {
+            period: "Konsult",
+            title: "Osolo",
+            body: "Seniorkonsult inom WordPress, WooCommerce, medlemsplattformar och multisite-nätverk.",
+        },
+        BioEntry {
+            period: "Öppen källkod",
+            title: "DevWP",
+            body: "En lokal WordPress-hanterare skriven i Rust, med Docker-tjänster och ett Dioxus-gränssnitt.",
+        },
+    ],
+};
+
 pub const UI: UiCopy = UiCopy {
     skip_to_content: "Hoppa till innehållet",
     open_menu: "Öppna menyn",
@@ -313,4 +349,5 @@ pub const UI: UiCopy = UiCopy {
     contact_elsewhere: "Övrigt",
     discuss_with_osolo: "Diskutera ett projekt med Osolo",
     opens_in_new_tab: "öppnas i en ny flik",
+    bio_timeline: "Tidslinje",
 };

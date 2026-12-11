@@ -14,7 +14,7 @@ use dioxus::prelude::*;
 use crate::components::{Footer, Navbar};
 use crate::data::Locale;
 use crate::site_urls;
-use crate::views::{Home, NotFound, ProjectPage, WorkIndex};
+use crate::views::{AboutPage, Home, NotFound, ProjectPage, WorkIndex};
 
 #[derive(Routable, Clone, PartialEq, Debug)]
 pub enum Route {
@@ -25,6 +25,8 @@ pub enum Route {
     WorkIndex {},
     #[route("/work/:slug")]
     ProjectPage { slug: String },
+    #[route("/about")]
+    AboutPage {},
     #[route("/:..segments")]
     NotFound { segments: Vec<String> },
 }

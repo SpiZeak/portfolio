@@ -1,4 +1,4 @@
-//! Groups: a compact text list for Elezta, Trewhitt, and Osolo.
+//! Groups: a compact text list for Elezta and Osolo.
 
 use dioxus::prelude::*;
 

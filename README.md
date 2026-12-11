@@ -1,8 +1,8 @@
 # Max Trewhitt
 
 A portfolio for Max Trewhitt (SpiZeak). The home page covers DevWP, Elezta,
-Trewhitt, Osolo, selected work, the zola-tailwind open-source template, short
-technical notes, and contact links. Work has its own index at `/work` and one
+Osolo, selected work, the zola-tailwind open-source template, short technical
+notes, and contact links. Work has its own index at `/work` and one
 detail page per project at `/work/{slug}`. Each case study includes role,
 period, team, outcome, related notes, and desktop, tablet, and mobile
 screenshots for the live sites. The

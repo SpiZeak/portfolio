@@ -28,6 +28,7 @@ pub const SV: Locale = Locale {
     stack_groups: content::STACK_GROUPS,
     connect_section: &content::CONNECT_SECTION,
     consulting: &content::CONSULTING,
+    bio: &content::BIO,
     connect_links: content::CONNECT_LINKS,
     ui: &content::UI,
 };
@@ -52,6 +53,9 @@ mod tests {
         assert_eq!(SV.groups.len(), EN.groups.len());
         assert_eq!(SV.stack_groups.len(), EN.stack_groups.len());
         assert_eq!(SV.connect_links.len(), EN.connect_links.len());
+        assert_eq!(SV.bio.paragraphs.len(), EN.bio.paragraphs.len());
+        assert_eq!(SV.bio.facts.len(), EN.bio.facts.len());
+        assert_eq!(SV.bio.timeline.len(), EN.bio.timeline.len());
         assert_eq!(SV.projects.len(), EN.projects.len());
         assert_eq!(SV.devwp.capabilities.len(), EN.devwp.capabilities.len());
         assert_eq!(SV.devwp.screenshots.len(), EN.devwp.screenshots.len());
@@ -131,6 +135,18 @@ mod tests {
                 .connect_links
                 .iter()
                 .all(|link| !link.href.contains("trewhitt")));
+        }
+    }
+
+    #[test]
+    fn bio_content_is_complete() {
+        for locale in [EN, SV] {
+            assert!(!locale.bio.eyebrow.is_empty());
+            assert!(!locale.bio.intro.is_empty());
+            assert!(!locale.bio.paragraphs.is_empty());
+            assert!(locale.bio.paragraphs.iter().all(|text| !text.is_empty()));
+            assert!(!locale.bio.facts.is_empty());
+            assert!(!locale.bio.timeline.is_empty());
         }
     }
 

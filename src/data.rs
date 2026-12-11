@@ -203,6 +203,28 @@ pub struct Consulting {
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub struct BioFact {
+    pub label: &'static str,
+    pub value: &'static str,
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub struct BioEntry {
+    pub period: &'static str,
+    pub title: &'static str,
+    pub body: &'static str,
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub struct Bio {
+    pub eyebrow: &'static str,
+    pub intro: &'static str,
+    pub paragraphs: &'static [&'static str],
+    pub facts: &'static [BioFact],
+    pub timeline: &'static [BioEntry],
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub struct UiCopy {
     pub skip_to_content: &'static str,
     pub open_menu: &'static str,
@@ -250,6 +272,7 @@ pub struct UiCopy {
     pub contact_elsewhere: &'static str,
     pub discuss_with_osolo: &'static str,
     pub opens_in_new_tab: &'static str,
+    pub bio_timeline: &'static str,
 }
 
 pub const SITE: Site = Site {
@@ -257,7 +280,7 @@ pub const SITE: Site = Site {
     handle: "@SpiZeak",
     role: "Co-Founder & CTO",
     headline: "I build the platform Swedish electricians run their business on.",
-    subheadline: "I'm Max Trewhitt. I lead engineering at Elezta, and Trewhitt is the alias I use for my own tools and writing. Most of my time goes into native tooling, public sites, and the infrastructure underneath both.",
+    subheadline: "I'm Max Trewhitt. I lead engineering at Elezta. Most of my time goes into native tooling, public sites, and the infrastructure underneath both.",
     motto: "An idiot admires complexity, a genius admires simplicity.",
     motto_author: "Terry A. Davis",
     footer_note: "Max Trewhitt • Built with Dioxus.",
@@ -286,7 +309,7 @@ pub const NAV_LINKS: &[NavLink] = &[
         href: "/#devwp",
     },
     NavLink {
-        label: "Ventures & aliases",
+        label: "Ventures",
         href: "/#ventures",
     },
     NavLink {
@@ -296,6 +319,10 @@ pub const NAV_LINKS: &[NavLink] = &[
     NavLink {
         label: "Notes",
         href: "/#notes",
+    },
+    NavLink {
+        label: "About",
+        href: "/about",
     },
     NavLink {
         label: "Contact",
@@ -425,8 +452,8 @@ pub const NOTES_SECTION: SectionCopy = SectionCopy {
 
 pub const GROUPS_SECTION: SectionCopy = SectionCopy {
     id: "ventures",
-    title: "Ventures & aliases",
-    intro: "Elezta is the company and Osolo is the consultancy. Trewhitt is not a company. It is the alias I use to group my own tools, experiments, writing, and open-source work.",
+    title: "Ventures",
+    intro: "Elezta is the company and Osolo is the consultancy.",
 };
 
 pub const GROUPS: &[Group] = &[
@@ -442,21 +469,6 @@ pub const GROUPS: &[Group] = &[
             Link {
                 label: "SaaS app",
                 href: "https://app.elezta.se",
-            },
-        ],
-    },
-    Group {
-        name: "Trewhitt",
-        role: "Alias, not a company",
-        summary: "The alias I use to group my own tools, experiments, writing, and open-source work. English at trewhitt.au and max.trewhitt.au; Swedish at trewhitt.se and max.trewhitt.se.",
-        links: &[
-            Link {
-                label: "English",
-                href: "https://trewhitt.au",
-            },
-            Link {
-                label: "Svenska",
-                href: "https://trewhitt.se",
             },
         ],
     },
@@ -933,6 +945,53 @@ pub const CONSULTING: Consulting = Consulting {
     summary: "All consulting and contract work goes through Osolo, from new enquiries to ongoing engagements.",
 };
 
+pub const BIO: Bio = Bio {
+    eyebrow: "About",
+    intro: "I build native tools and web platforms, mostly in Rust and TypeScript. I lead engineering at Elezta and take on client work through Osolo.",
+    paragraphs: &[
+        "I'm Max Trewhitt. I lead engineering at Elezta, where we build an operations platform for Swedish electrical contractors: quoting, work orders, time reporting, invoicing, self-inspection, and CAD. I work across the app, admin, and public site.",
+        "Client and contract work runs through Osolo, a web consultancy in Stockholm and Örebro. There I work as a senior web developer on WordPress, WooCommerce, membership platforms, and large multisite networks. That work is where I learned to keep high-traffic sites maintainable under real editorial and commercial pressure.",
+        "I build my own tools too. DevWP is the main one: a local WordPress manager written in Rust, with a Dioxus UI, Docker services, and a single binary that replaces a pile of shell scripts. I also maintain zola-tailwind, the Zola and Tailwind boilerplate behind the Zola sites here.",
+        "I prefer small systems with clear boundaries. Most of my stack is Rust, TypeScript, Docker, SQLite, and Linux. I care about tools that stay out of the way, sites that load quickly, and infrastructure that can be understood by the person who inherits it.",
+        "The site is bilingual: English at trewhitt.au and Swedish at trewhitt.se. The notes are short write-ups on decisions I have had to explain more than once.",
+    ],
+    facts: &[
+        BioFact {
+            label: "Current focus",
+            value: "Elezta, DevWP, Osolo",
+        },
+        BioFact {
+            label: "Consulting",
+            value: "Osolo",
+        },
+        BioFact {
+            label: "Languages",
+            value: "English, Swedish",
+        },
+        BioFact {
+            label: "Open source",
+            value: "@SpiZeak",
+        },
+    ],
+    timeline: &[
+        BioEntry {
+            period: "Now",
+            title: "Elezta",
+            body: "Co-founder and lead engineer across the app, admin, and public site.",
+        },
+        BioEntry {
+            period: "Consulting",
+            title: "Osolo",
+            body: "Senior web developer on WordPress, WooCommerce, membership platforms, and multisite networks.",
+        },
+        BioEntry {
+            period: "Open source",
+            title: "DevWP",
+            body: "A local WordPress manager written in Rust, with Docker services and a Dioxus UI.",
+        },
+    ],
+};
+
 pub const UI: UiCopy = UiCopy {
     skip_to_content: "Skip to content",
     open_menu: "Open menu",
@@ -980,6 +1039,7 @@ pub const UI: UiCopy = UiCopy {
     contact_elsewhere: "Elsewhere",
     discuss_with_osolo: "Discuss a project with Osolo",
     opens_in_new_tab: "opens in a new tab",
+    bio_timeline: "Timeline",
 };
 
 /// Every localized string and content collection the page renders. The two
@@ -1003,6 +1063,7 @@ pub struct Locale {
     pub stack_groups: &'static [StackGroup],
     pub connect_section: &'static SectionCopy,
     pub consulting: &'static Consulting,
+    pub bio: &'static Bio,
     pub connect_links: &'static [ConnectLink],
     pub ui: &'static UiCopy,
 }
@@ -1026,6 +1087,7 @@ pub const EN: Locale = Locale {
     stack_groups: STACK_GROUPS,
     connect_section: &CONNECT_SECTION,
     consulting: &CONSULTING,
+    bio: &BIO,
     connect_links: CONNECT_LINKS,
     ui: &UI,
 };
