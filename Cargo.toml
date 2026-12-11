@@ -10,7 +10,7 @@ edition = "2021"
 dioxus = { version = "0.8.0-alpha.4", features = ["router"] }
 
 [target.'cfg(target_arch = "wasm32")'.dependencies]
-web-sys = { version = "0.3", features = ["Document", "Element", "Location", "Storage", "Window"] }
+web-sys = { version = "0.3", features = ["Document", "Element", "Location", "MediaQueryList", "Storage", "Window"] }
 
 [features]
 default = ["web"]

@@ -17,6 +17,15 @@ pub enum Device {
 }
 
 impl Device {
+    /// Stable fragment used in DOM ids and focus targets.
+    pub const fn key(self) -> &'static str {
+        match self {
+            Self::Desktop => "desktop",
+            Self::Tablet => "tablet",
+            Self::Mobile => "mobile",
+        }
+    }
+
     /// Localized device name.
     pub const fn label(self, lang: Lang) -> &'static str {
         match lang {
@@ -311,5 +320,12 @@ mod tests {
         assert_eq!(Device::Desktop.label(Lang::Sv), "Dator");
         assert_eq!(Device::Tablet.label(Lang::Sv), "Surfplatta");
         assert_eq!(Device::Mobile.label(Lang::Sv), "Mobil");
+    }
+
+    #[test]
+    fn device_keys_are_stable() {
+        assert_eq!(Device::Desktop.key(), "desktop");
+        assert_eq!(Device::Tablet.key(), "tablet");
+        assert_eq!(Device::Mobile.key(), "mobile");
     }
 }

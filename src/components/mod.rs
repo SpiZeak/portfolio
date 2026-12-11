@@ -12,6 +12,9 @@ pub use page_meta::PageMeta;
 mod navbar;
 pub use navbar::Navbar;
 
+mod lang_switch;
+pub use lang_switch::LanguageLink;
+
 mod hero;
 pub use hero::Hero;
 

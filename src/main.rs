@@ -50,6 +50,12 @@ fn App() -> Element {
     use_effect(move || {
         let _ = document::eval(&format!("document.documentElement.lang = '{language}'"));
         site_urls::persist_local_language(locale.lang);
+        // The arrival curtain in `index.html` covers the page until the first
+        // frame is ready, then lifts. Two frames let the app paint behind it.
+        let _ = document::eval(
+            "requestAnimationFrame(() => requestAnimationFrame(() => \
+             document.documentElement.classList.remove('lang-handoff')));",
+        );
     });
 
     rsx! {

@@ -6,6 +6,7 @@ use crate::data::Locale;
 use crate::routes::Route;
 
 use super::icons::{Icon, IconName};
+use super::LanguageLink;
 
 /// Fixed top navigation shared by the whole page.
 #[component]
@@ -59,13 +60,11 @@ pub fn Navbar(
                     }
                 }
                 div { class: "flex items-center gap-4",
-                    a {
-                        href: "{alternate_url}",
-                        hreflang: "{alternate_language}",
-                        lang: "{alternate_language}",
-                        class: "lang-link nav-link flex items-center gap-1.5 text-sm text-muted transition-colors duration-150 hover:text-rust",
-                        Icon { name: alternate_icon, size: 20, class: "lang-flag" }
-                        "{alternate_label}"
+                    LanguageLink {
+                        url: alternate_url,
+                        label: alternate_label,
+                        language: alternate_language,
+                        icon: alternate_icon,
                     }
                     a {
                         href: "{site.github_url}",
