@@ -4,8 +4,8 @@
 use dioxus::prelude::*;
 
 use crate::components::{
-    ActionLink, ActionVariant, DeviceGallery, EleztaArchitecture, Icon, IconName, PageMeta,
-    RelatedNotes,
+    ActionLink, ActionVariant, Breadcrumbs, Crumb, DeviceGallery, EleztaArchitecture, Icon,
+    IconName, PageMeta, RelatedNotes,
 };
 use crate::data::Locale;
 use crate::screenshots::{self, Device};
@@ -47,15 +47,12 @@ pub fn ProjectPage(slug: String) -> Element {
                 image: og_image,
             }
             div { class: "mx-auto max-w-[1200px] px-6 sm:px-8 lg:px-12",
-                a {
-                    href: "/work",
-                    class: "group inline-flex items-center gap-2 text-sm text-muted transition-colors duration-150 hover:text-ink",
-                    Icon {
-                        name: IconName::ArrowLeft,
-                        size: 15,
-                        class: "text-dim transition duration-150 group-hover:-translate-x-0.5 group-hover:text-rust",
-                    }
-                    span { "{ui.all_work} ({projects.len()})" }
+                Breadcrumbs {
+                    items: vec![
+                        Crumb::link(ui.home, "/"),
+                        Crumb::link(locale.projects_section.title, "/work"),
+                        Crumb::current(project.title),
+                    ],
                 }
 
                 header { class: "mt-8 grid gap-10 lg:grid-cols-[0.64fr_0.36fr] lg:gap-16",

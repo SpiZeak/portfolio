@@ -1,16 +1,25 @@
 use dioxus::prelude::*;
 
 use crate::components::{
-    DevWpSpotlight, GroupsSection, Hero, NotesSection, PageMeta, ProjectList, SectionHeader,
-    StackSection, TemplateSection,
+    ActionLink, ActionVariant, Hero, Icon, IconName, NotesList, PageMeta, ProjectList,
+    SectionHeader,
 };
 use crate::data::Locale;
 
-/// The home view. `Shell` wraps this in the `main` landmark.
+/// The home view: a hub that introduces the work and links to the deeper pages.
+/// `Shell` wraps this in the `main` landmark.
 #[component]
 pub fn Home() -> Element {
     let locale = use_context::<Locale>();
     let site = locale.site;
+    let ui = locale.ui;
+    let venture_names = locale
+        .groups
+        .iter()
+        .map(|group| group.name)
+        .collect::<Vec<_>>()
+        .join(" · ");
+
     rsx! {
         PageMeta {
             title: format!("{} | {}", site.name, site.role),
@@ -18,11 +27,10 @@ pub fn Home() -> Element {
             path: "/".to_string(),
         }
         Hero {}
-        DevWpSpotlight {}
-        GroupsSection {}
+
         section {
             id: "work",
-            class: "scroll-mt-24 border-t border-hairline py-20 sm:py-28",
+            class: "border-t border-hairline py-20 sm:py-28",
             div { class: "mx-auto max-w-[1200px] px-6 sm:px-8 lg:px-12",
                 SectionHeader {
                     title: locale.projects_section.title.to_string(),
@@ -30,13 +38,98 @@ pub fn Home() -> Element {
                 }
                 ProjectList {
                     projects: locale.projects.to_vec(),
-                    limit: Some(5),
+                    limit: Some(3),
                     show_all_link: true,
                 }
             }
         }
-        TemplateSection {}
-        NotesSection {}
-        StackSection {}
+
+        section { class: "border-t border-hairline py-20 sm:py-28",
+            div { class: "mx-auto max-w-[1200px] px-6 sm:px-8 lg:px-12",
+                h2 { class: "font-display text-4xl font-normal leading-[1.05] tracking-tight text-balance text-ink sm:text-5xl",
+                    "{ui.current_focus}"
+                }
+                div { class: "mt-10 grid gap-6 lg:grid-cols-2",
+                    a {
+                        href: "/devwp",
+                        class: "group block border border-hairline bg-panel p-6 transition-colors duration-150 hover:border-rust sm:p-8",
+                        p { class: "text-xs uppercase tracking-[0.18em] text-rust", "{locale.devwp.release_line}" }
+                        h3 { class: "mt-4 font-display text-3xl leading-tight text-ink transition-colors duration-150 group-hover:text-rust",
+                            "{locale.devwp_section.title}"
+                        }
+                        p { class: "mt-3 max-w-md text-sm leading-relaxed text-muted",
+                            "{locale.devwp_section.intro}"
+                        }
+                        span { class: "mt-6 inline-flex items-center gap-2 text-sm text-ink",
+                            "{ui.view_project}"
+                            Icon {
+                                name: IconName::ArrowRight,
+                                size: 15,
+                                class: "text-dim transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-rust",
+                            }
+                        }
+                    }
+                    a {
+                        href: "/ventures",
+                        class: "group block border border-hairline bg-panel p-6 transition-colors duration-150 hover:border-rust sm:p-8",
+                        p { class: "text-xs uppercase tracking-[0.18em] text-rust", "{venture_names}" }
+                        h3 { class: "mt-4 font-display text-3xl leading-tight text-ink transition-colors duration-150 group-hover:text-rust",
+                            "{locale.groups_section.title}"
+                        }
+                        p { class: "mt-3 max-w-md text-sm leading-relaxed text-muted",
+                            "{locale.groups_section.intro}"
+                        }
+                        span { class: "mt-6 inline-flex items-center gap-2 text-sm text-ink",
+                            "{ui.view_project}"
+                            Icon {
+                                name: IconName::ArrowRight,
+                                size: 15,
+                                class: "text-dim transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-rust",
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        section { class: "border-t border-hairline py-20 sm:py-28",
+            div { class: "mx-auto max-w-[1200px] px-6 sm:px-8 lg:px-12",
+                SectionHeader {
+                    title: locale.notes_section.title.to_string(),
+                    intro: locale.notes_section.intro.to_string(),
+                }
+                div { class: "mt-10",
+                    NotesList {
+                        notes: locale.notes.to_vec(),
+                        limit: Some(3),
+                        show_all_link: true,
+                    }
+                }
+            }
+        }
+
+        section { class: "border-t border-hairline py-20 sm:py-28",
+            div { class: "mx-auto max-w-[1200px] px-6 sm:px-8 lg:px-12",
+                div { class: "grid gap-12 lg:grid-cols-[0.36fr_0.64fr] lg:gap-16",
+                    SectionHeader {
+                        title: locale.connect_section.title.to_string(),
+                        intro: locale.connect_section.intro.to_string(),
+                    }
+                    div { class: "flex flex-col items-start gap-4 border-y border-hairline py-8",
+                        ActionLink {
+                            label: ui.discuss_with_osolo.to_string(),
+                            href: locale.consulting.url.to_string(),
+                            variant: ActionVariant::Primary,
+                            new_tab_note: ui.opens_in_new_tab.to_string(),
+                        }
+                        ActionLink {
+                            label: ui.contact_details.to_string(),
+                            href: "/contact".to_string(),
+                            variant: ActionVariant::Text,
+                        }
+                    }
+                }
+            }
+        }
     }
 }

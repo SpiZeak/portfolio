@@ -241,7 +241,12 @@ pub struct UiCopy {
     pub close_menu: &'static str,
     pub view_project: &'static str,
     pub all_work: &'static str,
-    pub back_home: &'static str,
+    pub all_notes: &'static str,
+    pub home: &'static str,
+    pub breadcrumb: &'static str,
+    pub current_focus: &'static str,
+    pub contact_details: &'static str,
+    pub related_work: &'static str,
     pub previous_project: &'static str,
     pub next_project: &'static str,
     pub project_navigation: &'static str,
@@ -322,11 +327,11 @@ pub const LANGUAGE_LABEL: &str = "English";
 pub const NAV_LINKS: &[NavLink] = &[
     NavLink {
         label: "DevWP",
-        href: "/#devwp",
+        href: "/devwp",
     },
     NavLink {
         label: "Ventures",
-        href: "/#ventures",
+        href: "/ventures",
     },
     NavLink {
         label: "Work",
@@ -334,7 +339,7 @@ pub const NAV_LINKS: &[NavLink] = &[
     },
     NavLink {
         label: "Notes",
-        href: "/#notes",
+        href: "/notes",
     },
     NavLink {
         label: "About",
@@ -342,18 +347,18 @@ pub const NAV_LINKS: &[NavLink] = &[
     },
     NavLink {
         label: "Contact",
-        href: "/#contact",
+        href: "/contact",
     },
 ];
 
 pub const HERO_CTAS: &[Link] = &[
     Link {
         label: "See DevWP",
-        href: "/#devwp",
+        href: "/devwp",
     },
     Link {
         label: "Read the notes",
-        href: "/#notes",
+        href: "/notes",
     },
 ];
 
@@ -1014,7 +1019,12 @@ pub const UI: UiCopy = UiCopy {
     close_menu: "Close menu",
     view_project: "View project",
     all_work: "All work",
-    back_home: "Back to home",
+    all_notes: "All notes",
+    home: "Home",
+    breadcrumb: "Breadcrumb",
+    current_focus: "Current focus",
+    contact_details: "Contact details",
+    related_work: "Related work",
     previous_project: "Previous project",
     next_project: "Next project",
     project_navigation: "Project navigation",

@@ -1,18 +1,20 @@
 # Max Trewhitt
 
-A portfolio for Max Trewhitt (SpiZeak). The home page covers DevWP, Elezta,
-Osolo, selected work, the zola-tailwind open-source template, short technical
-notes, and contact links. Work has its own index at `/work` and one
-detail page per project at `/work/{slug}`. Each case study includes role,
-period, team, outcome, related notes, and desktop, tablet, and mobile
-screenshots for the live sites. The
-Elezta case study covers the SaaS platform, admin panel, and marketing site,
-with an architecture diagram and a note on the shared backend. Client builds
-include Fågelskyddsgruppen, Sveriges Tamfågelförening, and Ninjatay.
+A portfolio for Max Trewhitt (SpiZeak). The home page is a hub that links into
+the deeper pages. DevWP has its own page at `/devwp`, ventures at `/ventures`,
+selected work at `/work`, notes at `/notes`, the biography at `/about`, and
+contact details at `/contact`. There are no section anchors in the navigation.
+Every standalone page starts with a breadcrumb trail instead of a back link.
 
-The Notes section on the home page is a set of collapsed native `<details>`
-accordions. Project pages link to the relevant notes, and the matching
-accordion opens when the home page loads.
+Work has one detail page per project at `/work/{slug}`. Each case study
+includes role, period, team, outcome, related notes, and desktop, tablet, and
+mobile screenshots for the live sites. The Elezta case study covers the SaaS
+platform, admin panel, and marketing site, with an architecture diagram and a
+note on the shared backend. Client builds include Fågelskyddsgruppen, Sveriges
+Tamfågelförening, and Ninjatay.
+
+Notes are individual pages at `/notes/{id}`. Project pages link to the relevant
+notes, and the note page links back to the projects that reference it.
 
 The Trewhitt site is served in English at `trewhitt.au` and
 `max.trewhitt.au`, and in Swedish at `trewhitt.se` and `max.trewhitt.se`.
@@ -46,7 +48,8 @@ dx build --web --release
 - `src/routes.rs` - client-side routes and the shared page shell.
 - `src/components/` - page sections, the device gallery, shared primitives,
   and inline SVG icons.
-- `src/views/` - the home, work index, project detail, and not found views.
+- `src/views/` - the home hub, work index, project detail, DevWP, ventures,
+  notes index, note detail, about, contact, and not found views.
 - `src/screenshots.rs` - per-project desktop, tablet, and mobile assets.
 - `assets/images/` - real DevWP screenshots and profile avatar.
 - `assets/images/work/{slug}/` - responsive screenshots for each live site.

@@ -1,4 +1,4 @@
-//! Fixed navigation: wordmark, section anchors, GitHub link, mobile menu.
+//! Fixed navigation: wordmark, page links, GitHub link, mobile menu.
 
 use dioxus::prelude::*;
 
@@ -21,7 +21,11 @@ pub fn Navbar(
     let mut menu_open = use_signal(|| false);
     let current_path = match use_route::<Route>() {
         Route::WorkIndex {} | Route::ProjectPage { .. } => "/work",
+        Route::DevWpPage {} => "/devwp",
+        Route::VenturesPage {} => "/ventures",
+        Route::NotesIndex {} | Route::NotePage { .. } => "/notes",
         Route::AboutPage {} => "/about",
+        Route::ContactPage {} => "/contact",
         _ => "",
     };
     let alternate_icon = if alternate_language.starts_with("sv") {

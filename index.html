@@ -34,6 +34,32 @@
         </style>
         <script>
             (function () {
+                // Old section links used hashes. The router strips them before
+                // the app mounts, so map them to the pages that now own the
+                // sections before Dioxus starts.
+                var hash = location.hash;
+                if (!hash || hash === "#content") return;
+                var targets = {
+                    "#devwp": "/devwp",
+                    "#ventures": "/ventures",
+                    "#notes": "/notes",
+                    "#contact": "/contact",
+                    "#work": "/work",
+                    "#about": "/about",
+                    "#stack": "/about",
+                    "#template": "/work",
+                    "#top": "/"
+                };
+                var target = targets[hash];
+                if (!target) {
+                    var id = hash.slice(1);
+                    if (!/^[a-z0-9-]+$/.test(id)) return;
+                    target = "/notes/" + id;
+                }
+                location.replace(target + location.search);
+            })();
+
+            (function () {
                 // A page restored from the back/forward cache keeps the
                 // splash it was captured with. Drop it so the link works
                 // again instead of coming back frozen under an overlay.

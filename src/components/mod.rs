@@ -4,7 +4,10 @@ mod icons;
 pub use icons::{Icon, IconName};
 
 mod primitives;
-pub use primitives::{ActionLink, ActionVariant, SectionHeader};
+pub use primitives::{ActionLink, ActionVariant, PageHeader, SectionHeader};
+
+mod breadcrumbs;
+pub use breadcrumbs::{Breadcrumbs, Crumb};
 
 mod page_meta;
 pub use page_meta::PageMeta;
@@ -19,13 +22,13 @@ mod hero;
 pub use hero::Hero;
 
 mod devwp;
-pub use devwp::DevWpSpotlight;
+pub use devwp::DevWpCaseStudy;
 
 mod elezta_architecture;
 pub use elezta_architecture::EleztaArchitecture;
 
 mod groups;
-pub use groups::GroupsSection;
+pub use groups::GroupsList;
 
 mod projects;
 pub use projects::ProjectList;
@@ -37,7 +40,7 @@ mod gallery;
 pub use gallery::DeviceGallery;
 
 mod notes;
-pub use notes::NotesSection;
+pub use notes::NotesList;
 
 mod related_notes;
 pub use related_notes::RelatedNotes;

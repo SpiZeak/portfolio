@@ -23,11 +23,11 @@ pub const SITE: Site = Site {
 pub const NAV_LINKS: &[NavLink] = &[
     NavLink {
         label: "DevWP",
-        href: "/#devwp",
+        href: "/devwp",
     },
     NavLink {
         label: "Bolag",
-        href: "/#ventures",
+        href: "/ventures",
     },
     NavLink {
         label: "Arbete",
@@ -35,7 +35,7 @@ pub const NAV_LINKS: &[NavLink] = &[
     },
     NavLink {
         label: "Anteckningar",
-        href: "/#notes",
+        href: "/notes",
     },
     NavLink {
         label: "Om",
@@ -43,18 +43,18 @@ pub const NAV_LINKS: &[NavLink] = &[
     },
     NavLink {
         label: "Kontakt",
-        href: "/#contact",
+        href: "/contact",
     },
 ];
 
 pub const HERO_CTAS: &[Link] = &[
     Link {
         label: "Se DevWP",
-        href: "/#devwp",
+        href: "/devwp",
     },
     Link {
         label: "Läs anteckningarna",
-        href: "/#notes",
+        href: "/notes",
     },
 ];
 
@@ -309,7 +309,12 @@ pub const UI: UiCopy = UiCopy {
     close_menu: "Stäng menyn",
     view_project: "Visa projekt",
     all_work: "Allt arbete",
-    back_home: "Tillbaka till startsidan",
+    all_notes: "Alla anteckningar",
+    home: "Hem",
+    breadcrumb: "Brödsmulor",
+    current_focus: "Aktuellt fokus",
+    contact_details: "Kontaktuppgifter",
+    related_work: "Relaterat arbete",
     previous_project: "Föregående projekt",
     next_project: "Nästa projekt",
     project_navigation: "Projektnavigering",

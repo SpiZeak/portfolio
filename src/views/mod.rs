@@ -9,8 +9,23 @@ pub use work::WorkIndex;
 mod project;
 pub use project::ProjectPage;
 
+mod devwp;
+pub use devwp::DevWpPage;
+
+mod ventures;
+pub use ventures::VenturesPage;
+
+mod notes;
+pub use notes::NotesIndex;
+
+mod note;
+pub use note::NotePage;
+
 mod about;
 pub use about::AboutPage;
+
+mod contact;
+pub use contact::ContactPage;
 
 mod not_found;
 pub use not_found::NotFound;

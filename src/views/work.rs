@@ -2,7 +2,7 @@
 
 use dioxus::prelude::*;
 
-use crate::components::{PageMeta, ProjectList};
+use crate::components::{Breadcrumbs, Crumb, PageMeta, ProjectList, TemplateSection};
 use crate::data::Locale;
 
 #[component]
@@ -20,10 +20,11 @@ pub fn WorkIndex() -> Element {
             id: "work",
             class: "page-in pb-20 pt-28 sm:pb-28 sm:pt-36",
             div { class: "mx-auto max-w-[1200px] px-6 sm:px-8 lg:px-12",
-                a {
-                    href: "/",
-                    class: "inline-flex items-center gap-2 text-sm text-muted transition-colors duration-150 hover:text-ink",
-                    "← {locale.ui.back_home}"
+                Breadcrumbs {
+                    items: vec![
+                        Crumb::link(locale.ui.home, "/"),
+                        Crumb::current(locale.projects_section.title),
+                    ],
                 }
                 header { class: "mt-8 max-w-2xl",
                     h1 { class: "font-display text-4xl font-normal leading-[1.05] tracking-tight text-balance text-ink sm:text-5xl",
@@ -39,5 +40,6 @@ pub fn WorkIndex() -> Element {
                 }
             }
         }
+        TemplateSection {}
     }
 }

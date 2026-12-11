@@ -2,6 +2,7 @@
 
 use dioxus::prelude::*;
 
+use super::breadcrumbs::{Breadcrumbs, Crumb};
 use super::icons::{Icon, IconName};
 
 /// Plain section heading with a short intro.
@@ -19,6 +20,33 @@ pub fn SectionHeader(
                 "{title}"
             }
             p { class: "mt-5 max-w-xl text-base leading-relaxed text-muted", "{intro}" }
+        }
+    }
+}
+
+/// Page-level heading for standalone routes. The home page uses `Hero` for
+/// its `h1`, while every other page uses this component.
+#[component]
+pub fn PageHeader(
+    title: String,
+    #[props(default)] intro: String,
+    #[props(default)] id: Option<String>,
+    #[props(default)] breadcrumbs: Vec<Crumb>,
+) -> Element {
+    let has_breadcrumbs = !breadcrumbs.is_empty();
+    rsx! {
+        header { class: "max-w-2xl",
+            if has_breadcrumbs {
+                Breadcrumbs { items: breadcrumbs }
+            }
+            h1 {
+                id: id,
+                class: "mt-6 font-display text-5xl font-normal leading-[1.02] tracking-tight text-balance text-ink sm:text-6xl",
+                "{title}"
+            }
+            if !intro.is_empty() {
+                p { class: "mt-5 max-w-xl text-base leading-relaxed text-muted", "{intro}" }
+            }
         }
     }
 }
