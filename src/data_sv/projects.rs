@@ -71,6 +71,10 @@ pub const PROJECTS: &[Project] = &[
                 label: "Växtbibliotek",
                 href: "https://spirabotanik.se/vaxter/",
             },
+            Link {
+                label: "Byggd med zola-tailwind",
+                href: "https://github.com/SpiZeak/zola-tailwind",
+            },
         ],
     },
     Project {
@@ -135,6 +139,10 @@ pub const PROJECTS: &[Project] = &[
                 label: "Datakällor",
                 href: "https://gasjakten.se/om-tjansten/data-och-kallor/",
             },
+            Link {
+                label: "Byggd med zola-tailwind",
+                href: "https://github.com/SpiZeak/zola-tailwind",
+            },
         ],
     },
     Project {
@@ -197,6 +205,10 @@ pub const PROJECTS: &[Project] = &[
             Link {
                 label: "GitHub",
                 href: "https://github.com/SpiZeak/gyllenekoppen",
+            },
+            Link {
+                label: "Byggd med zola-tailwind",
+                href: "https://github.com/SpiZeak/zola-tailwind",
             },
         ],
     },

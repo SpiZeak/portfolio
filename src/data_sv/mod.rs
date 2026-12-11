@@ -17,6 +17,7 @@ pub const SV: Locale = Locale {
     hero_ctas: content::HERO_CTAS,
     devwp_section: &content::DEVWP_SECTION,
     devwp: &content::DEVWP,
+    template: &content::TEMPLATE,
     notes: content::NOTES,
     notes_section: &content::NOTES_SECTION,
     groups_section: &content::GROUPS_SECTION,
@@ -53,6 +54,17 @@ mod tests {
         assert_eq!(SV.projects.len(), EN.projects.len());
         assert_eq!(SV.devwp.capabilities.len(), EN.devwp.capabilities.len());
         assert_eq!(SV.devwp.screenshots.len(), EN.devwp.screenshots.len());
+        assert_eq!(SV.template.id, EN.template.id);
+        assert_eq!(SV.template.quick_start.len(), EN.template.quick_start.len());
+        assert_eq!(SV.template.built_with.len(), EN.template.built_with.len());
+        for (sv, en) in SV
+            .template
+            .built_with
+            .iter()
+            .zip(EN.template.built_with.iter())
+        {
+            assert_eq!(sv.href, en.href);
+        }
     }
 
     #[test]

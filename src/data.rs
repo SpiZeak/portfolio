@@ -75,6 +75,22 @@ pub struct Product {
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub struct Template {
+    pub id: &'static str,
+    pub name: &'static str,
+    pub eyebrow: &'static str,
+    pub title: &'static str,
+    pub description: &'static str,
+    pub repo_url: &'static str,
+    pub repo_cta: &'static str,
+    pub quick_start: &'static [&'static str],
+    pub terminal_note: &'static str,
+    pub meta: &'static str,
+    pub built_with_label: &'static str,
+    pub built_with: &'static [Link],
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub struct Screenshot {
     pub alt: &'static str,
     pub caption: &'static str,
@@ -316,6 +332,38 @@ pub const DEVWP: Product = Product {
     ],
 };
 
+pub const TEMPLATE: Template = Template {
+    id: "template",
+    name: "zola-tailwind",
+    eyebrow: "Open source · MIT",
+    title: "Every Zola site here starts from the same template.",
+    description: "zola-tailwind is the boilerplate I clone before writing a line of a static site. Zola 0.22, Tailwind CSS v4, a blog with tags and pagination, and a Docker-only dev loop with no local Rust or Node. Spira Botanik, Gasjakten, and Gyllene Koppen all began as a clone of it.",
+    repo_url: "https://github.com/SpiZeak/zola-tailwind",
+    repo_cta: "Use the template",
+    quick_start: &[
+        "git clone https://github.com/SpiZeak/zola-tailwind",
+        "cd zola-tailwind",
+        "docker compose up",
+    ],
+    terminal_note: "Zola and Tailwind reload on save at http://localhost.",
+    meta: "No local Rust or Node toolchain. MIT licensed.",
+    built_with_label: "Sites built on it",
+    built_with: &[
+        Link {
+            label: "Spira Botanik",
+            href: "https://spirabotanik.se",
+        },
+        Link {
+            label: "Gasjakten",
+            href: "https://gasjakten.se",
+        },
+        Link {
+            label: "Gyllene Koppen",
+            href: "https://gyllenekoppen.se",
+        },
+    ],
+};
+
 pub const NOTES: &[Note] = &[
     Note {
         id: "devwp-migration",
@@ -474,6 +522,10 @@ pub const PROJECTS: &[Project] = &[
                 label: "Plant library",
                 href: "https://spirabotanik.se/vaxter/",
             },
+            Link {
+                label: "Built on zola-tailwind",
+                href: "https://github.com/SpiZeak/zola-tailwind",
+            },
         ],
     },
     Project {
@@ -538,6 +590,10 @@ pub const PROJECTS: &[Project] = &[
                 label: "Data sources",
                 href: "https://gasjakten.se/om-tjansten/data-och-kallor/",
             },
+            Link {
+                label: "Built on zola-tailwind",
+                href: "https://github.com/SpiZeak/zola-tailwind",
+            },
         ],
     },
     Project {
@@ -600,6 +656,10 @@ pub const PROJECTS: &[Project] = &[
             Link {
                 label: "GitHub",
                 href: "https://github.com/SpiZeak/gyllenekoppen",
+            },
+            Link {
+                label: "Built on zola-tailwind",
+                href: "https://github.com/SpiZeak/zola-tailwind",
             },
         ],
     },
@@ -808,7 +868,7 @@ pub const STACK_SECTION: SectionCopy = SectionCopy {
 pub const STACK_GROUPS: &[StackGroup] = &[
     StackGroup {
         label: "Daily",
-        items: &["Rust", "Dioxus", "Docker", "Linux"],
+        items: &["Rust", "Dioxus", "DevWP", "Docker", "Linux (EndeavourOS)"],
     },
     StackGroup {
         label: "Web",
@@ -878,6 +938,12 @@ pub const CONNECT_LINKS: &[ConnectLink] = &[
         handle: "SpiZeak/DevWP",
         description: "DevWP repository and releases.",
     },
+    ConnectLink {
+        label: "zola-tailwind",
+        href: "https://github.com/SpiZeak/zola-tailwind",
+        handle: "SpiZeak/zola-tailwind",
+        description: "The Zola and Tailwind boilerplate behind every Zola site here.",
+    },
 ];
 
 pub const UI: UiCopy = UiCopy {
@@ -935,6 +1001,7 @@ pub struct Locale {
     pub hero_ctas: &'static [Link],
     pub devwp_section: &'static SectionCopy,
     pub devwp: &'static Product,
+    pub template: &'static Template,
     pub notes: &'static [Note],
     pub notes_section: &'static SectionCopy,
     pub groups_section: &'static SectionCopy,
@@ -956,6 +1023,7 @@ pub const EN: Locale = Locale {
     hero_ctas: HERO_CTAS,
     devwp_section: &DEVWP_SECTION,
     devwp: &DEVWP,
+    template: &TEMPLATE,
     notes: NOTES,
     notes_section: &NOTES_SECTION,
     groups_section: &GROUPS_SECTION,

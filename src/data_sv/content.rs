@@ -2,7 +2,7 @@
 
 use crate::data::{
     ConnectLink, Group, Link, NavLink, Note, Product, Screenshot, SectionCopy, Site, StackGroup,
-    UiCopy,
+    Template, UiCopy,
 };
 
 pub const SITE: Site = Site {
@@ -11,7 +11,7 @@ pub const SITE: Site = Site {
     role: "Grundare & chefsingenjör",
     headline: "Jag bygger DevWP, en lokal WordPress-hanterare i Rust.",
     subheadline: "Jag heter Max Trewhitt, medgrundare med ansvar för tekniken på Elezta. Trewhitt är aliaset jag använder för mina egna verktyg och texter. Det mesta av min tid går till native verktyg, publika sajter och infrastrukturen bakom dem.",
-    motto: "En dåre beundrar komplexitet, ett geni beundrar enkelhet.",
+    motto: "An idiot admires complexity, a genius admires simplicity.",
     motto_author: "Terry A. Davis",
     footer_note: "Max Trewhitt • Byggd med Dioxus.",
     github_url: "https://github.com/SpiZeak",
@@ -83,6 +83,38 @@ pub const DEVWP: Product = Product {
         "Egen Caddy-konfiguration, databas, WP-CLI och export/import per sajt",
         "WordPress-uppdateringar, git-status och aktivitet per sajt",
         "CLI och GUI i samma binär",
+    ],
+};
+
+pub const TEMPLATE: Template = Template {
+    id: "template",
+    name: "zola-tailwind",
+    eyebrow: "Öppen källkod · MIT",
+    title: "Varje Zola-sajt här börjar med samma mall.",
+    description: "zola-tailwind är mallen jag klonar innan jag skriver en rad av en statisk sajt. Zola 0.22, Tailwind CSS v4, en blogg med taggar och paginering och en utvecklingsloop som bara kräver Docker, utan lokal Rust eller Node. Spira Botanik, Gasjakten och Gyllene Koppen började alla som en klon av den.",
+    repo_url: "https://github.com/SpiZeak/zola-tailwind",
+    repo_cta: "Använd mallen",
+    quick_start: &[
+        "git clone https://github.com/SpiZeak/zola-tailwind",
+        "cd zola-tailwind",
+        "docker compose up",
+    ],
+    terminal_note: "Zola och Tailwind laddar om vid sparning på http://localhost.",
+    meta: "Ingen lokal Rust- eller Node-verktygskedja. MIT-licens.",
+    built_with_label: "Sajter byggda med den",
+    built_with: &[
+        Link {
+            label: "Spira Botanik",
+            href: "https://spirabotanik.se",
+        },
+        Link {
+            label: "Gasjakten",
+            href: "https://gasjakten.se",
+        },
+        Link {
+            label: "Gyllene Koppen",
+            href: "https://gyllenekoppen.se",
+        },
     ],
 };
 
@@ -185,7 +217,7 @@ pub const STACK_SECTION: SectionCopy = SectionCopy {
 pub const STACK_GROUPS: &[StackGroup] = &[
     StackGroup {
         label: "Dagligt",
-        items: &["Rust", "Dioxus", "Docker", "Linux"],
+        items: &["Rust", "Dioxus", "DevWP", "Docker", "Linux (EndeavourOS)"],
     },
     StackGroup {
         label: "Webb",
@@ -253,6 +285,12 @@ pub const CONNECT_LINKS: &[ConnectLink] = &[
         href: "https://github.com/SpiZeak/DevWP",
         handle: "SpiZeak/DevWP",
         description: "DevWP:s repo och utgåvor.",
+    },
+    ConnectLink {
+        label: "zola-tailwind",
+        href: "https://github.com/SpiZeak/zola-tailwind",
+        handle: "SpiZeak/zola-tailwind",
+        description: "Zola- och Tailwind-mallen bakom varje Zola-sajt här.",
     },
 ];
 

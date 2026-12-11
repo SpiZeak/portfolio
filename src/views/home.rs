@@ -2,7 +2,7 @@ use dioxus::prelude::*;
 
 use crate::components::{
     DevWpSpotlight, GroupsSection, Hero, NotesSection, PageMeta, ProjectList, SectionHeader,
-    StackSection,
+    StackSection, TemplateSection,
 };
 use crate::data::Locale;
 
@@ -35,6 +35,7 @@ pub fn Home() -> Element {
                 }
             }
         }
+        TemplateSection {}
         NotesSection {}
         StackSection {}
     }

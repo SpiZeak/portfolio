@@ -1,10 +1,11 @@
 # Max Trewhitt
 
 A portfolio for Max Trewhitt (SpiZeak). The home page covers DevWP, Elezta,
-Trewhitt, Osolo, selected work, short technical notes, and contact links. Work
-has its own index at `/work` and one detail page per project at
-`/work/{slug}`. Each case study includes role, period, team, outcome, related
-notes, and desktop, tablet, and mobile screenshots for the live sites. The
+Trewhitt, Osolo, selected work, the zola-tailwind open-source template, short
+technical notes, and contact links. Work has its own index at `/work` and one
+detail page per project at `/work/{slug}`. Each case study includes role,
+period, team, outcome, related notes, and desktop, tablet, and mobile
+screenshots for the live sites. The
 Elezta case study covers the SaaS platform, admin panel, and marketing site,
 with an architecture diagram and a note on the shared backend. Client builds
 include Fågelskyddsgruppen, Sveriges Tamfågelförening, and Ninjatay.

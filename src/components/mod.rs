@@ -27,6 +27,9 @@ pub use groups::GroupsSection;
 mod projects;
 pub use projects::ProjectList;
 
+mod template;
+pub use template::TemplateSection;
+
 mod gallery;
 pub use gallery::DeviceGallery;
 
