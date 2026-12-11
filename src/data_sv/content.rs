@@ -1,8 +1,8 @@
 //! Swedish copy for page chrome and the non-project sections.
 
 use crate::data::{
-    ConnectLink, Group, Link, NavLink, Note, Product, Screenshot, SectionCopy, Site, StackGroup,
-    Template, UiCopy,
+    ConnectLink, Consulting, Group, Link, NavLink, Note, Product, Screenshot, SectionCopy, Site,
+    StackGroup, Template, UiCopy,
 };
 
 pub const SITE: Site = Site {
@@ -246,53 +246,25 @@ pub const STACK_GROUPS: &[StackGroup] = &[
 pub const CONNECT_SECTION: SectionCopy = SectionCopy {
     id: "contact",
     title: "Kontakt",
-    intro: "För konsultuppdrag, samarbeten eller frågor om DevWP är det här de snabbaste vägarna.",
+    intro: "Konsult- och kontraktsuppdrag går via Osolo. För öppen källkod, DevWP eller annat, använd vägarna nedan.",
 };
 
-pub const CONNECT_LINKS: &[ConnectLink] = &[
-    ConnectLink {
-        label: "GitHub",
-        href: "https://github.com/SpiZeak",
-        handle: "@SpiZeak",
-        description: "Öppen källkod, DevWP och bidrag uppströms.",
-    },
-    ConnectLink {
-        label: "Webbplats",
-        href: "https://trewhitt.au",
-        handle: "trewhitt.au",
-        description: "Den engelska Trewhitt-sajten. Finns också på max.trewhitt.au.",
-    },
-    ConnectLink {
-        label: "Svenska",
-        href: "https://trewhitt.se",
-        handle: "trewhitt.se",
-        description: "Den svenska versionen. Finns också på max.trewhitt.se.",
-    },
-    ConnectLink {
-        label: "Elezta",
-        href: "https://elezta.se",
-        handle: "elezta.se",
-        description: "Elezta marknadssajt.",
-    },
-    ConnectLink {
-        label: "Elezta App",
-        href: "https://app.elezta.se",
-        handle: "app.elezta.se",
-        description: "Elezta SaaS-applikation.",
-    },
-    ConnectLink {
-        label: "DevWP",
-        href: "https://github.com/SpiZeak/DevWP",
-        handle: "SpiZeak/DevWP",
-        description: "DevWP:s repo och utgåvor.",
-    },
-    ConnectLink {
-        label: "zola-tailwind",
-        href: "https://github.com/SpiZeak/zola-tailwind",
-        handle: "SpiZeak/zola-tailwind",
-        description: "Zola- och Tailwind-mallen bakom varje Zola-sajt här.",
-    },
-];
+pub const CONNECT_LINKS: &[ConnectLink] = &[ConnectLink {
+    label: "GitHub",
+    href: "https://github.com/SpiZeak",
+    handle: "@SpiZeak",
+    description: "Öppen källkod, DevWP och bidrag uppströms.",
+}];
+
+pub const CONSULTING: Consulting = Consulting {
+    name: "Osolo",
+    role: "Webbyrå i Stockholm och Örebro",
+    url: "https://osolo.se/kontakt/",
+    email: "info@osolo.se",
+    phone: "08-551 173 30",
+    phone_href: "tel:+46855117330",
+    summary: "Allt konsult- och kontraktsarbete går via Osolo, från nya förfrågningar till pågående uppdrag.",
+};
 
 pub const UI: UiCopy = UiCopy {
     skip_to_content: "Hoppa till innehållet",
@@ -337,4 +309,8 @@ pub const UI: UiCopy = UiCopy {
     next_screenshot: "Nästa DevWP-skärmbild",
     primary_nav: "Huvudnavigering",
     mobile_nav: "Mobilnavigering",
+    contact_consulting: "Konsultverksamhet",
+    contact_elsewhere: "Övrigt",
+    discuss_with_osolo: "Diskutera ett projekt med Osolo",
+    opens_in_new_tab: "öppnas i en ny flik",
 };

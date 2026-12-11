@@ -27,6 +27,7 @@ pub const SV: Locale = Locale {
     stack_section: &content::STACK_SECTION,
     stack_groups: content::STACK_GROUPS,
     connect_section: &content::CONNECT_SECTION,
+    consulting: &content::CONSULTING,
     connect_links: content::CONNECT_LINKS,
     ui: &content::UI,
 };
@@ -107,6 +108,29 @@ mod tests {
                 "duplicate note id {}",
                 note.id
             );
+        }
+    }
+
+    #[test]
+    fn consulting_routes_through_osolo() {
+        for locale in [EN, SV] {
+            assert_eq!(locale.consulting.name, "Osolo");
+            assert!(locale.consulting.url.starts_with("https://osolo.se"));
+            assert!(locale.consulting.email.ends_with("@osolo.se"));
+            assert!(locale
+                .connect_links
+                .iter()
+                .all(|link| !link.href.contains("osolo.se")));
+        }
+    }
+
+    #[test]
+    fn contact_does_not_link_to_the_site_itself() {
+        for locale in [EN, SV] {
+            assert!(locale
+                .connect_links
+                .iter()
+                .all(|link| !link.href.contains("trewhitt")));
         }
     }
 

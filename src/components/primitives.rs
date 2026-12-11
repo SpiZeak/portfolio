@@ -6,10 +6,16 @@ use super::icons::{Icon, IconName};
 
 /// Plain section heading with a short intro.
 #[component]
-pub fn SectionHeader(title: String, intro: String) -> Element {
+pub fn SectionHeader(
+    title: String,
+    intro: String,
+    #[props(default)] id: Option<String>,
+) -> Element {
     rsx! {
         header { class: "max-w-2xl",
-            h2 { class: "font-display text-4xl font-normal leading-[1.05] tracking-tight text-balance text-ink sm:text-5xl",
+            h2 {
+                id: id,
+                class: "font-display text-4xl font-normal leading-[1.05] tracking-tight text-balance text-ink sm:text-5xl",
                 "{title}"
             }
             p { class: "mt-5 max-w-xl text-base leading-relaxed text-muted", "{intro}" }
@@ -34,6 +40,7 @@ pub fn ActionLink(
     #[props(default)] variant: ActionVariant,
     #[props(default)] icon: Option<IconName>,
     #[props(default)] class: String,
+    #[props(default)] new_tab_note: String,
 ) -> Element {
     let external = href.starts_with("http://") || href.starts_with("https://");
     let variant_class = match variant {
@@ -57,6 +64,9 @@ pub fn ActionLink(
             target: external.then_some("_blank"),
             rel: external.then_some("noopener noreferrer"),
             span { "{label}" }
+            if external && !new_tab_note.is_empty() {
+                span { class: "sr-only", " ({new_tab_note})" }
+            }
             Icon {
                 name: trailing,
                 size: 15,

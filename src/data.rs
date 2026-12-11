@@ -192,6 +192,17 @@ pub struct ConnectLink {
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub struct Consulting {
+    pub name: &'static str,
+    pub role: &'static str,
+    pub url: &'static str,
+    pub email: &'static str,
+    pub phone: &'static str,
+    pub phone_href: &'static str,
+    pub summary: &'static str,
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub struct UiCopy {
     pub skip_to_content: &'static str,
     pub open_menu: &'static str,
@@ -235,6 +246,10 @@ pub struct UiCopy {
     pub next_screenshot: &'static str,
     pub primary_nav: &'static str,
     pub mobile_nav: &'static str,
+    pub contact_consulting: &'static str,
+    pub contact_elsewhere: &'static str,
+    pub discuss_with_osolo: &'static str,
+    pub opens_in_new_tab: &'static str,
 }
 
 pub const SITE: Site = Site {
@@ -898,53 +913,25 @@ pub const CONNECT_SECTION: SectionCopy = SectionCopy {
     id: "contact",
     title: "Contact",
     intro:
-        "For consulting, collaboration, or a question about DevWP, these are the fastest routes.",
+        "Consulting and contract work go through Osolo. For open-source, DevWP, or anything else, use the routes below.",
 };
 
-pub const CONNECT_LINKS: &[ConnectLink] = &[
-    ConnectLink {
-        label: "GitHub",
-        href: "https://github.com/SpiZeak",
-        handle: "@SpiZeak",
-        description: "Open-source work, DevWP, and upstream changes.",
-    },
-    ConnectLink {
-        label: "Website",
-        href: "https://trewhitt.au",
-        handle: "trewhitt.au",
-        description: "The English Trewhitt site. Also at max.trewhitt.au.",
-    },
-    ConnectLink {
-        label: "Svenska",
-        href: "https://trewhitt.se",
-        handle: "trewhitt.se",
-        description: "Den svenska versionen. Även på max.trewhitt.se.",
-    },
-    ConnectLink {
-        label: "Elezta",
-        href: "https://elezta.se",
-        handle: "elezta.se",
-        description: "The Elezta marketing site.",
-    },
-    ConnectLink {
-        label: "Elezta App",
-        href: "https://app.elezta.se",
-        handle: "app.elezta.se",
-        description: "The Elezta SaaS application.",
-    },
-    ConnectLink {
-        label: "DevWP",
-        href: "https://github.com/SpiZeak/DevWP",
-        handle: "SpiZeak/DevWP",
-        description: "DevWP repository and releases.",
-    },
-    ConnectLink {
-        label: "zola-tailwind",
-        href: "https://github.com/SpiZeak/zola-tailwind",
-        handle: "SpiZeak/zola-tailwind",
-        description: "The Zola and Tailwind boilerplate behind every Zola site here.",
-    },
-];
+pub const CONNECT_LINKS: &[ConnectLink] = &[ConnectLink {
+    label: "GitHub",
+    href: "https://github.com/SpiZeak",
+    handle: "@SpiZeak",
+    description: "Open-source work, DevWP, and upstream changes.",
+}];
+
+pub const CONSULTING: Consulting = Consulting {
+    name: "Osolo",
+    role: "Web consultancy in Stockholm and Örebro",
+    url: "https://osolo.se/kontakt/",
+    email: "info@osolo.se",
+    phone: "08-551 173 30",
+    phone_href: "tel:+46855117330",
+    summary: "All consulting and contract work goes through Osolo, from new enquiries to ongoing engagements.",
+};
 
 pub const UI: UiCopy = UiCopy {
     skip_to_content: "Skip to content",
@@ -989,6 +976,10 @@ pub const UI: UiCopy = UiCopy {
     next_screenshot: "Next DevWP screenshot",
     primary_nav: "Primary",
     mobile_nav: "Mobile",
+    contact_consulting: "Consulting",
+    contact_elsewhere: "Elsewhere",
+    discuss_with_osolo: "Discuss a project with Osolo",
+    opens_in_new_tab: "opens in a new tab",
 };
 
 /// Every localized string and content collection the page renders. The two
@@ -1011,6 +1002,7 @@ pub struct Locale {
     pub stack_section: &'static SectionCopy,
     pub stack_groups: &'static [StackGroup],
     pub connect_section: &'static SectionCopy,
+    pub consulting: &'static Consulting,
     pub connect_links: &'static [ConnectLink],
     pub ui: &'static UiCopy,
 }
@@ -1033,6 +1025,7 @@ pub const EN: Locale = Locale {
     stack_section: &STACK_SECTION,
     stack_groups: STACK_GROUPS,
     connect_section: &CONNECT_SECTION,
+    consulting: &CONSULTING,
     connect_links: CONNECT_LINKS,
     ui: &UI,
 };
