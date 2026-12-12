@@ -36,7 +36,7 @@ pub fn NotePage(id: String) -> Element {
                     title: note.title.to_string(),
                     breadcrumbs: vec![
                         Crumb::link(ui.home, "/"),
-                        Crumb::link(locale.notes_section.title, "/notes"),
+                        Crumb::link(locale.toolbox_section.title, "/notes"),
                         Crumb::current(note.title),
                     ],
                 }

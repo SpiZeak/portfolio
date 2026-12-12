@@ -23,14 +23,19 @@ pub fn StackSection() -> Element {
                     for group in locale.stack_groups {
                         div {
                             key: "{group.label}",
-                            class: "grid gap-2 border-b border-hairline py-5 sm:grid-cols-[0.22fr_0.78fr] sm:gap-6",
+                            class: "grid gap-2 border-b border-hairline py-6 sm:grid-cols-[0.22fr_0.78fr] sm:gap-6",
                             dt { class: "text-sm text-dim", "{group.label}" }
-                            dd { class: "text-base text-ink",
-                                for (index, item) in group.items.iter().enumerate() {
-                                    if index > 0 {
-                                        span { class: "text-dim", " · " }
+                            dd {
+                                p { class: "text-base text-ink",
+                                    for (index, item) in group.items.iter().enumerate() {
+                                        if index > 0 {
+                                            span { class: "text-dim", " · " }
+                                        }
+                                        span { "{item}" }
                                     }
-                                    span { "{item}" }
+                                }
+                                p { class: "mt-2 max-w-2xl text-sm leading-relaxed text-muted",
+                                    "{group.description}"
                                 }
                             }
                         }

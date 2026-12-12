@@ -5,7 +5,7 @@
 
 use dioxus::prelude::*;
 
-use crate::components::{ActionLink, ActionVariant, Breadcrumbs, Crumb, PageMeta, StackSection};
+use crate::components::{ActionLink, ActionVariant, Breadcrumbs, Crumb, PageMeta};
 use crate::data::Locale;
 
 const AVATAR: Asset = asset!("/assets/images/spizeak-avatar.avif");
@@ -118,6 +118,5 @@ pub fn AboutPage() -> Element {
                 }
             }
         }
-        StackSection {}
     }
 }

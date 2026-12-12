@@ -2,9 +2,9 @@
 //!
 //! Every section has its own route: the home page is a hub, work has an index
 //! and one detail page per project, DevWP is a work item at `/work/devwp`, and
-//! ventures, notes, about, and contact render as standalone pages. The shell
-//! recomputes canonical and alternate URLs from the current route so the
-//! language link follows the page.
+//! ventures, the toolbox, technology pages, about, and contact render as
+//! standalone pages. The shell recomputes canonical and alternate URLs from the
+//! current route so the language link follows the page.
 //!
 //! The `unreachable_code` allowance covers a false positive in the 0.8 alpha
 //! `Routable` derive for the catch-all route.
@@ -17,8 +17,8 @@ use crate::components::{Footer, Navbar};
 use crate::data::Locale;
 use crate::site_urls;
 use crate::views::{
-    AboutPage, ContactPage, DevWpPage, Home, NotFound, NotePage, NotesIndex, ProjectPage,
-    VenturesPage, WorkIndex,
+    AboutPage, ContactPage, DevWpPage, Home, NotFound, NotePage, ProjectPage, TechnologyPage,
+    ToolboxPage, VenturesPage, WorkIndex,
 };
 
 #[derive(Routable, Clone, PartialEq, Debug)]
@@ -35,9 +35,11 @@ pub enum Route {
     #[route("/ventures")]
     VenturesPage {},
     #[route("/notes")]
-    NotesIndex {},
+    ToolboxPage {},
     #[route("/notes/:id")]
     NotePage { id: String },
+    #[route("/stack/:slug")]
+    TechnologyPage { slug: String },
     #[route("/about")]
     AboutPage {},
     #[route("/contact")]

@@ -2,8 +2,8 @@
 
 A portfolio for Max Trewhitt (SpiZeak). The home page is a hub that links into
 the deeper pages. Selected work lives at `/work`, including DevWP at
-`/work/devwp`, ventures at `/ventures`, notes at `/notes`, the biography at
-`/about`, and contact details at `/contact`. There are no section anchors in
+`/work/devwp`, ventures at `/ventures`, the toolbox at `/notes`, the biography
+at `/about`, and contact details at `/contact`. There are no section anchors in
 the navigation.
 Every standalone page starts with a breadcrumb trail instead of a back link.
 
@@ -14,8 +14,11 @@ platform, admin panel, and marketing site, with an architecture diagram and a
 note on the shared backend. Client builds include Fågelskyddsgruppen, Sveriges
 Tamfågelförening, and Ninjatay.
 
-Notes are individual pages at `/notes/{id}`. Project pages link to the relevant
-notes, and the note page links back to the projects that reference it.
+The toolbox at `/notes` collects the tools and languages, the Rust and
+WordPress deep dives, and the notes. Technology pages live at
+`/stack/{slug}`. Notes are individual pages at `/notes/{id}`; project pages
+link to the relevant notes, and the note page links back to the projects that
+reference it.
 
 The Trewhitt site is served in English at `trewhitt.au` and
 `max.trewhitt.au`, and in Swedish at `trewhitt.se` and `max.trewhitt.se`.
@@ -60,7 +63,7 @@ serves the SPA fallback so deep links such as `/work/devwp` and
 - `src/components/` - page sections, the device gallery, shared primitives,
   and inline SVG icons.
 - `src/views/` - the home hub, work index, project detail, DevWP, ventures,
-  notes index, note detail, about, contact, and not found views.
+  toolbox, technology detail, note detail, about, contact, and not found views.
 - `src/screenshots.rs` - per-project desktop, tablet, and mobile assets.
 - `assets/images/` - real DevWP screenshots and profile avatar.
 - `assets/images/work/{slug}/` - responsive screenshots for each live site.

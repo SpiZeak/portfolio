@@ -15,11 +15,14 @@ pub use devwp::DevWpPage;
 mod ventures;
 pub use ventures::VenturesPage;
 
-mod notes;
-pub use notes::NotesIndex;
+mod toolbox;
+pub use toolbox::ToolboxPage;
 
 mod note;
 pub use note::NotePage;
+
+mod technology;
+pub use technology::TechnologyPage;
 
 mod about;
 pub use about::AboutPage;

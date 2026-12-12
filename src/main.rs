@@ -1,8 +1,8 @@
 //! Multi-page founder hub for Max Trewhitt (SpiZeak).
 //!
 //! Every section has its own route. The home page links into the work index,
-//! project pages, DevWP under work, ventures, notes, about, and contact, each
-//! with its own metadata.
+//! project pages, DevWP under work, ventures, the toolbox, technology pages,
+//! about, and contact, each with its own metadata.
 
 use dioxus::prelude::*;
 

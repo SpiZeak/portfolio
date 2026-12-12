@@ -1,8 +1,9 @@
 //! Swedish copy for page chrome and the non-project sections.
 
 use crate::data::{
-    Bio, BioEntry, BioFact, ConnectLink, Consulting, Group, Link, NavLink, Note, Product, Project,
-    ProjectCategory, Screenshot, SectionCopy, Site, StackGroup, Template, UiCopy,
+    Bio, BioEntry, BioFact, ConnectLink, Consulting, Group, GroupFact, Link, NavLink, Note,
+    Product, Project, ProjectCategory, Screenshot, SectionCopy, Site, StackGroup, Technology,
+    TechnologySection, Template, UiCopy,
 };
 
 pub const SITE: Site = Site {
@@ -26,11 +27,11 @@ pub const NAV_LINKS: &[NavLink] = &[
         href: "/work",
     },
     NavLink {
-        label: "Bolag",
+        label: "Verksamheter",
         href: "/ventures",
     },
     NavLink {
-        label: "Anteckningar",
+        label: "Verktygslådan",
         href: "/notes",
     },
     NavLink {
@@ -49,7 +50,7 @@ pub const HERO_CTAS: &[Link] = &[
         href: "/work/devwp",
     },
     Link {
-        label: "Läs anteckningarna",
+        label: "Öppna verktygslådan",
         href: "/notes",
     },
 ];
@@ -193,10 +194,17 @@ pub const NOTES_SECTION: SectionCopy = SectionCopy {
     intro: "Korta texter om beslut jag har behövt förklara mer än en gång.",
 };
 
+pub const TOOLBOX_SECTION: SectionCopy = SectionCopy {
+    id: "toolbox",
+    title: "Verktygslådan",
+    intro:
+        "Verktygen och språken jag använder, vad jag använder dem till och texterna bakom besluten.",
+};
+
 pub const GROUPS_SECTION: SectionCopy = SectionCopy {
     id: "ventures",
-    title: "Bolag",
-    intro: "Elezta är bolaget och Osolo är konsultverksamheten.",
+    title: "Verksamheter",
+    intro: "Elezta är produktbolaget jag var med och grundade. Osolo är konsultverksamheten där jag tar kunduppdrag. Båda vilar på samma tekniska grund.",
 };
 
 pub const GROUPS: &[Group] = &[
@@ -204,6 +212,41 @@ pub const GROUPS: &[Group] = &[
         name: "Elezta",
         role: "Medgrundare och teknisk chef",
         summary: "Offerter, arbetsorder, leverantörskataloger och Swish/Stripe-fakturering för elentreprenörer.",
+        description: "Jag leder tekniken över hela produkten: appen för kontor och fält, den interna adminpanelen och den publika marknadssajten. De tre ytorna delar ett Supabase-projekt, ett Postgres-schema och en auth-modell. Varje extern leverantör anropas från en edge-funktion, så ingen leverantörshemlighet når webbläsaren.",
+        facts: &[
+            GroupFact {
+                label: "Roll",
+                value: "Medgrundare och teknisk chef",
+            },
+            GroupFact {
+                label: "Status",
+                value: "I produktion",
+            },
+            GroupFact {
+                label: "Ytor",
+                value: "App, admin, marknadssajt",
+            },
+            GroupFact {
+                label: "Stack",
+                value: "React, Supabase, Cloudflare",
+            },
+        ],
+        focus: &[
+            "Offerter och fakturering med leverantörsprislistor, ROT och grön teknik",
+            "Digital egenkontroll med nio lagkapitel och revisionshistorik",
+            "EleztaCAD med symboler, lager, DXF-export och revisionsmoln",
+            "Fortnox-redovisning och MCP-baserad AI-åtkomst inom bolagets behörigheter",
+        ],
+        related: &[
+            Link {
+                label: "Elezta som fallstudie",
+                href: "/work/elezta",
+            },
+            Link {
+                label: "En produkt, tre ytor",
+                href: "/notes/elezta-three-surfaces",
+            },
+        ],
         links: &[
             Link {
                 label: "Marknadssajt",
@@ -219,24 +262,74 @@ pub const GROUPS: &[Group] = &[
         name: "Osolo",
         role: "Senior webbutvecklare & konsult",
         summary: "Seniorkonsult inom WordPress med höga besöksvolymer, WooCommerce, medlemsplattformar och stora multisite-nätverk.",
-        links: &[],
+        description: "Allt konsult- och kontraktsarbete går via Osolo, en webbyrå i Stockholm och Örebro. Jag arbetar som senior webbutvecklare med WordPress, WooCommerce, medlemsplattformar och stora multisite-nätverk, oftast på sajter med höga besöksvolymer och redaktionella team som publicerar varje dag.",
+        facts: &[
+            GroupFact {
+                label: "Roll",
+                value: "Senior webbutvecklare",
+            },
+            GroupFact {
+                label: "Bas",
+                value: "Stockholm och Örebro",
+            },
+            GroupFact {
+                label: "Fokus",
+                value: "WordPress och WooCommerce",
+            },
+            GroupFact {
+                label: "Kontakt",
+                value: "info@osolo.se",
+            },
+        ],
+        focus: &[
+            "Bedrock- och Sage-plattformar med Composer-hanterade utgåvor",
+            "Ett multisite-nätverk med över 600 sajter under en release-modell",
+            "WooCommerce och medlemssajter med höga besöksvolymer",
+            "Full site editing och WPML för tvåspråkiga sajter",
+        ],
+        related: &[
+            Link {
+                label: "Enterprise WordPress-plattformar",
+                href: "/work/enterprise-wordpress",
+            },
+            Link {
+                label: "Allt arbete",
+                href: "/work",
+            },
+        ],
+        links: &[
+            Link {
+                label: "osolo.se",
+                href: "https://osolo.se",
+            },
+            Link {
+                label: "Kontakt",
+                href: "https://osolo.se/kontakt/",
+            },
+        ],
     },
 ];
 
 pub const STACK_SECTION: SectionCopy = SectionCopy {
     id: "stack",
-    title: "Det jag faktiskt använder",
-    intro:
-        "Verktygen jag tar till som standard. Ingen fullständig inventering och ingen rangordning.",
+    title: "Verktyg och språk",
+    intro: "Delarna av stacken jag använder mest, grupperade efter var de hör hemma. Ingen fullständig inventering och ingen rangordning.",
 };
 
 pub const STACK_GROUPS: &[StackGroup] = &[
     StackGroup {
+        label: "Språk",
+        description: "Rust är standard. TypeScript och PHP följer plattformen, och SQL och Bash dyker upp där de är rätt verktyg.",
+        items: &["Rust", "TypeScript", "PHP", "SQL", "Bash"],
+    },
+    StackGroup {
         label: "Dagligt",
+        description: "De flesta dagar börjar i en terminal: Rust och Dioxus för nya verktyg, Docker för tjänster och EndeavourOS under allt.",
         items: &["Rust", "Dioxus", "DevWP", "Docker", "Linux (EndeavourOS)"],
     },
     StackGroup {
         label: "Webb",
+        description: "Statiska sajter och WordPress: Zola och Tailwind för nya sajter, Roots Sage och FrankenPHP när arbetet måste köra WordPress.",
         items: &[
             "Zola",
             "Tailwind CSS",
@@ -247,15 +340,211 @@ pub const STACK_GROUPS: &[StackGroup] = &[
     },
     StackGroup {
         label: "Data",
+        description: "SQLite för lokal och inbäddad data, D1 i kanten, och MariaDB och Redis i Docker när stacken behöver dem.",
         items: &["SQLite", "Cloudflare D1", "MariaDB", "Redis"],
     },
     StackGroup {
         label: "Runtime",
+        description: "Axum för långkörande Rust-tjänster, Cloudflare Workers för schemalagt och edge-nära arbete, och TypeScript där plattformen kräver det.",
         items: &["Axum", "Cloudflare Workers", "TypeScript"],
     },
     StackGroup {
         label: "Hårdvara",
+        description: "Embassy och probe-rs för inbäddad Rust när projektet lämnar webbläsaren.",
         items: &["Embassy", "probe-rs"],
+    },
+];
+
+pub const TECHNOLOGIES: &[Technology] = &[
+    Technology {
+        slug: "rust",
+        name: "Rust",
+        monogram: "R",
+        eyebrow: "Språk",
+        tagline: "Språket jag tar till när ett verktyg ska hålla.",
+        intro: "Jag använder Rust för native verktyg, tjänster, WebAssembly och inbäddad firmware. Det är standardvalet när resultatet ska skeppas som en enda binär och fortsätta fungera utan en runtime att underhålla.",
+        facts: &[
+            GroupFact {
+                label: "Roll",
+                value: "Primärt språk",
+            },
+            GroupFact {
+                label: "Används i",
+                value: "DevWP, Gasjakten, Växtquizet, Elbil",
+            },
+            GroupFact {
+                label: "Körs på",
+                value: "Linux, Cloudflare Workers, nRF54L15",
+            },
+            GroupFact {
+                label: "Verktyg",
+                value: "cargo, clippy, rust-analyzer",
+            },
+        ],
+        sections: &[
+            TechnologySection {
+                title: "Varför jag använder det",
+                body: "Rust täcker hela vägen från kommandoradsverktyg till HTTP-tjänst till firmware. Ownership tar bort en klass av runtime-fel, uttömmande fel gör felvägar explicita och utgåvor är statiska binärer utan något att installera.",
+                points: &[
+                    "Ingen garbage collector och ingen runtime: en binär per verktyg",
+                    "Ownership och uttömmande fel gör samtidighet och felvägar explicita",
+                    "Cargo, clippy och rust-analyzer håller återkopplingen kort",
+                    "Ett språk från CLI och webbtjänster till inbäddad firmware",
+                ],
+            },
+            TechnologySection {
+                title: "Hur jag använder det",
+                body: "DevWP är en enda Rust-binär med Dioxus-gränssnitt. Gasjakten kör samma skrapkärna i en Cloudflare Worker och en Axum-server. Växtquizet och Maxade Prints är Dioxus fullstack-appar med SQLite, och Elbil är Ariel OS-firmware på en nRF54L15.",
+                points: &[
+                    "DevWP: Docker Engine API, Dioxus-gränssnitt och en binär för skrivbordet",
+                    "Gasjakten: delade leverantörsskrapare i en Cloudflare Worker och en Axum-server",
+                    "Växtquizet och Maxade Prints: Dioxus fullstack, SQLite och Axum",
+                    "Elbil: async Rust på Ariel OS med Embassy och probe-rs",
+                ],
+            },
+            TechnologySection {
+                title: "Varför andra använder det",
+                body: "Rust har flyttat från systemprogrammering till webbläsare, molninfrastruktur, utvecklarverktyg och inbäddade enheter. Det väljs där korrekthet, minnesanvändning och förutsägbar latens spelar roll, och ekosystemet täcker nu webbtjänster, WebAssembly och firmware.",
+                points: &[
+                    "Operativsystem, webbläsare och infrastrukturkomponenter",
+                    "Molntjänster och serverless-runtimes, inklusive Cloudflare Workers",
+                    "Utvecklarverktyg som rust-analyzer och ripgrep",
+                    "Inbäddad firmware via Embassy och liknande crates",
+                ],
+            },
+            TechnologySection {
+                title: "Var det passar mindre bra",
+                body: "Rust är inte den kortaste vägen för ett litet skript eller en CMS-baserad sajt. Kompileringstider och ett strikt typsystem kostar, och ett team som mest redigerar innehåll kan röra sig snabbare i PHP eller TypeScript. Jag väljer fortfarande Rust när verktyget ska underhållas.",
+                points: &[],
+            },
+        ],
+        related: &[
+            Link {
+                label: "DevWP",
+                href: "/work/devwp",
+            },
+            Link {
+                label: "Gasjakten",
+                href: "/work/gasjakten",
+            },
+            Link {
+                label: "Växtquizet",
+                href: "/work/vaxtquizet",
+            },
+            Link {
+                label: "Elbil",
+                href: "/work/embedded-rust",
+            },
+        ],
+        links: &[
+            Link {
+                label: "rust-lang.org",
+                href: "https://www.rust-lang.org",
+            },
+            Link {
+                label: "The Rust Programming Language",
+                href: "https://doc.rust-lang.org/book/",
+            },
+            Link {
+                label: "Rust by Example",
+                href: "https://doc.rust-lang.org/rust-by-example/",
+            },
+        ],
+    },
+    Technology {
+        slug: "wordpress",
+        name: "WordPress",
+        monogram: "W",
+        eyebrow: "Plattform",
+        tagline: "Plattformen bakom det mesta av mitt kundarbete.",
+        intro: "Jag bygger på WordPress när en sajt ska lämnas över till en redaktion, leva i många år och klara verklig trafik utan en egen adminpanel. Det är standardvalet för innehållstungt kundarbete.",
+        facts: &[
+            GroupFact {
+                label: "Roll",
+                value: "Kundplattform",
+            },
+            GroupFact {
+                label: "Används i",
+                value: "Fågelskyddsgruppen, Sveriges Tamfågelförening, Ninjatay, Enterprise WordPress",
+            },
+            GroupFact {
+                label: "Stack",
+                value: "Bedrock, Sage, ACF, WooCommerce, WPML",
+            },
+            GroupFact {
+                label: "Runtime",
+                value: "PHP, MySQL eller MariaDB",
+            },
+        ],
+        sections: &[
+            TechnologySection {
+                title: "Varför jag använder det",
+                body: "WordPress ger redaktörer ett välbekant gränssnitt, ett moget plugin-ekosystem och en server-side-runtime som är enkel att drifta. Det spelar roll för föreningar och företag som publicerar löpande och inte vill ha ett egenbyggt CMS.",
+                points: &[
+                    "Redaktörer kan publicera utan en utvecklare",
+                    "Mogen drift, cachelagring och ett stort plugin-ekosystem",
+                    "ACF och anpassade posttyper håller strukturerat innehåll i admin",
+                    "WooCommerce och medlemsplugins täcker vanliga affärsbehov",
+                ],
+            },
+            TechnologySection {
+                title: "Hur jag använder det",
+                body: "Jag bygger med Roots Bedrock och Sage där projektet tillåter: Composer-hanterade beroenden, Blade-mallar och ACF-block. Ett nätverk med över 600 sajter delar must-use-plugins och en release-väg. WPML håller tvåspråkiga sajter i takt, och WooCommerce och medlemsflöden täcker handel.",
+                points: &[
+                    "Roots Bedrock och Sage med Composer och Blade",
+                    "ACF-block och anpassade posttyper för redaktörsstyrda sidor",
+                    "Ett multisite-nätverk med över 600 sajter under en release-modell",
+                    "WPML för svenska och engelska, plus WooCommerce och medlemsflöden",
+                ],
+            },
+            TechnologySection {
+                title: "Varför andra använder det",
+                body: "WordPress driver en stor del av den publika webben eftersom det är öppen källkod, väl dokumenterat och stöds av webhotell och byråer överallt. Plugin-ekosystemet täcker handel, medlemskap, SEO och flerspråkig publicering, och REST-API:t gör det användbart som backend för en annan frontend.",
+                points: &[
+                    "Öppen källkod med ett stort ekosystem av byråer och webhotell",
+                    "Teman, plugins och blockmönster för vanliga behov",
+                    "REST-API och headless-uppsättningar när en annan frontend behövs",
+                    "En stor grupp redaktörer och utvecklare som redan kan det",
+                ],
+            },
+            TechnologySection {
+                title: "Var det passar mindre bra",
+                body: "WordPress passar dåligt när produkten behöver en egen datamodell, tät realtid eller prestandagarantier som plugin-stacken inte kan ge. För en SaaS-produkt skulle jag välja en typad applikationsstack; för en innehållssajt med redaktörer är WordPress oftast det billigare och mer hållbara valet.",
+                points: &[],
+            },
+        ],
+        related: &[
+            Link {
+                label: "Enterprise WordPress-plattformar",
+                href: "/work/enterprise-wordpress",
+            },
+            Link {
+                label: "Fågelskyddsgruppen",
+                href: "/work/fagelskyddsgruppen",
+            },
+            Link {
+                label: "Sveriges Tamfågelförening",
+                href: "/work/sveriges-tamfagelforening",
+            },
+            Link {
+                label: "Ninjatay",
+                href: "/work/ninjatay",
+            },
+        ],
+        links: &[
+            Link {
+                label: "wordpress.org",
+                href: "https://wordpress.org",
+            },
+            Link {
+                label: "Utvecklardokumentation",
+                href: "https://developer.wordpress.org",
+            },
+            Link {
+                label: "Roots",
+                href: "https://roots.io",
+            },
+        ],
     },
 ];
 
@@ -349,6 +638,9 @@ pub const UI: UiCopy = UiCopy {
     team: "Team",
     result: "Resultat",
     related_notes: "Relaterade anteckningar",
+    focus_areas: "Fokusområden",
+    read_more: "Läs mer",
+    deep_dives: "Fördjupningar",
     project_at_a_glance: "I korthet",
     screenshots_heading: "Responsiva skärmbilder",
     screenshots_intro: "Samma sida i dator-, surfplatte- och mobilbredd.",

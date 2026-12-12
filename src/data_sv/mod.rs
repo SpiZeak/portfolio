@@ -22,6 +22,8 @@ pub const SV: Locale = Locale {
     notes_section: &content::NOTES_SECTION,
     groups_section: &content::GROUPS_SECTION,
     groups: content::GROUPS,
+    toolbox_section: &content::TOOLBOX_SECTION,
+    technologies: content::TECHNOLOGIES,
     projects_section: &projects::PROJECTS_SECTION,
     projects: projects::PROJECTS,
     devwp_project: &content::DEVWP_PROJECT,
@@ -84,6 +86,124 @@ mod tests {
             assert_eq!(sv.links.len(), en.links.len());
             for (sv_link, en_link) in sv.links.iter().zip(en.links.iter()) {
                 assert_eq!(sv_link.href, en_link.href);
+            }
+        }
+    }
+
+    #[test]
+    fn swedish_groups_mirror_english_structure() {
+        for (sv, en) in SV.groups.iter().zip(EN.groups.iter()) {
+            assert_eq!(sv.name, en.name);
+            assert_eq!(sv.facts.len(), en.facts.len());
+            assert_eq!(sv.focus.len(), en.focus.len());
+            assert_eq!(sv.related.len(), en.related.len());
+            assert_eq!(sv.links.len(), en.links.len());
+            for (sv_link, en_link) in sv.related.iter().zip(en.related.iter()) {
+                assert_eq!(sv_link.href, en_link.href);
+            }
+            for (sv_link, en_link) in sv.links.iter().zip(en.links.iter()) {
+                assert_eq!(sv_link.href, en_link.href);
+            }
+        }
+    }
+
+    #[test]
+    fn swedish_technologies_mirror_english_structure() {
+        assert_eq!(SV.technologies.len(), EN.technologies.len());
+        for (sv, en) in SV.technologies.iter().zip(EN.technologies.iter()) {
+            assert_eq!(sv.slug, en.slug);
+            assert_eq!(sv.facts.len(), en.facts.len());
+            assert_eq!(sv.sections.len(), en.sections.len());
+            assert_eq!(sv.related.len(), en.related.len());
+            assert_eq!(sv.links.len(), en.links.len());
+            for (sv_section, en_section) in sv.sections.iter().zip(en.sections.iter()) {
+                assert_eq!(sv_section.points.len(), en_section.points.len());
+            }
+            for (sv_link, en_link) in sv.related.iter().zip(en.related.iter()) {
+                assert_eq!(sv_link.href, en_link.href);
+            }
+            for (sv_link, en_link) in sv.links.iter().zip(en.links.iter()) {
+                assert_eq!(sv_link.href, en_link.href);
+            }
+        }
+    }
+
+    #[test]
+    fn technologies_are_complete_and_links_resolve() {
+        for locale in [EN, SV] {
+            for technology in locale.technologies {
+                assert!(!technology.name.is_empty(), "{}", technology.slug);
+                assert!(!technology.monogram.is_empty(), "{}", technology.slug);
+                assert!(!technology.eyebrow.is_empty(), "{}", technology.slug);
+                assert!(!technology.tagline.is_empty(), "{}", technology.slug);
+                assert!(!technology.intro.is_empty(), "{}", technology.slug);
+                assert!(!technology.facts.is_empty(), "{}", technology.slug);
+                assert!(!technology.sections.is_empty(), "{}", technology.slug);
+                assert!(!technology.related.is_empty(), "{}", technology.slug);
+                assert!(!technology.links.is_empty(), "{}", technology.slug);
+
+                for section in technology.sections {
+                    assert!(!section.title.is_empty(), "{}", technology.slug);
+                    assert!(!section.body.is_empty(), "{}", technology.slug);
+                }
+
+                for link in technology.related {
+                    let slug = link.href.strip_prefix("/work/").unwrap_or_else(|| {
+                        panic!(
+                            "{} has non-work related link {}",
+                            technology.slug, link.href
+                        )
+                    });
+                    assert!(
+                        locale.projects.iter().any(|project| project.slug == slug)
+                            || locale.devwp_project.slug == slug,
+                        "{} points at missing project {slug}",
+                        technology.slug
+                    );
+                }
+
+                for link in technology.links {
+                    assert!(
+                        link.href.starts_with("https://"),
+                        "{} has non-https link {}",
+                        technology.slug,
+                        link.href
+                    );
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn ventures_content_is_complete_and_links_resolve() {
+        for locale in [EN, SV] {
+            for group in locale.groups {
+                assert!(!group.role.is_empty(), "{}", group.name);
+                assert!(!group.summary.is_empty(), "{}", group.name);
+                assert!(!group.description.is_empty(), "{}", group.name);
+                assert!(!group.facts.is_empty(), "{}", group.name);
+                assert!(!group.focus.is_empty(), "{}", group.name);
+                assert!(!group.related.is_empty(), "{}", group.name);
+                assert!(!group.links.is_empty(), "{}", group.name);
+
+                for link in group.related {
+                    if let Some(slug) = link.href.strip_prefix("/work/") {
+                        assert!(
+                            locale.projects.iter().any(|project| project.slug == slug)
+                                || locale.devwp_project.slug == slug,
+                            "{} points at missing project {slug}",
+                            group.name
+                        );
+                    } else if let Some(id) = link.href.strip_prefix("/notes/") {
+                        assert!(
+                            locale.notes.iter().any(|note| note.id == id),
+                            "{} points at missing note {id}",
+                            group.name
+                        );
+                    } else {
+                        assert_eq!(link.href, "/work", "{}", group.name);
+                    }
+                }
             }
         }
     }
@@ -170,6 +290,7 @@ mod tests {
     fn section_ids_match_english() {
         assert_eq!(SV.devwp_section.id, EN.devwp_section.id);
         assert_eq!(SV.notes_section.id, EN.notes_section.id);
+        assert_eq!(SV.toolbox_section.id, EN.toolbox_section.id);
         assert_eq!(SV.groups_section.id, EN.groups_section.id);
         assert_eq!(SV.projects_section.id, EN.projects_section.id);
         assert_eq!(SV.stack_section.id, EN.stack_section.id);
