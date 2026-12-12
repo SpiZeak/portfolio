@@ -5,6 +5,38 @@ use dioxus::prelude::*;
 use super::breadcrumbs::{Breadcrumbs, Crumb};
 use super::icons::{Icon, IconName};
 
+/// Top-level section with an index and label in the left gutter. The hairline
+/// stays above the grid so the page keeps its ruled structure, while the index
+/// carries the section signal without another full-width band.
+#[component]
+pub fn Section(
+    #[props(default)] id: Option<String>,
+    #[props(default)] index: String,
+    #[props(default)] label: String,
+    #[props(default)] aria_labelledby: Option<String>,
+    #[props(default)] class: String,
+    children: Element,
+) -> Element {
+    rsx! {
+        section {
+            id,
+            class: "scroll-mt-24 py-20 sm:py-28 {class}",
+            "aria-labelledby": aria_labelledby,
+            div { class: "mx-auto max-w-[1200px] px-6 sm:px-8 lg:px-12",
+                div { class: "grid gap-y-6 border-t border-hairline pt-8 lg:grid-cols-[8rem_minmax(0,1fr)] lg:gap-x-12",
+                    div {
+                        class: "flex items-baseline gap-x-3 font-mono text-[0.7rem] uppercase tracking-[0.18em] text-dim lg:sticky lg:top-24 lg:flex-col lg:gap-y-2 lg:self-start",
+                        aria_hidden: "true",
+                        span { class: "text-rust", "{index}" }
+                        span { "{label}" }
+                    }
+                    div { class: "min-w-0", {children} }
+                }
+            }
+        }
+    }
+}
+
 /// Plain section heading with a short intro.
 #[component]
 pub fn SectionHeader(

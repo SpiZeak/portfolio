@@ -1,7 +1,7 @@
 use dioxus::prelude::*;
 
 use crate::components::{
-    ActionLink, ActionVariant, Hero, Icon, IconName, NotesList, PageMeta, ProjectList,
+    ActionLink, ActionVariant, Hero, Icon, IconName, NotesList, PageMeta, ProjectList, Section,
     SectionHeader,
 };
 use crate::data::Locale;
@@ -31,118 +31,117 @@ pub fn Home() -> Element {
         }
         Hero {}
 
-        section {
-            id: "work",
-            class: "border-t border-hairline py-20 sm:py-28",
-            div { class: "mx-auto max-w-[1200px] px-6 sm:px-8 lg:px-12",
-                SectionHeader {
-                    title: locale.projects_section.title.to_string(),
-                    intro: locale.projects_section.intro.to_string(),
+        Section {
+            id: Some("work".to_string()),
+            index: "01",
+            label: locale.projects_section.title.to_string(),
+            SectionHeader {
+                title: locale.projects_section.title.to_string(),
+                intro: locale.projects_section.intro.to_string(),
+            }
+            ProjectList {
+                projects,
+                limit: Some(3),
+                show_all_link: true,
+            }
+        }
+
+        Section {
+            index: "02",
+            label: ui.current_focus.to_string(),
+            h2 { class: "font-display text-4xl font-normal leading-[1.05] tracking-tight text-balance text-ink sm:text-5xl",
+                "{ui.current_focus}"
+            }
+            div { class: "mt-10 grid gap-6 lg:grid-cols-2",
+                a {
+                    href: "/work/devwp",
+                    class: "group block border border-hairline bg-panel p-6 transition-colors duration-150 hover:border-rust sm:p-8",
+                    p { class: "text-xs uppercase tracking-[0.18em] text-rust", "{locale.devwp.release_line}" }
+                    div { class: "mt-4 flex items-center gap-3",
+                        span { class: "flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden",
+                            img {
+                                src: logos::DEVWP,
+                                alt: "",
+                                aria_hidden: "true",
+                                width: 48,
+                                height: 48,
+                                decoding: "async",
+                                class: "h-full w-full object-contain",
+                            }
+                        }
+                        h3 { class: "font-display text-3xl leading-tight text-ink transition-colors duration-150 group-hover:text-rust",
+                            "{locale.devwp_section.title}"
+                        }
+                    }
+                    p { class: "mt-3 max-w-md text-sm leading-relaxed text-muted",
+                        "{locale.devwp_section.intro}"
+                    }
+                    span { class: "mt-6 inline-flex items-center gap-2 text-sm text-ink",
+                        "{ui.view_project}"
+                        Icon {
+                            name: IconName::ArrowRight,
+                            size: 15,
+                            class: "text-dim transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-rust",
+                        }
+                    }
                 }
-                ProjectList {
-                    projects,
+                a {
+                    href: "/ventures",
+                    class: "group block border border-hairline bg-panel p-6 transition-colors duration-150 hover:border-rust sm:p-8",
+                    p { class: "text-xs uppercase tracking-[0.18em] text-rust", "{venture_names}" }
+                    h3 { class: "mt-4 font-display text-3xl leading-tight text-ink transition-colors duration-150 group-hover:text-rust",
+                        "{locale.groups_section.title}"
+                    }
+                    p { class: "mt-3 max-w-md text-sm leading-relaxed text-muted",
+                        "{locale.groups_section.intro}"
+                    }
+                    span { class: "mt-6 inline-flex items-center gap-2 text-sm text-ink",
+                        "{ui.view_project}"
+                        Icon {
+                            name: IconName::ArrowRight,
+                            size: 15,
+                            class: "text-dim transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-rust",
+                        }
+                    }
+                }
+            }
+        }
+
+        Section {
+            index: "03",
+            label: locale.notes_section.title.to_string(),
+            SectionHeader {
+                title: locale.notes_section.title.to_string(),
+                intro: locale.notes_section.intro.to_string(),
+            }
+            div { class: "mt-10",
+                NotesList {
+                    notes: locale.notes.to_vec(),
                     limit: Some(3),
                     show_all_link: true,
                 }
             }
         }
 
-        section { class: "border-t border-hairline py-20 sm:py-28",
-            div { class: "mx-auto max-w-[1200px] px-6 sm:px-8 lg:px-12",
-                h2 { class: "font-display text-4xl font-normal leading-[1.05] tracking-tight text-balance text-ink sm:text-5xl",
-                    "{ui.current_focus}"
-                }
-                div { class: "mt-10 grid gap-6 lg:grid-cols-2",
-                    a {
-                        href: "/work/devwp",
-                        class: "group block border border-hairline bg-panel p-6 transition-colors duration-150 hover:border-rust sm:p-8",
-                        p { class: "text-xs uppercase tracking-[0.18em] text-rust", "{locale.devwp.release_line}" }
-                        div { class: "mt-4 flex items-center gap-3",
-                            span { class: "flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden",
-                                img {
-                                    src: logos::DEVWP,
-                                    alt: "",
-                                    aria_hidden: "true",
-                                    width: 48,
-                                    height: 48,
-                                    decoding: "async",
-                                    class: "h-full w-full object-contain",
-                                }
-                            }
-                            h3 { class: "font-display text-3xl leading-tight text-ink transition-colors duration-150 group-hover:text-rust",
-                                "{locale.devwp_section.title}"
-                            }
-                        }
-                        p { class: "mt-3 max-w-md text-sm leading-relaxed text-muted",
-                            "{locale.devwp_section.intro}"
-                        }
-                        span { class: "mt-6 inline-flex items-center gap-2 text-sm text-ink",
-                            "{ui.view_project}"
-                            Icon {
-                                name: IconName::ArrowRight,
-                                size: 15,
-                                class: "text-dim transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-rust",
-                            }
-                        }
-                    }
-                    a {
-                        href: "/ventures",
-                        class: "group block border border-hairline bg-panel p-6 transition-colors duration-150 hover:border-rust sm:p-8",
-                        p { class: "text-xs uppercase tracking-[0.18em] text-rust", "{venture_names}" }
-                        h3 { class: "mt-4 font-display text-3xl leading-tight text-ink transition-colors duration-150 group-hover:text-rust",
-                            "{locale.groups_section.title}"
-                        }
-                        p { class: "mt-3 max-w-md text-sm leading-relaxed text-muted",
-                            "{locale.groups_section.intro}"
-                        }
-                        span { class: "mt-6 inline-flex items-center gap-2 text-sm text-ink",
-                            "{ui.view_project}"
-                            Icon {
-                                name: IconName::ArrowRight,
-                                size: 15,
-                                class: "text-dim transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-rust",
-                            }
-                        }
-                    }
-                }
-            }
-        }
-
-        section { class: "border-t border-hairline py-20 sm:py-28",
-            div { class: "mx-auto max-w-[1200px] px-6 sm:px-8 lg:px-12",
+        Section {
+            index: "04",
+            label: locale.connect_section.title.to_string(),
+            div { class: "grid gap-12 lg:grid-cols-[0.36fr_0.64fr] lg:gap-16",
                 SectionHeader {
-                    title: locale.notes_section.title.to_string(),
-                    intro: locale.notes_section.intro.to_string(),
+                    title: locale.connect_section.title.to_string(),
+                    intro: locale.connect_section.intro.to_string(),
                 }
-                div { class: "mt-10",
-                    NotesList {
-                        notes: locale.notes.to_vec(),
-                        limit: Some(3),
-                        show_all_link: true,
+                div { class: "flex flex-col items-start gap-4 border-y border-hairline py-8",
+                    ActionLink {
+                        label: ui.discuss_with_osolo.to_string(),
+                        href: locale.consulting.url.to_string(),
+                        variant: ActionVariant::Primary,
+                        new_tab_note: ui.opens_in_new_tab.to_string(),
                     }
-                }
-            }
-        }
-
-        section { class: "border-t border-hairline py-20 sm:py-28",
-            div { class: "mx-auto max-w-[1200px] px-6 sm:px-8 lg:px-12",
-                div { class: "grid gap-12 lg:grid-cols-[0.36fr_0.64fr] lg:gap-16",
-                    SectionHeader {
-                        title: locale.connect_section.title.to_string(),
-                        intro: locale.connect_section.intro.to_string(),
-                    }
-                    div { class: "flex flex-col items-start gap-4 border-y border-hairline py-8",
-                        ActionLink {
-                            label: ui.discuss_with_osolo.to_string(),
-                            href: locale.consulting.url.to_string(),
-                            variant: ActionVariant::Primary,
-                            new_tab_note: ui.opens_in_new_tab.to_string(),
-                        }
-                        ActionLink {
-                            label: ui.contact_details.to_string(),
-                            href: "/contact".to_string(),
-                            variant: ActionVariant::Text,
-                        }
+                    ActionLink {
+                        label: ui.contact_details.to_string(),
+                        href: "/contact".to_string(),
+                        variant: ActionVariant::Text,
                     }
                 }
             }

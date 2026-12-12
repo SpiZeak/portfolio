@@ -4,7 +4,7 @@ mod icons;
 pub use icons::{Icon, IconName};
 
 mod primitives;
-pub use primitives::{ActionLink, ActionVariant, PageHeader, SectionHeader};
+pub use primitives::{ActionLink, ActionVariant, PageHeader, Section, SectionHeader};
 
 mod breadcrumbs;
 pub use breadcrumbs::{Breadcrumbs, Crumb};

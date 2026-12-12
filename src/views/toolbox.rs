@@ -3,7 +3,7 @@
 use dioxus::prelude::*;
 
 use crate::components::{
-    Crumb, NotesList, PageHeader, PageMeta, SectionHeader, StackSection, TechnologyCards,
+    Crumb, NotesList, PageHeader, PageMeta, Section, SectionHeader, StackSection, TechnologyCards,
 };
 use crate::data::Locale;
 
@@ -37,34 +37,35 @@ pub fn ToolboxPage() -> Element {
 
         StackSection {}
 
-        section {
-            class: "border-t border-hairline py-20 sm:py-28",
-            "aria-labelledby": "deep-dives-title",
-            div { class: "mx-auto max-w-[1200px] px-6 sm:px-8 lg:px-12",
+        Section {
+            index: "02",
+            label: ui.deep_dives.to_string(),
+            aria_labelledby: Some("deep-dives-title".to_string()),
                 h2 {
                     id: "deep-dives-title",
                     class: "font-display text-4xl font-normal leading-[1.05] tracking-tight text-balance text-ink sm:text-5xl",
                     "{ui.deep_dives}"
                 }
+                p { class: "mt-3 max-w-xl text-sm leading-relaxed text-muted",
+                    "{ui.deep_dives_intro}"
+                }
                 div { class: "mt-10",
                     TechnologyCards {}
                 }
-            }
         }
 
-        section {
+        Section {
             id: "notes",
-            class: "scroll-mt-24 border-t border-hairline py-20 sm:py-28",
-            "aria-labelledby": "notes-title",
-            div { class: "mx-auto max-w-[1200px] px-6 sm:px-8 lg:px-12",
-                SectionHeader {
-                    id: Some("notes-title".to_string()),
-                    title: locale.notes_section.title.to_string(),
-                    intro: locale.notes_section.intro.to_string(),
-                }
-                div { class: "mt-10",
-                    NotesList { notes: locale.notes.to_vec() }
-                }
+            index: "03",
+            label: locale.notes_section.title.to_string(),
+            aria_labelledby: Some("notes-title".to_string()),
+            SectionHeader {
+                id: Some("notes-title".to_string()),
+                title: locale.notes_section.title.to_string(),
+                intro: locale.notes_section.intro.to_string(),
+            }
+            div { class: "mt-10",
+                NotesList { notes: locale.notes.to_vec() }
             }
         }
     }
