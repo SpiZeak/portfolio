@@ -16,7 +16,7 @@ mod seo;
 mod site_urls;
 mod views;
 
-use components::JsonLd;
+use components::{JsonLd, MatrixEasterEgg};
 use data::{Lang, EN};
 use data_sv::SV;
 use routes::Route;
@@ -73,7 +73,10 @@ fn App() -> Element {
         document::Link { rel: "stylesheet", href: MAIN_CSS }
 
         a { class: "skip-link", href: "#content", "{ui.skip_to_content}" }
-        Router::<Route> {}
+        MatrixEasterEgg {}
+        div { class: "site-shell",
+            Router::<Route> {}
+        }
         JsonLd { json: json_ld }
     }
 }

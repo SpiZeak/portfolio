@@ -64,3 +64,6 @@ pub use experience::ExperienceSection;
 
 mod footer;
 pub use footer::Footer;
+
+mod matrix;
+pub use matrix::MatrixEasterEgg;
