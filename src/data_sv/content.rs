@@ -697,6 +697,7 @@ pub const BIO: Bio = Bio {
             company: "Elezta",
             location: "",
             summary: "Ansvar för appen, adminpanelen och den publika sajten.",
+            links: &[],
             current: true,
         },
         Experience {
@@ -705,6 +706,7 @@ pub const BIO: Bio = Bio {
             company: "Osolo Consultant Group AB",
             location: "Stockholm",
             summary: "Webbapplikationer och gränssnitt för kunder inom WordPress, WooCommerce, multisite, React, Node och PWA, med agilt arbete i tvärfunktionella team.",
+            links: &[],
             current: true,
         },
         Experience {
@@ -713,6 +715,7 @@ pub const BIO: Bio = Bio {
             company: "Lightweb AB",
             location: "Stockholm",
             summary: "Egenutvecklade WordPress-teman och plugin, prestandaarbete, support och ett internt projekt under LIA.",
+            links: &[],
             current: false,
         },
         Experience {
@@ -720,7 +723,17 @@ pub const BIO: Bio = Bio {
             role: "Front-end-utvecklare, projekt",
             company: "Robotkodarn / Vinnovera",
             location: "",
-            summary: "Robotkodarn: en React- och Redux-app byggd med ett KYH-team som kompilerade Arduino-kod i webbläsaren och skickade den till en USB-enhet för programmeringsworkshops i grundskolan.",
+            summary: "Robotkodarn: en React-, Redux- och Node-plattform som introducerade programmering med Arduino-robotar i svenska skolor, byggd med ett KYH-team. Arduino-koden kompilerades i webbläsaren och skickades till roboten över USB via en Chrome-app.",
+            links: &[
+                Link {
+                    label: "Fallstudie",
+                    href: "https://www.hiddenvillage.se/work/robotkodarn",
+                },
+                Link {
+                    label: "Workshopsexempel",
+                    href: "https://www.kosmosklubben.se/2018/03/25/kom-och-prova-pa-problemlosning-med-robotar/",
+                },
+            ],
             current: false,
         },
     ],

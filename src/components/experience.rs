@@ -91,6 +91,20 @@ fn ExperienceRow(entry: Experience) -> Element {
                     }
                 }
                 p { class: "mt-2 text-sm leading-relaxed text-muted", "{entry.summary}" }
+                if !entry.links.is_empty() {
+                    div { class: "mt-3 flex flex-wrap gap-x-4 gap-y-1",
+                        for link in entry.links {
+                            a {
+                                key: "{link.href}",
+                                href: link.href,
+                                target: "_blank",
+                                rel: "noopener noreferrer",
+                                class: "text-sm text-ink underline decoration-hairline underline-offset-4 hover:decoration-rust",
+                                "{link.label}"
+                            }
+                        }
+                    }
+                }
             }
         }
     }
