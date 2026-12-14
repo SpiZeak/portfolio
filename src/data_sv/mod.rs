@@ -112,7 +112,6 @@ mod tests {
     fn swedish_experience_mirrors_english_structure() {
         for (sv, en) in SV.bio.experience.iter().zip(EN.bio.experience.iter()) {
             assert_eq!(sv.company, en.company);
-            assert_eq!(sv.kind, en.kind);
             assert_eq!(sv.current, en.current);
         }
         for (sv, en) in SV.bio.education.iter().zip(EN.bio.education.iter()) {
@@ -323,12 +322,13 @@ mod tests {
         for locale in [EN, SV] {
             assert_eq!(locale.consulting.name, "Osolo");
             assert!(locale.consulting.url.starts_with("https://osolo.se"));
-            assert!(locale.consulting.email.ends_with("@osolo.se"));
             assert!(locale
                 .connect_links
                 .iter()
                 .all(|link| !link.href.contains("osolo.se")));
         }
+        assert!(EN.consulting.email.ends_with("@trewhitt.au"));
+        assert!(SV.consulting.email.ends_with("@osolo.se"));
     }
 
     #[test]

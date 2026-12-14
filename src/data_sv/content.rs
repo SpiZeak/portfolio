@@ -1,9 +1,9 @@
 //! Swedish copy for page chrome and the non-project sections.
 
 use crate::data::{
-    Bio, BioFact, ConnectLink, Consulting, Education, Experience, ExperienceKind, Group, GroupFact,
-    Link, NavLink, Note, Product, Project, ProjectCategory, Screenshot, SectionCopy, Site,
-    StackGroup, Technology, TechnologySection, Template, UiCopy,
+    Bio, BioFact, ConnectLink, Consulting, Education, Experience, Group, GroupFact, Link, NavLink,
+    Note, Product, Project, ProjectCategory, Screenshot, SectionCopy, Site, StackGroup, Technology,
+    TechnologySection, Template, UiCopy,
 };
 
 pub const SITE: Site = Site {
@@ -11,7 +11,7 @@ pub const SITE: Site = Site {
     handle: "@SpiZeak",
     role: "Medgrundare och teknisk chef",
     headline: "Jag bygger plattformen som svenska elektriker driver sina företag med.",
-    subheadline: "Jag heter Max Trewhitt, medgrundare med ansvar för tekniken på Elezta. Det mesta av min tid går till native verktyg, publika sajter och infrastrukturen bakom dem.",
+    subheadline: "Jag heter Max Trewhitt, medgrundare med ansvar för tekniken på Elezta och fullstack-webbutvecklare på Osolo. Det mesta av min tid går till webbplattformar, native verktyg och infrastrukturen bakom dem.",
     motto: "An idiot admires complexity, a genius admires simplicity.",
     motto_author: "Terry A. Davis",
     footer_note: "Max Trewhitt • Byggd med Dioxus.",
@@ -281,13 +281,13 @@ pub const GROUPS: &[Group] = &[
     },
     Group {
         name: "Osolo",
-        role: "Senior webbutvecklare & konsult",
-        summary: "Seniorkonsult inom WordPress med höga besöksvolymer, WooCommerce, medlemsplattformar och stora multisite-nätverk.",
-        description: "Allt konsult- och kontraktsarbete går via Osolo, en webbyrå i Stockholm och Örebro. Jag arbetar som senior webbutvecklare med WordPress, WooCommerce, medlemsplattformar och stora multisite-nätverk, oftast på sajter med höga besöksvolymer och redaktionella team som publicerar varje dag.",
+        role: "Fullstack-webbutvecklare & konsult",
+        summary: "Fullstackkonsult inom WordPress med höga besöksvolymer, WooCommerce, medlemsplattformar och stora multisite-nätverk.",
+        description: "Allt konsult- och kontraktsarbete går via Osolo, en webbyrå i Stockholm och Örebro. Jag arbetar som fullstack-webbutvecklare med WordPress, WooCommerce, medlemsplattformar och stora multisite-nätverk, oftast på sajter med höga besöksvolymer och redaktionella team som publicerar varje dag.",
         facts: &[
             GroupFact {
                 label: "Roll",
-                value: "Senior webbutvecklare",
+                value: "Fullstack-webbutvecklare",
             },
             GroupFact {
                 label: "Bas",
@@ -340,8 +340,8 @@ pub const STACK_SECTION: SectionCopy = SectionCopy {
 pub const STACK_GROUPS: &[StackGroup] = &[
     StackGroup {
         label: "Språk",
-        description: "Rust är standard. TypeScript, PHP, Go och C/C++ följer projektet, och SQL och Bash dyker upp där de är rätt verktyg.",
-        items: &["Rust", "TypeScript", "PHP", "Go", "C/C++", "SQL", "Bash"],
+        description: "Rust är standard. TypeScript, JavaScript, PHP, Go och C/C++ följer projektet, och SQL och Bash dyker upp där de är rätt verktyg.",
+        items: &["Rust", "TypeScript", "JavaScript", "PHP", "Go", "C/C++", "SQL", "Bash"],
     },
     StackGroup {
         label: "Dagligt",
@@ -357,7 +357,7 @@ pub const STACK_GROUPS: &[StackGroup] = &[
     },
     StackGroup {
         label: "Webb & produkt",
-        description: "React och TypeScript bär produktgränssnitten: Vite och React Router för appen, Next.js för serverrenderade sidor, Electron för skrivbordet, React Native för mobil och Tailwind och Radix för gränssnittet.",
+        description: "React och TypeScript bär produktgränssnitten: Vite och React Router för appen, Next.js för serverrenderade sidor, Electron för skrivbordet, React Native för mobil, PWA för installerbar webb och Tailwind och Radix för gränssnittet.",
         items: &[
             "React",
             "React Router",
@@ -369,6 +369,7 @@ pub const STACK_GROUPS: &[StackGroup] = &[
             "Supabase",
             "Electron",
             "React Native",
+            "PWA",
         ],
     },
     StackGroup {
@@ -659,10 +660,10 @@ pub const CONSULTING: Consulting = Consulting {
 
 pub const BIO: Bio = Bio {
     eyebrow: "Om",
-    intro: "Jag bygger native verktyg och webbplattformar, mest i Rust och TypeScript. Jag var med och grundade Elezta 2026 och leder tekniken där, och jag arbetar som senior webbutvecklare på Osolo.",
+    intro: "Jag bygger webbplattformar och native verktyg, mest i Rust, TypeScript, React och WordPress. Jag var med och grundade Elezta 2026 och leder tekniken där, och jag arbetar som fullstack-webbutvecklare på Osolo.",
     paragraphs: &[
         "Jag heter Max Trewhitt. Jag var med och grundade Elezta 2026 och leder tekniken där, där vi bygger en plattform för svenska elentreprenörer: offerter, arbetsorder, tidrapportering, fakturering, egenkontroll och CAD. Jag arbetar över appen, adminpanelen och den publika sajten.",
-        "Jag är anställd på Osolo, en webbyrå i Stockholm och Örebro, där jag arbetar som senior webbutvecklare med WordPress, WooCommerce, medlemsplattformar och stora multisite-nätverk. Det är där jag har lärt mig att hålla sajter med höga besöksvolymer underhållbara under verklig redaktionell och kommersiell press.",
+        "Jag är anställd på Osolo, en webbyrå i Stockholm och Örebro, där jag arbetar som fullstack-webbutvecklare med WordPress, WooCommerce, medlemsplattformar, multisite-nätverk och React/Node-applikationer. Jag arbetar i agila tvärfunktionella team och bryr mig om snabba, underhållbara gränssnitt.",
         "Jag bygger också egna verktyg. DevWP är det viktigaste: en lokal WordPress-hanterare skriven i Rust, med ett Dioxus-gränssnitt, Docker-tjänster och en enda binär som ersätter en hög med skalskript. Jag underhåller också zola-tailwind, Zola- och Tailwind-mallen bakom Zola-sajterna här.",
         "Jag föredrar små system med tydliga gränser. Det mesta av min stack är Rust, TypeScript, Docker, SQLite och Linux. Jag bryr mig om verktyg som håller sig ur vägen, sajter som laddar snabbt och infrastruktur som går att förstå för den som tar över den.",
         "Sajten är tvåspråkig: engelska på trewhitt.au och svenska på trewhitt.se. Anteckningarna är korta texter om beslut jag har behövt förklara mer än en gång.",
@@ -681,6 +682,10 @@ pub const BIO: Bio = Bio {
             value: "Engelska, svenska",
         },
         BioFact {
+            label: "Medborgarskap",
+            value: "Australien, Sverige",
+        },
+        BioFact {
             label: "Öppen källkod",
             value: "@SpiZeak",
         },
@@ -692,34 +697,30 @@ pub const BIO: Bio = Bio {
             company: "Elezta",
             location: "",
             summary: "Ansvar för appen, adminpanelen och den publika sajten.",
-            kind: ExperienceKind::Venture,
             current: true,
         },
         Experience {
             period: "maj 2018-nu",
-            role: "Webb-/frontend-utvecklare",
+            role: "Webbutvecklare",
             company: "Osolo Consultant Group AB",
             location: "Stockholm",
-            summary: "Konsultuppdrag inom WordPress, WooCommerce, medlemsplattformar och multisite-nätverk.",
-            kind: ExperienceKind::Employment,
+            summary: "Webbapplikationer och gränssnitt för kunder inom WordPress, WooCommerce, multisite, React, Node och PWA, med agilt arbete i tvärfunktionella team.",
             current: true,
         },
         Experience {
             period: "nov 2017-mars 2018",
-            role: "Praktikant, LIA",
+            role: "WordPress-utvecklare, LIA",
             company: "Lightweb AB",
             location: "Stockholm",
-            summary: "Utvecklade hemsidor i WordPress under LIA.",
-            kind: ExperienceKind::Employment,
+            summary: "Egenutvecklade WordPress-teman och plugin, prestandaarbete, support och ett internt projekt under LIA.",
             current: false,
         },
         Experience {
             period: "apr-juni 2017",
-            role: "Utvecklare, projekt",
+            role: "Front-end-utvecklare, projekt",
             company: "Robotkodarn / Vinnovera",
             location: "",
-            summary: "Webbapp för Vinnoveras programmeringsworkshops med Zumo-robotar i grundskolan.",
-            kind: ExperienceKind::Project,
+            summary: "Robotkodarn: en React- och Redux-app byggd med ett KYH-team som kompilerade Arduino-kod i webbläsaren och skickade den till en USB-enhet för programmeringsworkshops i grundskolan.",
             current: false,
         },
     ],
@@ -727,15 +728,15 @@ pub const BIO: Bio = Bio {
         Education {
             period: "2016-2018",
             school: "KYH",
-            programme: "Front End Developer",
-            summary: "Front end-utbildning med kundprojekt.",
+            programme: "Kvalificerad yrkeshögskoleexamen, Front End Developer",
+            summary: "400 YH-poäng med LIA och examensarbete. Examen 18 juni 2018.",
             projects: &["Robotkodarn", "Agile Board Game", "Den glada geten"],
         },
         Education {
             period: "2012-2015",
             school: "Cybergymnasiet",
-            programme: "Informations- och medieteknik mot spelprogrammering",
-            summary: "Gymnasieprogram i spelprogrammering och medieteknik.",
+            programme: "Teknikprogrammet, informations- och medieteknik",
+            summary: "Högskoleförberedande examen, 2500 poäng. Programmering, digitalt skapande, grafisk illustration, CAD och animation.",
             projects: &[],
         },
     ],
@@ -806,7 +807,6 @@ pub const UI: UiCopy = UiCopy {
     opens_in_new_tab: "öppnas i en ny flik",
     experience: "Erfarenhet",
     education: "Utbildning",
-    present: "Nu",
-    project: "Projekt",
+    present: "nu",
     selected_projects: "Utvalda projekt",
 };

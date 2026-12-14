@@ -254,20 +254,12 @@ pub struct BioFact {
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
-pub enum ExperienceKind {
-    Employment,
-    Venture,
-    Project,
-}
-
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub struct Experience {
     pub period: &'static str,
     pub role: &'static str,
     pub company: &'static str,
     pub location: &'static str,
     pub summary: &'static str,
-    pub kind: ExperienceKind,
     pub current: bool,
 }
 
@@ -356,7 +348,6 @@ pub struct UiCopy {
     pub experience: &'static str,
     pub education: &'static str,
     pub present: &'static str,
-    pub project: &'static str,
     pub selected_projects: &'static str,
 }
 
@@ -365,7 +356,7 @@ pub const SITE: Site = Site {
     handle: "@SpiZeak",
     role: "Co-Founder & CTO",
     headline: "I build the platform Swedish electricians run their business on.",
-    subheadline: "I'm Max Trewhitt. I lead engineering at Elezta. Most of my time goes into native tooling, public sites, and the infrastructure underneath both.",
+    subheadline: "I'm Max Trewhitt. I lead engineering at Elezta and work as a full-stack web developer at Osolo. Most of my time goes into web platforms, native tooling, and the infrastructure underneath both.",
     motto: "An idiot admires complexity, a genius admires simplicity.",
     motto_author: "Terry A. Davis",
     footer_note: "Max Trewhitt • Built with Dioxus.",
@@ -649,13 +640,13 @@ pub const GROUPS: &[Group] = &[
     },
     Group {
         name: "Osolo",
-        role: "Senior Web Developer & Consultant",
-        summary: "Senior consultancy work on high-traffic WordPress, WooCommerce, membership platforms, and large multisite networks.",
-        description: "All consulting and contract work runs through Osolo, a web consultancy in Stockholm and Örebro. I work as a senior web developer on WordPress, WooCommerce, membership platforms, and large multisite networks, usually on sites with high traffic and editorial teams that publish every day.",
+        role: "Full-stack Web Developer & Consultant",
+        summary: "Full-stack consultancy work on high-traffic WordPress, WooCommerce, membership platforms, and large multisite networks.",
+        description: "All consulting and contract work runs through Osolo, a web consultancy in Stockholm and Örebro. I work as a full-stack web developer on WordPress, WooCommerce, membership platforms, and large multisite networks, usually on sites with high traffic and editorial teams that publish every day.",
         facts: &[
             GroupFact {
                 label: "Role",
-                value: "Senior web developer",
+                value: "Full-stack web developer",
             },
             GroupFact {
                 label: "Base",
@@ -1114,8 +1105,8 @@ pub const STACK_SECTION: SectionCopy = SectionCopy {
 pub const STACK_GROUPS: &[StackGroup] = &[
     StackGroup {
         label: "Languages",
-        description: "Rust is the default. TypeScript, PHP, Go, and C/C++ follow the project, and SQL and Bash show up wherever they are the right tool.",
-        items: &["Rust", "TypeScript", "PHP", "Go", "C/C++", "SQL", "Bash"],
+        description: "Rust is the default. TypeScript, JavaScript, PHP, Go, and C/C++ follow the project, and SQL and Bash show up wherever they are the right tool.",
+        items: &["Rust", "TypeScript", "JavaScript", "PHP", "Go", "C/C++", "SQL", "Bash"],
     },
     StackGroup {
         label: "Daily",
@@ -1131,7 +1122,7 @@ pub const STACK_GROUPS: &[StackGroup] = &[
     },
     StackGroup {
         label: "Web & product",
-        description: "React and TypeScript carry the product UI: Vite and React Router for the app, Next.js for server-rendered pages, Electron for desktop, React Native for mobile, and Tailwind and Radix for the interface.",
+        description: "React and TypeScript carry the product UI: Vite and React Router for the app, Next.js for server-rendered pages, Electron for desktop, React Native for mobile, PWA for installable web apps, and Tailwind and Radix for the interface.",
         items: &[
             "React",
             "React Router",
@@ -1143,6 +1134,7 @@ pub const STACK_GROUPS: &[StackGroup] = &[
             "Supabase",
             "Electron",
             "React Native",
+            "PWA",
         ],
     },
     StackGroup {
@@ -1426,7 +1418,7 @@ pub const CONSULTING: Consulting = Consulting {
     name: "Osolo",
     role: "Web consultancy in Stockholm and Örebro",
     url: "https://osolo.se/kontakt/",
-    email: "info@osolo.se",
+    email: "max@trewhitt.au",
     phone: "08-551 173 30",
     phone_href: "tel:+46855117330",
     summary: "All consulting and contract work goes through Osolo, from new enquiries to ongoing engagements.",
@@ -1434,10 +1426,10 @@ pub const CONSULTING: Consulting = Consulting {
 
 pub const BIO: Bio = Bio {
     eyebrow: "About",
-    intro: "I build native tools and web platforms, mostly in Rust and TypeScript. I co-founded Elezta in 2026 and lead engineering there, and I work as a senior web developer at Osolo.",
+    intro: "I build web platforms and native tools, mostly in Rust, TypeScript, React, and WordPress. I co-founded Elezta in 2026 and lead engineering there, and I work as a full-stack web developer at Osolo.",
     paragraphs: &[
         "I'm Max Trewhitt. I co-founded Elezta in 2026 and lead engineering there, where we build an operations platform for Swedish electrical contractors: quoting, work orders, time reporting, invoicing, self-inspection, and CAD. I work across the app, admin, and public site.",
-        "I'm employed at Osolo, a web consultancy in Stockholm and Örebro, where I work as a senior web developer on WordPress, WooCommerce, membership platforms, and large multisite networks. That work is where I learned to keep high-traffic sites maintainable under real editorial and commercial pressure.",
+        "I'm employed at Osolo, a web consultancy in Stockholm and Örebro, where I work as a full-stack web developer on WordPress, WooCommerce, membership platforms, multisite networks, and React/Node applications. I work in agile cross-functional teams and care about fast, maintainable interfaces.",
         "I build my own tools too. DevWP is the main one: a local WordPress manager written in Rust, with a Dioxus UI, Docker services, and a single binary that replaces a pile of shell scripts. I also maintain zola-tailwind, the Zola and Tailwind boilerplate behind the Zola sites here.",
         "I prefer small systems with clear boundaries. Most of my stack is Rust, TypeScript, Docker, SQLite, and Linux. I care about tools that stay out of the way, sites that load quickly, and infrastructure that can be understood by the person who inherits it.",
         "The site is bilingual: English at trewhitt.au and Swedish at trewhitt.se. The notes are short write-ups on decisions I have had to explain more than once.",
@@ -1456,6 +1448,10 @@ pub const BIO: Bio = Bio {
             value: "English, Swedish",
         },
         BioFact {
+            label: "Citizenship",
+            value: "Australian, Swedish",
+        },
+        BioFact {
             label: "Open source",
             value: "@SpiZeak",
         },
@@ -1467,34 +1463,30 @@ pub const BIO: Bio = Bio {
             company: "Elezta",
             location: "",
             summary: "Responsible for the app, admin panel, and public site.",
-            kind: ExperienceKind::Venture,
             current: true,
         },
         Experience {
             period: "May 2018-present",
-            role: "Web and frontend developer",
+            role: "Web developer",
             company: "Osolo Consultant Group AB",
             location: "Stockholm",
-            summary: "Consulting across WordPress, WooCommerce, membership platforms, and multisite networks.",
-            kind: ExperienceKind::Employment,
+            summary: "Client web applications and interfaces across WordPress, WooCommerce, multisite, React, Node, and PWAs, with agile cross-functional delivery.",
             current: true,
         },
         Experience {
             period: "Nov 2017-Mar 2018",
-            role: "Intern, work placement",
+            role: "WordPress developer, LIA",
             company: "Lightweb AB",
             location: "Stockholm",
-            summary: "Built WordPress sites during the LIA placement.",
-            kind: ExperienceKind::Employment,
+            summary: "Custom WordPress themes and plugins, performance work, support, and an internal project during the LIA placement.",
             current: false,
         },
         Experience {
             period: "Apr-Jun 2017",
-            role: "Developer, project",
+            role: "Front-end developer, project",
             company: "Robotkodarn / Vinnovera",
             location: "",
-            summary: "Web app for Vinnovera's programming workshops with Zumo robots in primary schools.",
-            kind: ExperienceKind::Project,
+            summary: "Robotkodarn: a React and Redux app built with a KYH team that compiled Arduino code in the browser and sent it to a USB device for primary-school programming workshops.",
             current: false,
         },
     ],
@@ -1502,15 +1494,15 @@ pub const BIO: Bio = Bio {
         Education {
             period: "2016-2018",
             school: "KYH",
-            programme: "Front End Developer",
-            summary: "Front end programme with client projects.",
+            programme: "Advanced Higher Vocational Education Diploma, Front End Developer",
+            summary: "400 HVE credits with placement and a final project. Diploma awarded 18 June 2018.",
             projects: &["Robotkodarn", "Agile Board Game", "Den glada geten"],
         },
         Education {
             period: "2012-2015",
             school: "Cybergymnasiet",
-            programme: "Information and media technology, game programming",
-            summary: "Upper secondary programme in game programming and media technology.",
+            programme: "Technology Programme, Information and Media Technology",
+            summary: "Higher education preparatory diploma, 2,500 credits. Programming, digital creation, graphic illustration, CAD, and animation.",
             projects: &[],
         },
     ],
@@ -1580,8 +1572,7 @@ pub const UI: UiCopy = UiCopy {
     opens_in_new_tab: "opens in a new tab",
     experience: "Experience",
     education: "Education",
-    present: "Now",
-    project: "Project",
+    present: "present",
     selected_projects: "Selected projects",
 };
 

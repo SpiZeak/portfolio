@@ -1,12 +1,8 @@
 //! Experience and education: the compact career timeline on the about page.
-//!
-//! Employment, ventures, and projects share one rail. The marker tells them
-//! apart without adding a second column: filled for employment, ringed for a
-//! venture, hollow for a project.
 
 use dioxus::prelude::*;
 
-use crate::data::{Education, Experience, ExperienceKind, Locale};
+use crate::data::{Education, Experience, Locale};
 use crate::logos;
 
 /// Work history and education for the biography page.
@@ -65,15 +61,21 @@ pub fn ExperienceSection() -> Element {
 #[component]
 fn ExperienceRow(entry: Experience) -> Element {
     let ui = use_context::<Locale>().ui;
+    let (period_prefix, period_current) =
+        entry.period.rsplit_once('-').unwrap_or(("", entry.period));
+    let has_current = entry.current && period_current == ui.present;
 
     rsx! {
         li { class: "grid gap-3 border-b border-hairline py-5 sm:grid-cols-[0.26fr_0.74fr] sm:gap-6",
-            div { class: "flex items-center gap-2.5 sm:items-start sm:pt-1",
-                span {
-                    class: marker_class(entry.kind),
-                    "aria-hidden": "true",
+            div { class: "sm:pt-1",
+                span { class: "text-sm text-dim",
+                    if has_current {
+                        "{period_prefix}-"
+                        span { class: "text-rust", "{period_current}" }
+                    } else {
+                        "{entry.period}"
+                    }
                 }
-                span { class: "text-sm text-dim", "{entry.period}" }
             }
             div {
                 div { class: "flex flex-wrap items-center gap-x-3 gap-y-2",
@@ -85,16 +87,6 @@ fn ExperienceRow(entry: Experience) -> Element {
                             if !entry.location.is_empty() {
                                 span { " · {entry.location}" }
                             }
-                        }
-                    }
-                    if entry.current {
-                        span { class: "shrink-0 rounded-full border border-rust/40 px-2.5 py-0.5 text-xs text-rust sm:ml-auto",
-                            "{ui.present}"
-                        }
-                    }
-                    if entry.kind == ExperienceKind::Project {
-                        span { class: "shrink-0 rounded-full border border-hairline px-2.5 py-0.5 text-xs text-dim sm:ml-auto",
-                            "{ui.project}"
                         }
                     }
                 }
@@ -170,16 +162,5 @@ fn CompanyMark(name: String) -> Element {
                 "{letter}"
             }
         }
-    }
-}
-
-/// Rail marker for each experience kind.
-fn marker_class(kind: ExperienceKind) -> &'static str {
-    match kind {
-        ExperienceKind::Employment => "mt-1.5 h-2 w-2 shrink-0 rounded-full bg-rust",
-        ExperienceKind::Venture => {
-            "mt-1.5 h-2 w-2 shrink-0 rounded-full bg-rust ring-2 ring-rust/30"
-        }
-        ExperienceKind::Project => "mt-1.5 h-2 w-2 shrink-0 rounded-full border border-rust",
     }
 }

@@ -64,8 +64,8 @@ pub const fn language_tag(lang: Lang) -> &'static str {
 pub fn site_graph(locale: &Locale, origin: &str) -> String {
     let site = locale.site;
     let occupation = match locale.lang {
-        Lang::En => "Web developer",
-        Lang::Sv => "Webbutvecklare",
+        Lang::En => "Full-stack web developer",
+        Lang::Sv => "Fullstack-webbutvecklare",
     };
     let person = json!({
         "@type": "Person",
@@ -303,6 +303,6 @@ mod tests {
         assert_eq!(person["founder"]["name"], "Elezta");
         assert_eq!(person["alumniOf"][0]["name"], "KYH");
         assert_eq!(person["alumniOf"][1]["name"], "Cybergymnasiet");
-        assert_eq!(person["hasOccupation"]["name"], "Web developer");
+        assert_eq!(person["hasOccupation"]["name"], "Full-stack web developer");
     }
 }
