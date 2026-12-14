@@ -39,7 +39,16 @@ Production keeps `https://trewhitt.au` and `https://trewhitt.se`.
 
 ```bash
 dx build --web --release
+python3 scripts/prerender.py \
+    --root target/dx/portfolio/release/web/public \
+    --out /tmp/portfolio-public \
+    --chrome google-chrome-stable
 ```
+
+The second step loads every route from both sitemaps in headless Chrome and
+writes `/tmp/portfolio-public/en` and `/tmp/portfolio-public/sv`. Each tree has
+per-page titles, descriptions, canonicals, hreflang, Open Graph, Twitter, and
+JSON-LD in the raw HTML, plus a real `404.html`.
 
 ## Docker
 
@@ -47,9 +56,11 @@ dx build --web --release
 docker compose up --build
 ```
 
-Runs the release web build behind Caddy at <http://localhost:7880>. Caddy
-serves the SPA fallback so deep links such as `/work/devwp` and
-`/notes/devwp-migration` resolve without a separate redirect host.
+The build stage installs Chromium, runs the prerender, and writes both locale
+trees. Caddy maps `trewhitt.au` to `/srv/en` and `trewhitt.se` to `/srv/sv`,
+serves the prerendered files directly, and keeps a real 404 for unknown paths.
+The final image stays Caddy-only. The build takes longer because Chromium is
+installed and every route is rendered once.
 
 ## Structure
 
@@ -62,15 +73,24 @@ serves the SPA fallback so deep links such as `/work/devwp` and
 - `src/views/` - the home hub, work index, project detail, DevWP, ventures,
   notes index, note detail, about, contact, and not found views.
 - `src/screenshots.rs` - per-project desktop, tablet, and mobile assets.
+- `src/seo.rs` - description truncation and JSON-LD builders.
+- `src/components/seo_head.rs` - managed per-page head writer.
+- `scripts/prerender.py` - headless Chrome prerender for both locales.
 - `assets/images/` - real DevWP screenshots and profile avatar.
 - `assets/images/work/{slug}/` - responsive screenshots for each live site.
 - `public/fonts/` - self-hosted Instrument Serif and Inter subsets.
+- `public/robots-en.txt` and `public/robots-sv.txt` - host-specific robots files.
+- `public/sitemap-en.xml` and `public/sitemap-sv.xml` - 26 URLs per locale with
+  hreflang alternates and `x-default`.
+- `public/og-default.png` - 1200x630 social card for pages without a screenshot.
+- `public/avatar-640.avif` - stable portrait used by Person JSON-LD.
 - `assets/styling/main.css` - global document defaults.
 - `tailwind.css` - Tailwind v4 input and theme tokens.
 
-The web build is a client-rendered SPA. `public/_redirects` maps deep links
-such as `/work/spira-botanik` back to `index.html` on hosts that support
-Netlify-style redirects, including Cloudflare Pages.
+The app is still a client-rendered SPA. The prerender step exists so crawlers
+and social scrapers get real HTML before the wasm bundle runs. Client-side
+navigation still reloads the document until internal anchors move to Dioxus
+`Link` components.
 
 ## Assets
 

@@ -12,6 +12,12 @@ pub use breadcrumbs::{Breadcrumbs, Crumb};
 mod page_meta;
 pub use page_meta::PageMeta;
 
+mod json_ld;
+pub use json_ld::JsonLd;
+
+mod seo_head;
+pub use seo_head::SeoHead;
+
 mod navbar;
 pub use navbar::Navbar;
 

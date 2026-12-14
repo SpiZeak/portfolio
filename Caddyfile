@@ -1,15 +1,75 @@
 :7880 {
-	root * /srv
 	encode gzip zstd
 
+	# Legacy and duplicate URL shapes.
+	@devwp path /devwp /devwp/
+	redir @devwp /work/devwp 301
+	@trailing path_regexp trailing ^(.+)/$
+	redir @trailing {re.trailing.1} 301
+
+	# Each host gets its own prerendered tree. The build produces /srv/en and
+	# /srv/sv with the same routes in the matching language.
+	map {host} {site_root} {
+		trewhitt.au /srv/en
+		max.trewhitt.au /srv/en
+		trewhitt.se /srv/sv
+		max.trewhitt.se /srv/sv
+		default /srv/en
+	}
+	root * {site_root}
+
+	# Security and language headers. Cache-Control is set per response below.
+	header {
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+	}
+	@en host trewhitt.au max.trewhitt.au
+	header @en Content-Language "en-AU"
+	@sv host trewhitt.se max.trewhitt.se
+	header @sv Content-Language "sv-SE"
+
+	# Hashed assets cache for a year. Missing assets get a plain 404 instead of
+	# the HTML app shell.
+	@missing_asset {
+		path /assets/*
+		not file {path}
+	}
+	handle @missing_asset {
+		respond "Not found" 404
+	}
 	@assets path /assets/*
-	header @assets Cache-Control "public, max-age=31536000, immutable"
 	handle @assets {
+		header Cache-Control "public, max-age=31536000, immutable"
 		file_server
 	}
 
+	# Fonts, icons, robots, sitemaps, and the social image change rarely.
+	@static path /fonts/* /robots.txt /sitemap.xml /og-default.png /avatar-640.avif /favicon.ico
+	handle @static {
+		header Cache-Control "public, max-age=86400"
+		file_server
+	}
+
+	@root path /
+	handle @root {
+		header Cache-Control "no-cache"
+		rewrite * /index.html
+		file_server
+	}
+
+	# Prerendered pages. Unknown paths fall through to handle_errors with a
+	# real 404 status and the prerendered NotFound document.
 	handle {
-		try_files {path} /index.html
+		header Cache-Control "no-cache"
+		try_files {path}/index.html {path}
+		file_server
+	}
+
+	handle_errors {
+		rewrite * /404.html
+		header Cache-Control "no-cache"
+		header X-Robots-Tag "noindex"
 		file_server
 	}
 }

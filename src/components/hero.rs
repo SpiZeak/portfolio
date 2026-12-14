@@ -8,6 +8,8 @@ use super::icons::{Icon, IconName};
 use super::primitives::{ActionLink, ActionVariant};
 
 const AVATAR: Asset = asset!("/assets/images/spizeak-avatar.avif");
+const AVATAR_640: Asset = asset!("/assets/images/spizeak-avatar-640.avif");
+const AVATAR_320: Asset = asset!("/assets/images/spizeak-avatar-320.avif");
 
 /// Landing hero. Owns the single `h1` on the page.
 #[component]
@@ -16,6 +18,7 @@ pub fn Hero() -> Element {
     let site = locale.site;
     let devwp = locale.devwp;
     let ui = locale.ui;
+    let avatar_srcset = format!("{AVATAR_320} 320w, {AVATAR_640} 640w, {AVATAR} 1280w");
     let heading_leading = match locale.lang {
         Lang::En => "leading-[0.98]",
         Lang::Sv => "leading-[1.1]",
@@ -60,9 +63,13 @@ pub fn Hero() -> Element {
                             figure { class: "max-w-[20rem]",
                                 img {
                                     src: AVATAR,
+                                    srcset: "{avatar_srcset}",
+                                    sizes: "320px",
                                     alt: site.name,
                                     width: 320,
                                     height: 320,
+                                    fetchpriority: "high",
+                                    decoding: "async",
                                     class: "aspect-square w-full border border-hairline object-cover grayscale-[40%] transition-[filter] duration-500 hover:grayscale-0",
                                 }
                                 figcaption { class: "mt-4 flex items-baseline justify-between gap-4 border-t border-hairline pt-3",

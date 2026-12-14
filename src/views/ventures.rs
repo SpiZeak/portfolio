@@ -13,7 +13,10 @@ pub fn VenturesPage() -> Element {
 
     rsx! {
         PageMeta {
-            title: format!("{} | {}", locale.groups_section.title, site.name),
+            title: format!(
+                "{} | Elezta & Osolo | {}",
+                locale.groups_section.title, site.name
+            ),
             description: locale.groups_section.intro.to_string(),
             path: "/ventures".to_string(),
         }

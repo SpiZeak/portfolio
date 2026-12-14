@@ -21,8 +21,8 @@ pub fn NotFound(segments: Vec<String>) -> Element {
             title: format!("{} | {}", ui.not_found_title, site.name),
             description: ui.not_found_body.to_string(),
             path,
+            noindex: true,
         }
-        document::Meta { name: "robots", content: "noindex" }
         section { class: "page-in flex min-h-[70vh] items-center pb-20 pt-28 sm:pb-28 sm:pt-36",
             div { class: "mx-auto w-full max-w-[1200px] px-6 sm:px-8 lg:px-12",
                 Breadcrumbs {

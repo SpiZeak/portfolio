@@ -29,8 +29,16 @@ pub fn NotesList(
                     key: "{note.id}",
                     href: "/notes/{note.id}",
                     class: "group flex items-start justify-between gap-6 border-b border-hairline py-6 last:border-0",
-                    span { class: "font-display text-2xl leading-tight text-ink transition-colors duration-150 group-hover:text-rust",
-                        "{note.title}"
+                    span { class: "min-w-0",
+                        span { class: "block font-display text-2xl leading-tight text-ink transition-colors duration-150 group-hover:text-rust",
+                            "{note.title}"
+                        }
+                        span { class: "mt-1 block text-sm leading-relaxed text-muted",
+                            "{note.summary}"
+                        }
+                        time { class: "mt-2 block text-xs text-dim", datetime: "{note.published}",
+                            "{note.published}"
+                        }
                     }
                     Icon {
                         name: IconName::ArrowRight,

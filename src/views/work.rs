@@ -14,7 +14,10 @@ pub fn WorkIndex() -> Element {
 
     rsx! {
         PageMeta {
-            title: format!("{} | {}", locale.projects_section.title, site.name),
+            title: format!(
+                "{} | Rust, Dioxus & WordPress | {}",
+                locale.projects_section.title, site.name
+            ),
             description: locale.projects_section.intro.to_string(),
             path: "/work".to_string(),
         }

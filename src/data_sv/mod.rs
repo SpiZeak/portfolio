@@ -106,6 +106,53 @@ mod tests {
     }
 
     #[test]
+    fn sitemaps_cover_every_route() {
+        let en = include_str!("../../public/sitemap-en.xml");
+        let sv = include_str!("../../public/sitemap-sv.xml");
+        let robots_en = include_str!("../../public/robots-en.txt");
+        let robots_sv = include_str!("../../public/robots-sv.txt");
+
+        assert!(robots_en.contains("Sitemap: https://trewhitt.au/sitemap.xml"));
+        assert!(robots_sv.contains("Sitemap: https://trewhitt.se/sitemap.xml"));
+
+        for (sitemap, origin) in [(en, "https://trewhitt.au"), (sv, "https://trewhitt.se")] {
+            for path in [
+                "/",
+                "/work",
+                "/work/devwp",
+                "/ventures",
+                "/notes",
+                "/about",
+                "/contact",
+            ] {
+                let url = if path == "/" {
+                    origin.to_string()
+                } else {
+                    format!("{origin}{path}")
+                };
+                assert!(
+                    sitemap.contains(&format!("<loc>{url}</loc>")),
+                    "missing {url}"
+                );
+            }
+            for project in EN.projects {
+                let url = format!("{origin}/work/{}", project.slug);
+                assert!(
+                    sitemap.contains(&format!("<loc>{url}</loc>")),
+                    "missing {url}"
+                );
+            }
+            for note in EN.notes {
+                let url = format!("{origin}/notes/{}", note.id);
+                assert!(
+                    sitemap.contains(&format!("<loc>{url}</loc>")),
+                    "missing {url}"
+                );
+            }
+        }
+    }
+
+    #[test]
     fn note_ids_are_unique() {
         for (index, note) in EN.notes.iter().enumerate() {
             assert!(

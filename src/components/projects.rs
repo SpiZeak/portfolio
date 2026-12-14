@@ -170,10 +170,26 @@ fn ProjectThumb(project: Project) -> Element {
 
     if let Some(shot) = shots.first() {
         let alt = format!("{}: {}", ui.screenshot_label, project.title);
+        let mut srcset = String::new();
+        if let Some(mobile) = shots
+            .iter()
+            .find(|candidate| candidate.device == screenshots::Device::Mobile)
+        {
+            srcset.push_str(&format!("{} {}w, ", mobile.src, mobile.width));
+        }
+        if let Some(tablet) = shots
+            .iter()
+            .find(|candidate| candidate.device == screenshots::Device::Tablet)
+        {
+            srcset.push_str(&format!("{} {}w, ", tablet.src, tablet.width));
+        }
+        srcset.push_str(&format!("{} {}w", shot.src, shot.width));
         rsx! {
             div { class: "aspect-[16/10] w-full overflow-hidden border border-hairline bg-panel transition-colors duration-150 group-hover:border-rust",
                 img {
                     src: shot.src,
+                    srcset: "{srcset}",
+                    sizes: "(min-width: 1024px) 42vw, 100vw",
                     alt,
                     width: shot.width,
                     height: shot.height,

@@ -101,6 +101,9 @@ pub struct Screenshot {
 pub struct Note {
     pub id: &'static str,
     pub title: &'static str,
+    pub summary: &'static str,
+    pub published: &'static str,
+    pub updated: &'static str,
     pub body: &'static str,
 }
 
@@ -457,36 +460,57 @@ pub const NOTES: &[Note] = &[
     Note {
         id: "devwp-migration",
         title: "Moving DevWP from Tauri to Dioxus",
+        summary: "How DevWP moved from a Tauri and React stack to one Rust binary with Dioxus RSX, direct backend calls, and a simpler release path.",
+        published: "2026-12-11",
+        updated: "2026-12-11",
         body: "The old DevWP was a Tauri backend with a React and TypeScript renderer. The current version is one Rust binary. The React components became Dioxus RSX, the IPC layer disappeared, and the UI calls backend functions directly. The hard part was not the components. It was moving shared state into process-wide signals so Docker log streams and certificate threads could write to it safely. Packaging moved to cargo-packager, so the release path no longer includes a Node toolchain.",
     },
     Note {
         id: "devwp-shared-stack",
         title: "Why DevWP runs one shared stack",
+        summary: "Why DevWP runs one shared FrankenPHP, MariaDB, Redis, and Mailpit stack for every local site instead of a full Compose stack per site.",
+        published: "2026-12-11",
+        updated: "2026-12-11",
         body: "Each site gets its own Caddy config, database, and webroot, but DevWP does not start a full Compose stack per site. One FrankenPHP container, one MariaDB container, one Redis container, and one Mailpit container run for the whole install. That keeps startup and memory predictable, and it matches how most local WordPress work actually happens. The tradeoff is that a broken shared service affects every site, so the service panel and health checks matter.",
     },
     Note {
         id: "two-apps-one-origin",
         title: "Two apps, one origin",
+        summary: "How Spira Botanik and the Växtquizet Dioxus app share one origin without sharing a runtime, and what base_path broke along the way.",
+        published: "2026-12-11",
+        updated: "2026-12-11",
         body: "Spira Botanik and Växtquizet share spirabotanik.se but not a runtime. The static site owns the root cache; the Dioxus app is reverse-proxied under /quiz and ships its own manifest, icons, service worker, and lq-* caches. The root worker explicitly skips /quiz. The hard part was Dioxus fullstack's base_path: its server-fn client parsed the /quiz base path as a full URL and panicked on the first call. A small vendored patch was cheaper and safer than giving the app its own domain.",
     },
     Note {
         id: "one-cms-three-models",
         title: "Same CMS, three editing models",
+        summary: "Three WordPress builds, three editing models: ACF blocks with Sage, fixed templates with Underscores, and full-site editing with Ona and WPML.",
+        published: "2026-12-11",
+        updated: "2026-12-11",
         body: "Fågelskyddsgruppen, Sveriges Tamfågelförening, and Ninjatay all run WordPress, but they need different editing models. Fågelskyddsgruppen is a Sage 10 and Acorn theme where editors compose pages from ACF blocks (hero, text, parallax, gallery, services, links, form, contacts) backed by a Tjänster post type. Sveriges Tamfågelförening is an Underscores theme with fixed page templates, ACF field groups, and custom post types for articles, bird meetups, and species. Ninjatay is a full-site-editing Ona child theme: the layout lives in block templates and global styles, and WPML keeps the Swedish and English pages in step. The first favors flexible composition, the second keeps a long-running association site predictable, and the third gives a small business an editor-first site with almost no custom PHP.",
     },
     Note {
         id: "print-without-slicer",
         title: "Quoting a print without a slicer",
+        summary: "How Maxade Prints estimates weight and time from mesh volume and surface area, and when it uses exact 3MF slice data instead.",
+        published: "2026-12-11",
+        updated: "2026-12-11",
         body: "Maxade Prints estimates weight from mesh volume and surface area using the same shell, skin, and infill model as a slicer. A real MakerWorld slice at 156 g and 306 minutes produced a 162 g and 333 minute quote, close enough for pricing. When a 3MF carries slice_info.config, the app uses the exact grams and minutes instead. Structure-aware parsing matters: multi-plate MakerWorld exports lost up to three times the geometry before components and build transforms were honored.",
     },
     Note {
         id: "prices-without-browser",
         title: "Scraping prices without a browser",
+        summary: "How Gasjakten scrapes 15 provider pages without a browser, shares one Rust core between a Worker and Axum, and verifies outliers.",
+        published: "2026-12-11",
+        updated: "2026-12-11",
         body: "Gasjakten scrapes 15 provider pages that share no format. The scrapers sit behind an HttpClient trait in a shared core crate, so the same code runs in a Cloudflare Worker and a local Axum server. The Worker writes D1 hourly; the API exposes history, trends, and stats, and a verification pass flags outliers before they reach the map. All sources run concurrently, and a failed selector records one failure instead of aborting the run.",
     },
     Note {
         id: "elezta-three-surfaces",
         title: "One product, three surfaces",
+        summary: "How Elezta's app, admin panel, and marketing site share one Supabase schema and auth model while keeping provider secrets off the client.",
+        published: "2026-12-11",
+        updated: "2026-12-11",
         body: "Elezta is one product on three surfaces: the app for office and field work, the internal admin panel, and the public marketing site. They share one Supabase project, one Postgres schema, and one auth model. The app owns the schema, admin uses the same tables and edge functions, and the marketing site stays on Cloudflare Pages. Every external provider (Fortnox, Stripe, MCP) is called from an edge function, so no provider secret reaches the browser. The hard part is not the split, it is keeping the copies honest: shared helpers and migrations can drift when they live in two repositories. The direction is a single shared package plus CI checks that compare mirrored files before a deploy.",
     },
 ];
@@ -494,13 +518,13 @@ pub const NOTES: &[Note] = &[
 pub const NOTES_SECTION: SectionCopy = SectionCopy {
     id: "notes",
     title: "Notes",
-    intro: "Short write-ups on decisions I've had to explain more than once.",
+    intro: "Short engineering notes on Rust, Dioxus, WordPress, Docker, and the tradeoffs behind the projects on this site.",
 };
 
 pub const GROUPS_SECTION: SectionCopy = SectionCopy {
     id: "ventures",
     title: "Ventures",
-    intro: "Elezta is the company and Osolo is the consultancy.",
+    intro: "Elezta builds an operations platform for Swedish electrical contractors. Osolo is the web consultancy where Max takes on WordPress, WooCommerce, and platform work.",
 };
 
 pub const GROUPS: &[Group] = &[
@@ -972,7 +996,7 @@ pub const CONNECT_SECTION: SectionCopy = SectionCopy {
     id: "contact",
     title: "Contact",
     intro:
-        "Consulting and contract work go through Osolo. For open-source, DevWP, or anything else, use the routes below.",
+        "Contact Max Trewhitt for Rust, Dioxus, and WordPress work. Consulting and contract engagements run through Osolo in Stockholm and Örebro.",
 };
 
 pub const CONNECT_LINKS: &[ConnectLink] = &[ConnectLink {

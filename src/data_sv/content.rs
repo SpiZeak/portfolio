@@ -153,36 +153,57 @@ pub const NOTES: &[Note] = &[
     Note {
         id: "devwp-migration",
         title: "Flytten av DevWP från Tauri till Dioxus",
+        summary: "Hur DevWP flyttades från en Tauri- och React-stack till en enda Rust-binär med Dioxus RSX, direkta backendanrop och ett enklare utgivningsflöde.",
+        published: "2026-12-11",
+        updated: "2026-12-11",
         body: "Det gamla DevWP bestod av en Tauri-backend med en React- och TypeScript-renderare. Nuvarande version är en enda Rust-binär. React-komponenterna blev Dioxus RSX, IPC-lagret försvann och gränssnittet anropar backendfunktionerna direkt. Det svåra var inte komponenterna, utan att flytta det gemensamma tillståndet till processglobala signaler så att Docker-loggströmmar och certifikattrådar kunde skriva till det säkert. Paketeringen flyttades till cargo-packager, så utgivningsflödet innehåller inte längre en Node-verktygskedja.",
     },
     Note {
         id: "devwp-shared-stack",
         title: "Varför DevWP kör en gemensam stack",
+        summary: "Varför DevWP kör en gemensam FrankenPHP-, MariaDB-, Redis- och Mailpit-stack för alla lokala sajter i stället för en full Compose-stack per sajt.",
+        published: "2026-12-11",
+        updated: "2026-12-11",
         body: "Varje sajt får egen Caddy-konfiguration, databas och webbrot, men DevWP startar inte en full Compose-stack per sajt. En FrankenPHP-container, en MariaDB-container, en Redis-container och en Mailpit-container körs för hela installationen. Det ger förutsägbar uppstartstid och minnesanvändning, och matchar hur det mesta lokala WordPress-arbetet faktiskt går till. Nackdelen är att en trasig gemensam tjänst påverkar alla sajter, så tjänstepanelen och hälsokontrollerna spelar roll.",
     },
     Note {
         id: "two-apps-one-origin",
         title: "Två appar, en origin",
+        summary: "Hur Spira Botanik och Dioxus-appen Växtquizet delar en origin utan att dela runtime, och vad base_path bröt på vägen.",
+        published: "2026-12-11",
+        updated: "2026-12-11",
         body: "Spira Botanik och Växtquizet delar spirabotanik.se men inte runtime. Den statiska sajten äger rotcachen; Dioxus-appen ligger bakom en omvänd proxy under /quiz och levererar sin egen manifestfil, ikoner, service worker och lq-*-cachar. Root-workern hoppar uttryckligen över /quiz. Det svåra var base_path i Dioxus fullstack: server-fn-klienten tolkade /quiz som en fullständig URL och kraschade vid första anropet. En liten patch i en vendor-kopia var billigare och säkrare än att ge appen en egen domän.",
     },
     Note {
         id: "one-cms-three-models",
         title: "Samma CMS, tre redigeringsmodeller",
+        summary: "Tre WordPress-byggen, tre redigeringsmodeller: ACF-block med Sage, fasta mallar med Underscores och fullständig sajtredigering med Ona och WPML.",
+        published: "2026-12-11",
+        updated: "2026-12-11",
         body: "Fågelskyddsgruppen, Sveriges Tamfågelförening och Ninjatay kör alla WordPress, men de behöver olika redigeringsmodeller. Fågelskyddsgruppen är ett Sage 10- och Acorn-tema där redaktörerna bygger sidor av ACF-block (hero, text, parallax, galleri, tjänster, länkar, formulär, kontakter) med en Tjänster-posttyp bakom. Sveriges Tamfågelförening är ett Underscores-tema med fasta sidmallar, ACF-fältgrupper och anpassade posttyper för artiklar, fågelträffar och arter. Ninjatay är ett Ona-barnterna för fullständig sajtredigering: layouten ligger i blockmallar och globala stilar, och WPML håller de svenska och engelska sidorna i takt. Den första ger flexibel siduppbyggnad, den andra håller en långvarig föreningssajt förutsägbar och den tredje ger ett litet företag en redaktörsvänlig sajt med nästan ingen anpassad PHP.",
     },
     Note {
         id: "print-without-slicer",
         title: "Att prissätta en utskrift utan slicer",
+        summary: "Hur Maxade Prints uppskattar vikt och tid från meshvolym och ytarea, och när appen använder exakta slice-data från 3MF i stället.",
+        published: "2026-12-11",
+        updated: "2026-12-11",
         body: "Maxade Prints uppskattar vikten från meshvolym och ytarea med samma skal-, skinn- och infill-modell som en slicer. En riktig slice från MakerWorld på 156 g och 306 minuter gav en offert på 162 g och 333 minuter, tillräckligt nära för att prissätta. När en 3MF innehåller slice_info.config använder appen de exakta grammen och minuterna i stället. Det spelar roll att parsningen förstår strukturen: MakerWorld-exporter med flera plattor tappade upp till tre gånger så mycket geometri innan komponenter och byggtransformer togs hänsyn till.",
     },
     Note {
         id: "prices-without-browser",
         title: "Att skrapa priser utan webbläsare",
+        summary: "Hur Gasjakten skrapar 15 leverantörssidor utan webbläsare, delar en Rust-kärna mellan Worker och Axum och verifierar avvikelser.",
+        published: "2026-12-11",
+        updated: "2026-12-11",
         body: "Gasjakten skrapar 15 leverantörssidor som inte delar något format. Skrapningsmodulerna ligger bakom en HttpClient-trait i en delad kärncrate, så samma kod körs i en Cloudflare Worker och en lokal Axum-server. Workern skriver till D1 en gång i timmen; API:t exponerar historik, trender och statistik, och en verifieringsomgång flaggar avvikelser innan de når kartan. Alla källor körs samtidigt, och en trasig selektor registrerar ett fel i stället för att avbryta körningen.",
     },
     Note {
         id: "elezta-three-surfaces",
         title: "En produkt, tre ytor",
+        summary: "Hur Elezta-appen, adminpanelen och marknadssajten delar ett Supabase-schema och en auth-modell utan att leverantörshemligheter når klienten.",
+        published: "2026-12-11",
+        updated: "2026-12-11",
         body: "Elezta är en produkt på tre ytor: appen för kontor och fält, den interna adminpanelen och den publika marknadssajten. De delar ett Supabase-projekt, ett Postgres-schema och en auth-modell. Appen äger schemat, admin använder samma tabeller och edge-funktioner, och marknadssajten ligger kvar på Cloudflare Pages. Varje extern leverantör (Fortnox, Stripe, MCP) anropas från en edge-funktion, så ingen leverantörshemlighet når webbläsaren. Det svåra är inte uppdelningen, utan att hålla kopiorna ärliga: delade hjälpare och migreringar kan glida isär när de bor i två repon. Riktningen är ett gemensamt paket plus CI-kontroller som jämför speglade filer före deploy.",
     },
 ];
@@ -190,13 +211,13 @@ pub const NOTES: &[Note] = &[
 pub const NOTES_SECTION: SectionCopy = SectionCopy {
     id: "notes",
     title: "Anteckningar",
-    intro: "Korta texter om beslut jag har behövt förklara mer än en gång.",
+    intro: "Korta tekniska texter om Rust, Dioxus, WordPress, Docker och avvägningarna bakom projekten på den här sajten.",
 };
 
 pub const GROUPS_SECTION: SectionCopy = SectionCopy {
     id: "ventures",
     title: "Bolag",
-    intro: "Elezta är bolaget och Osolo är konsultverksamheten.",
+    intro: "Elezta bygger en plattform för svenska elentreprenörer. Osolo är webbkonsulten där Max tar sig an WordPress, WooCommerce och plattformsarbete.",
 };
 
 pub const GROUPS: &[Group] = &[
@@ -262,7 +283,7 @@ pub const STACK_GROUPS: &[StackGroup] = &[
 pub const CONNECT_SECTION: SectionCopy = SectionCopy {
     id: "contact",
     title: "Kontakt",
-    intro: "Konsult- och kontraktsuppdrag går via Osolo. För öppen källkod, DevWP eller annat, använd vägarna nedan.",
+    intro: "Kontakta Max Trewhitt för Rust, Dioxus och WordPress. Konsult- och kontraktsuppdrag går via Osolo i Stockholm och Örebro.",
 };
 
 pub const CONNECT_LINKS: &[ConnectLink] = &[ConnectLink {

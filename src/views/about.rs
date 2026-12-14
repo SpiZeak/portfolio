@@ -21,7 +21,10 @@ pub fn AboutPage() -> Element {
 
     rsx! {
         PageMeta {
-            title: format!("{} | {}", bio.eyebrow, site.name),
+            title: format!(
+                "{} {} | Rust & WordPress engineer",
+                bio.eyebrow, site.name
+            ),
             description: bio.intro.to_string(),
             path: "/about".to_string(),
         }

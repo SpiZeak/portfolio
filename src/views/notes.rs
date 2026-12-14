@@ -13,7 +13,10 @@ pub fn NotesIndex() -> Element {
 
     rsx! {
         PageMeta {
-            title: format!("{} | {}", locale.notes_section.title, site.name),
+            title: format!(
+                "{} | Rust, Dioxus & WordPress | {}",
+                locale.notes_section.title, site.name
+            ),
             description: locale.notes_section.intro.to_string(),
             path: "/notes".to_string(),
         }

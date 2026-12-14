@@ -8,8 +8,7 @@ use crate::components::{
     IconName, PageMeta, RelatedNotes,
 };
 use crate::data::Locale;
-use crate::logos;
-use crate::screenshots::{self, Device};
+use crate::{logos, screenshots, seo, site_urls};
 
 #[component]
 pub fn ProjectPage(slug: String) -> Element {
@@ -27,10 +26,17 @@ pub fn ProjectPage(slug: String) -> Element {
     let previous = projects[(index + projects.len() - 1) % projects.len()];
     let next = projects[(index + 1) % projects.len()];
     let screens = screenshots::for_slug(project.slug);
-    let og_image = screens
+    let screenshot = screens
         .iter()
-        .find(|shot| shot.device == Device::Desktop)
-        .map(|shot| shot.src.to_string());
+        .find(|shot| shot.device == screenshots::Device::Desktop);
+    let og_image = screenshot.map(|shot| shot.src.to_string());
+    let has_og_image = og_image.is_some();
+    let og_image_alt = has_og_image.then(|| format!("{}: {}", ui.screenshot_label, project.title));
+    let og_image_width = has_og_image.then_some(1440);
+    let og_image_height = has_og_image.then_some(900);
+    let origin =
+        site_urls::resolve_for_lang(&format!("/work/{}", project.slug), locale.lang).origin;
+    let json_ld = seo::creative_work_json(&locale, &project, &origin);
     let category_line = project
         .categories
         .iter()
@@ -46,6 +52,10 @@ pub fn ProjectPage(slug: String) -> Element {
                 description: project.summary.to_string(),
                 path: format!("/work/{}", project.slug),
                 image: og_image,
+                image_alt: og_image_alt,
+                image_width: og_image_width,
+                image_height: og_image_height,
+                extra_json_ld: Some(json_ld),
             }
             div { class: "mx-auto max-w-[1200px] px-6 sm:px-8 lg:px-12",
                 Breadcrumbs {

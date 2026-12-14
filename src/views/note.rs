@@ -4,6 +4,7 @@ use dioxus::prelude::*;
 
 use crate::components::{Crumb, Icon, IconName, PageHeader, PageMeta};
 use crate::data::Locale;
+use crate::{seo, site_urls};
 
 #[component]
 pub fn NotePage(id: String) -> Element {
@@ -20,12 +21,16 @@ pub fn NotePage(id: String) -> Element {
         .iter()
         .filter(|project| project.related_notes.contains(&note.id))
         .collect::<Vec<_>>();
+    let origin = site_urls::resolve_for_lang(&format!("/notes/{}", note.id), locale.lang).origin;
+    let json_ld = seo::blog_posting_json(&locale, &note, &origin);
 
     rsx! {
         PageMeta {
             title: format!("{} | {}", note.title, site.name),
-            description: note.body.to_string(),
+            description: note.summary.to_string(),
             path: format!("/notes/{}", note.id),
+            og_type: Some("article".to_string()),
+            extra_json_ld: Some(json_ld),
         }
         section {
             class: "page-in pb-20 pt-28 sm:pb-28 sm:pt-36",
@@ -41,7 +46,10 @@ pub fn NotePage(id: String) -> Element {
                     ],
                 }
                 article { class: "mt-10 max-w-3xl",
-                    p { class: "text-base leading-relaxed text-muted sm:text-lg", "{note.body}" }
+                    p { class: "text-sm text-dim",
+                        time { datetime: "{note.published}", "{note.published}" }
+                    }
+                    p { class: "mt-5 text-base leading-relaxed text-muted sm:text-lg", "{note.body}" }
                 }
 
                 if !related.is_empty() {
