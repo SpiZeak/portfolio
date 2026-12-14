@@ -51,6 +51,7 @@ pub struct SectionCopy {
 pub struct Site {
     pub name: &'static str,
     pub handle: &'static str,
+    pub email: &'static str,
     pub role: &'static str,
     pub headline: &'static str,
     pub subheadline: &'static str,
@@ -294,7 +295,7 @@ pub struct UiCopy {
     pub home: &'static str,
     pub breadcrumb: &'static str,
     pub current_focus: &'static str,
-    pub contact_details: &'static str,
+    pub support: &'static str,
     pub related_work: &'static str,
     pub previous_project: &'static str,
     pub next_project: &'static str,
@@ -354,6 +355,7 @@ pub struct UiCopy {
 pub const SITE: Site = Site {
     name: "Max Trewhitt",
     handle: "@SpiZeak",
+    email: "max@trewhitt.au",
     role: "Co-Founder & CTO",
     headline: "I build software Swedish electricians depend on.",
     subheadline: "I'm Max Trewhitt. I lead engineering at Elezta and work as a full-stack web developer at Osolo. Most of my time goes into web platforms, native tooling, and the infrastructure underneath both.",
@@ -1412,8 +1414,7 @@ pub const TECHNOLOGIES: &[Technology] = &[
 pub const CONNECT_SECTION: SectionCopy = SectionCopy {
     id: "contact",
     title: "Contact",
-    intro:
-        "Contact Max Trewhitt for Rust, Dioxus, and WordPress work. Consulting and contract engagements run through Osolo in Stockholm and Örebro.",
+    intro: "Support goes to me. New projects and consulting work run through Osolo.",
 };
 
 pub const CONNECT_LINKS: &[ConnectLink] = &[ConnectLink {
@@ -1527,7 +1528,7 @@ pub const UI: UiCopy = UiCopy {
     home: "Home",
     breadcrumb: "Breadcrumb",
     current_focus: "Current focus",
-    contact_details: "Contact details",
+    support: "Support",
     related_work: "Related work",
     previous_project: "Previous project",
     next_project: "Next project",
@@ -1574,7 +1575,7 @@ pub const UI: UiCopy = UiCopy {
     mobile_nav: "Mobile",
     contact_consulting: "Consulting",
     contact_elsewhere: "Elsewhere",
-    discuss_with_osolo: "Discuss a project with Osolo",
+    discuss_with_osolo: "Contact Osolo",
     support_on_kofi: "Support on Ko-fi",
     support_open_source: "This work is open source. If it helped you, you can buy me a coffee.",
     opens_in_new_tab: "opens in a new tab",

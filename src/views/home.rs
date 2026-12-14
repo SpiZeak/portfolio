@@ -131,17 +131,22 @@ pub fn Home() -> Element {
                         title: locale.connect_section.title.to_string(),
                         intro: locale.connect_section.intro.to_string(),
                     }
-                    div { class: "flex flex-col items-start gap-4 border-y border-hairline py-8",
-                        ActionLink {
-                            label: ui.discuss_with_osolo.to_string(),
-                            href: locale.consulting.url.to_string(),
-                            variant: ActionVariant::Primary,
-                            new_tab_note: ui.opens_in_new_tab.to_string(),
+                    div { class: "border-y border-hairline py-8",
+                        p { class: "text-xs uppercase tracking-[0.18em] text-dim", "{ui.support}" }
+                        a {
+                            href: "mailto:{site.email}",
+                            class: "mt-3 inline-flex items-center gap-1.5 text-sm text-ink underline decoration-hairline underline-offset-4 transition-colors duration-150 hover:decoration-rust",
+                            Icon { name: IconName::Mail, size: 15, class: "text-dim" }
+                            "{site.email}"
                         }
-                        ActionLink {
-                            label: ui.contact_details.to_string(),
-                            href: "/contact".to_string(),
-                            variant: ActionVariant::Text,
+                        p { class: "mt-6 text-xs uppercase tracking-[0.18em] text-dim", "{ui.contact_consulting}" }
+                        div { class: "mt-3",
+                            ActionLink {
+                                label: ui.discuss_with_osolo.to_string(),
+                                href: locale.consulting.url.to_string(),
+                                variant: ActionVariant::Primary,
+                                new_tab_note: ui.opens_in_new_tab.to_string(),
+                            }
                         }
                     }
                 }

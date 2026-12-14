@@ -35,6 +35,16 @@ pub fn ContactPage() -> Element {
 
                     div { class: "border-y border-hairline",
                         div { class: "border-b border-hairline py-8",
+                            p { class: "text-sm text-dim", "{ui.support}" }
+                            a {
+                                href: "mailto:{site.email}",
+                                class: "mt-4 inline-flex items-center gap-1.5 text-sm text-ink underline decoration-hairline underline-offset-4 transition-colors duration-150 hover:decoration-rust",
+                                Icon { name: IconName::Mail, size: 15, class: "text-dim" }
+                                "{site.email}"
+                            }
+                        }
+
+                        div { class: "border-b border-hairline py-8",
                             p { class: "text-sm text-dim", "{ui.contact_consulting}" }
                             div { class: "mt-5 grid gap-5 sm:grid-cols-[0.28fr_0.72fr] sm:gap-6",
                                 div {

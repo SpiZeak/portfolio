@@ -9,6 +9,7 @@ use crate::data::{
 pub const SITE: Site = Site {
     name: "Max Trewhitt",
     handle: "@SpiZeak",
+    email: "max@trewhitt.se",
     role: "Medgrundare och teknisk chef",
     headline: "Jag bygger mjukvaran svenska elektriker litar på.",
     subheadline: "Jag heter Max Trewhitt, medgrundare med ansvar för tekniken på Elezta och fullstack-webbutvecklare på Osolo. Det mesta av min tid går till webbplattformar, native verktyg och infrastrukturen bakom dem.",
@@ -647,7 +648,7 @@ pub const TECHNOLOGIES: &[Technology] = &[
 pub const CONNECT_SECTION: SectionCopy = SectionCopy {
     id: "contact",
     title: "Kontakt",
-    intro: "Kontakta Max Trewhitt för Rust, Dioxus och WordPress. Konsult- och kontraktsuppdrag går via Osolo i Stockholm och Örebro.",
+    intro: "Support går till mig. Nya uppdrag och konsultarbete går via Osolo.",
 };
 
 pub const CONNECT_LINKS: &[ConnectLink] = &[ConnectLink {
@@ -761,7 +762,7 @@ pub const UI: UiCopy = UiCopy {
     home: "Hem",
     breadcrumb: "Brödsmulor",
     current_focus: "Aktuellt fokus",
-    contact_details: "Kontaktuppgifter",
+    support: "Support",
     related_work: "Relaterat arbete",
     previous_project: "Föregående projekt",
     next_project: "Nästa projekt",
@@ -808,7 +809,7 @@ pub const UI: UiCopy = UiCopy {
     mobile_nav: "Mobilnavigering",
     contact_consulting: "Konsultverksamhet",
     contact_elsewhere: "Övrigt",
-    discuss_with_osolo: "Diskutera ett projekt med Osolo",
+    discuss_with_osolo: "Kontakta Osolo",
     support_on_kofi: "Stöd på Ko-fi",
     support_open_source:
         "Det här arbetet är öppen källkod. Om det hjälpte dig kan du bjuda mig på en kaffe.",
