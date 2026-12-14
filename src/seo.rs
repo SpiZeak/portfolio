@@ -63,6 +63,10 @@ pub const fn language_tag(lang: Lang) -> &'static str {
 /// Person and WebSite entities shared by every page.
 pub fn site_graph(locale: &Locale, origin: &str) -> String {
     let site = locale.site;
+    let occupation = match locale.lang {
+        Lang::En => "Web developer",
+        Lang::Sv => "Webbutvecklare",
+    };
     let person = json!({
         "@type": "Person",
         "@id": PERSON_ID,
@@ -75,13 +79,26 @@ pub fn site_graph(locale: &Locale, origin: &str) -> String {
         "sameAs": [site.github_url, site.kofi_url],
         "worksFor": {
             "@type": "Organization",
+            "name": "Osolo Consultant Group AB",
+            "url": "https://osolo.se"
+        },
+        "founder": {
+            "@type": "Organization",
             "name": "Elezta",
             "url": "https://elezta.se"
         },
         "affiliation": {
             "@type": "Organization",
-            "name": "Osolo",
-            "url": "https://osolo.se"
+            "name": "Elezta",
+            "url": "https://elezta.se"
+        },
+        "alumniOf": [
+            { "@type": "EducationalOrganization", "name": "KYH" },
+            { "@type": "EducationalOrganization", "name": "Cybergymnasiet" }
+        ],
+        "hasOccupation": {
+            "@type": "Occupation",
+            "name": occupation
         },
         "knowsAbout": [
             "Rust", "Dioxus", "WordPress", "WooCommerce",
@@ -274,5 +291,18 @@ mod tests {
         assert_eq!(image_mime("/a/b.webp"), "image/webp");
         assert_eq!(image_mime("/a/b.avif"), "image/avif");
         assert_eq!(image_mime("/a/b"), "image/png");
+    }
+
+    #[test]
+    fn person_graph_uses_current_employment_and_education() {
+        let graph = site_graph(&crate::data::EN, "https://trewhitt.au");
+        let value: serde_json::Value = serde_json::from_str(&graph).unwrap();
+        let person = &value["@graph"][0];
+
+        assert_eq!(person["worksFor"]["name"], "Osolo Consultant Group AB");
+        assert_eq!(person["founder"]["name"], "Elezta");
+        assert_eq!(person["alumniOf"][0]["name"], "KYH");
+        assert_eq!(person["alumniOf"][1]["name"], "Cybergymnasiet");
+        assert_eq!(person["hasOccupation"]["name"], "Web developer");
     }
 }

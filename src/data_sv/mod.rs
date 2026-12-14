@@ -58,7 +58,8 @@ mod tests {
         assert_eq!(SV.connect_links.len(), EN.connect_links.len());
         assert_eq!(SV.bio.paragraphs.len(), EN.bio.paragraphs.len());
         assert_eq!(SV.bio.facts.len(), EN.bio.facts.len());
-        assert_eq!(SV.bio.timeline.len(), EN.bio.timeline.len());
+        assert_eq!(SV.bio.experience.len(), EN.bio.experience.len());
+        assert_eq!(SV.bio.education.len(), EN.bio.education.len());
         assert_eq!(SV.projects.len(), EN.projects.len());
         assert_eq!(SV.devwp_project.slug, EN.devwp_project.slug);
         assert_eq!(SV.devwp_project.links.len(), EN.devwp_project.links.len());
@@ -103,6 +104,21 @@ mod tests {
             }
             for (sv_link, en_link) in sv.links.iter().zip(en.links.iter()) {
                 assert_eq!(sv_link.href, en_link.href);
+            }
+        }
+    }
+
+    #[test]
+    fn swedish_experience_mirrors_english_structure() {
+        for (sv, en) in SV.bio.experience.iter().zip(EN.bio.experience.iter()) {
+            assert_eq!(sv.company, en.company);
+            assert_eq!(sv.kind, en.kind);
+            assert_eq!(sv.current, en.current);
+        }
+        for (sv, en) in SV.bio.education.iter().zip(EN.bio.education.iter()) {
+            assert_eq!(sv.projects.len(), en.projects.len());
+            for (sv_project, en_project) in sv.projects.iter().zip(en.projects.iter()) {
+                assert_eq!(sv_project.href, en_project.href);
             }
         }
     }
@@ -336,7 +352,19 @@ mod tests {
             assert!(!locale.bio.paragraphs.is_empty());
             assert!(locale.bio.paragraphs.iter().all(|text| !text.is_empty()));
             assert!(!locale.bio.facts.is_empty());
-            assert!(!locale.bio.timeline.is_empty());
+            assert!(!locale.bio.experience.is_empty());
+            assert!(!locale.bio.education.is_empty());
+            assert!(!locale.bio.earlier_work.is_empty());
+            assert!(locale.bio.experience.iter().all(|entry| {
+                !entry.period.is_empty()
+                    && !entry.role.is_empty()
+                    && !entry.company.is_empty()
+                    && !entry.summary.is_empty()
+            }));
+            assert!(locale.bio.education.iter().all(|entry| {
+                !entry.period.is_empty() && !entry.school.is_empty() && !entry.programme.is_empty()
+            }));
+            assert!(locale.bio.experience.iter().any(|entry| entry.current));
         }
     }
 

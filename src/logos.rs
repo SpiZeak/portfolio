@@ -43,6 +43,16 @@ pub fn for_group(name: &str) -> Option<Asset> {
     }
 }
 
+/// Brand mark for an employer or school. Unlisted names fall back to a
+/// typographic monogram in the experience timeline.
+pub fn for_company(name: &str) -> Option<Asset> {
+    match name {
+        "Elezta" => Some(ELEZTA),
+        "Osolo" | "Osolo Consultant Group AB" => Some(OSOLO),
+        _ => None,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -81,5 +91,13 @@ mod tests {
         assert!(for_group("Elezta").is_some());
         assert!(for_group("Osolo").is_some());
         assert!(for_group("Unknown").is_none());
+    }
+
+    #[test]
+    fn companies_have_logos_and_others_fall_back() {
+        assert!(for_company("Elezta").is_some());
+        assert!(for_company("Osolo Consultant Group AB").is_some());
+        assert!(for_company("Lightweb AB").is_none());
+        assert!(for_company("KYH").is_none());
     }
 }

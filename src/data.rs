@@ -254,10 +254,36 @@ pub struct BioFact {
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
-pub struct BioEntry {
+pub enum ExperienceKind {
+    Employment,
+    Venture,
+    Project,
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub struct Experience {
     pub period: &'static str,
-    pub title: &'static str,
-    pub body: &'static str,
+    pub role: &'static str,
+    pub company: &'static str,
+    pub location: &'static str,
+    pub summary: &'static str,
+    pub kind: ExperienceKind,
+    pub current: bool,
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub struct EducationProject {
+    pub label: &'static str,
+    pub href: Option<&'static str>,
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub struct Education {
+    pub period: &'static str,
+    pub school: &'static str,
+    pub programme: &'static str,
+    pub summary: &'static str,
+    pub projects: &'static [EducationProject],
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -266,7 +292,9 @@ pub struct Bio {
     pub intro: &'static str,
     pub paragraphs: &'static [&'static str],
     pub facts: &'static [BioFact],
-    pub timeline: &'static [BioEntry],
+    pub experience: &'static [Experience],
+    pub education: &'static [Education],
+    pub earlier_work: &'static str,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -331,7 +359,11 @@ pub struct UiCopy {
     pub support_on_kofi: &'static str,
     pub support_open_source: &'static str,
     pub opens_in_new_tab: &'static str,
-    pub bio_timeline: &'static str,
+    pub experience: &'static str,
+    pub education: &'static str,
+    pub present: &'static str,
+    pub project: &'static str,
+    pub selected_projects: &'static str,
 }
 
 pub const SITE: Site = Site {
@@ -1408,10 +1440,10 @@ pub const CONSULTING: Consulting = Consulting {
 
 pub const BIO: Bio = Bio {
     eyebrow: "About",
-    intro: "I build native tools and web platforms, mostly in Rust and TypeScript. I lead engineering at Elezta and take on client work through Osolo.",
+    intro: "I build native tools and web platforms, mostly in Rust and TypeScript. I co-founded Elezta in 2026 and lead engineering there, and I work as a senior web developer at Osolo.",
     paragraphs: &[
-        "I'm Max Trewhitt. I lead engineering at Elezta, where we build an operations platform for Swedish electrical contractors: quoting, work orders, time reporting, invoicing, self-inspection, and CAD. I work across the app, admin, and public site.",
-        "Client and contract work runs through Osolo, a web consultancy in Stockholm and Örebro. There I work as a senior web developer on WordPress, WooCommerce, membership platforms, and large multisite networks. That work is where I learned to keep high-traffic sites maintainable under real editorial and commercial pressure.",
+        "I'm Max Trewhitt. I co-founded Elezta in 2026 and lead engineering there, where we build an operations platform for Swedish electrical contractors: quoting, work orders, time reporting, invoicing, self-inspection, and CAD. I work across the app, admin, and public site.",
+        "I'm employed at Osolo, a web consultancy in Stockholm and Örebro, where I work as a senior web developer on WordPress, WooCommerce, membership platforms, and large multisite networks. That work is where I learned to keep high-traffic sites maintainable under real editorial and commercial pressure.",
         "I build my own tools too. DevWP is the main one: a local WordPress manager written in Rust, with a Dioxus UI, Docker services, and a single binary that replaces a pile of shell scripts. I also maintain zola-tailwind, the Zola and Tailwind boilerplate behind the Zola sites here.",
         "I prefer small systems with clear boundaries. Most of my stack is Rust, TypeScript, Docker, SQLite, and Linux. I care about tools that stay out of the way, sites that load quickly, and infrastructure that can be understood by the person who inherits it.",
         "The site is bilingual: English at trewhitt.au and Swedish at trewhitt.se. The notes are short write-ups on decisions I have had to explain more than once.",
@@ -1422,7 +1454,7 @@ pub const BIO: Bio = Bio {
             value: "Elezta, DevWP, Osolo",
         },
         BioFact {
-            label: "Consulting",
+            label: "Employer",
             value: "Osolo",
         },
         BioFact {
@@ -1434,23 +1466,74 @@ pub const BIO: Bio = Bio {
             value: "@SpiZeak",
         },
     ],
-    timeline: &[
-        BioEntry {
-            period: "Now",
-            title: "Elezta",
-            body: "Co-founder and lead engineer across the app, admin, and public site.",
+    experience: &[
+        Experience {
+            period: "Jul 2026-present",
+            role: "Co-founder & CTO",
+            company: "Elezta",
+            location: "",
+            summary: "Responsible for the app, admin panel, and public site.",
+            kind: ExperienceKind::Venture,
+            current: true,
         },
-        BioEntry {
-            period: "Consulting",
-            title: "Osolo",
-            body: "Senior web developer on WordPress, WooCommerce, membership platforms, and multisite networks.",
+        Experience {
+            period: "May 2018-present",
+            role: "Web and frontend developer",
+            company: "Osolo Consultant Group AB",
+            location: "Stockholm",
+            summary: "Consulting across WordPress, WooCommerce, membership platforms, and multisite networks.",
+            kind: ExperienceKind::Employment,
+            current: true,
         },
-        BioEntry {
-            period: "Open source",
-            title: "DevWP",
-            body: "A local WordPress manager written in Rust, with Docker services and a Dioxus UI.",
+        Experience {
+            period: "Nov 2017-Mar 2018",
+            role: "Intern, work placement",
+            company: "Lightweb AB",
+            location: "Stockholm",
+            summary: "Built WordPress sites during the LIA placement.",
+            kind: ExperienceKind::Employment,
+            current: false,
+        },
+        Experience {
+            period: "Apr-Jun 2017",
+            role: "Developer, project",
+            company: "Robotkodarn / Vinnovera",
+            location: "",
+            summary: "Web app for Vinnovera's programming workshops with Zumo robots in primary schools.",
+            kind: ExperienceKind::Project,
+            current: false,
         },
     ],
+    education: &[
+        Education {
+            period: "2016-2018",
+            school: "KYH",
+            programme: "Front End Developer",
+            summary: "Front end programme with client projects.",
+            projects: &[
+                EducationProject {
+                    label: "Robotkodarn",
+                    href: None,
+                },
+                EducationProject {
+                    label: "Agile Board Game",
+                    href: Some("https://www.agileboardgame.com"),
+                },
+                EducationProject {
+                    label: "Den glada geten",
+                    href: Some("https://www.dengladageten.se"),
+                },
+            ],
+        },
+        Education {
+            period: "2012-2015",
+            school: "Cybergymnasiet",
+            programme: "Information and media technology, game programming",
+            summary: "Upper secondary programme in game programming and media technology.",
+            projects: &[],
+        },
+    ],
+    earlier_work: "Earlier: warehouse and logistics 2015-2017, at Autorekrytering (Euromaster, Älvsjö) and Storesupport (Dagab, Jordbro).",
 };
 
 pub const UI: UiCopy = UiCopy {
@@ -1514,7 +1597,11 @@ pub const UI: UiCopy = UiCopy {
     support_on_kofi: "Support on Ko-fi",
     support_open_source: "This work is open source. If it helped you, you can buy me a coffee.",
     opens_in_new_tab: "opens in a new tab",
-    bio_timeline: "Timeline",
+    experience: "Experience",
+    education: "Education",
+    present: "Now",
+    project: "Project",
+    selected_projects: "Selected projects",
 };
 
 /// Every localized string and content collection the page renders. The two

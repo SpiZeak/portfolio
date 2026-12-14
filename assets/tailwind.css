@@ -326,6 +326,9 @@
   .mt-1 {
     margin-top: var(--spacing);
   }
+  .mt-1\.5 {
+    margin-top: calc(var(--spacing) * 1.5);
+  }
   .mt-2 {
     margin-top: calc(var(--spacing) * 2);
   }
@@ -463,6 +466,9 @@
   }
   .w-2 {
     width: calc(var(--spacing) * 2);
+  }
+  .w-7 {
+    width: calc(var(--spacing) * 7);
   }
   .w-8 {
     width: calc(var(--spacing) * 8);
@@ -647,6 +653,12 @@
   .gap-x-2 {
     column-gap: calc(var(--spacing) * 2);
   }
+  .gap-x-3 {
+    column-gap: calc(var(--spacing) * 3);
+  }
+  .gap-x-4 {
+    column-gap: calc(var(--spacing) * 4);
+  }
   .gap-x-5 {
     column-gap: calc(var(--spacing) * 5);
   }
@@ -765,6 +777,12 @@
     border-color: color-mix(in srgb, #d97745 35%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       border-color: color-mix(in oklab, var(--color-rust) 35%, transparent);
+    }
+  }
+  .border-rust\/40 {
+    border-color: color-mix(in srgb, #d97745 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-rust) 40%, transparent);
     }
   }
   .bg-\[\#1b1815\] {
@@ -932,6 +950,9 @@
   .px-2 {
     padding-inline: calc(var(--spacing) * 2);
   }
+  .px-2\.5 {
+    padding-inline: calc(var(--spacing) * 2.5);
+  }
   .px-3 {
     padding-inline: calc(var(--spacing) * 3);
   }
@@ -943,6 +964,9 @@
   }
   .px-6 {
     padding-inline: calc(var(--spacing) * 6);
+  }
+  .py-0\.5 {
+    padding-block: calc(var(--spacing) * 0.5);
   }
   .py-2 {
     padding-block: calc(var(--spacing) * 2);
@@ -991,6 +1015,9 @@
   }
   .pt-10 {
     padding-top: calc(var(--spacing) * 10);
+  }
+  .pt-16 {
+    padding-top: calc(var(--spacing) * 16);
   }
   .pt-28 {
     padding-top: calc(var(--spacing) * 28);
@@ -1189,6 +1216,16 @@
     --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
+  .ring-2 {
+    --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .ring-rust\/30 {
+    --tw-ring-color: color-mix(in srgb, #d97745 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-ring-color: color-mix(in oklab, var(--color-rust) 30%, transparent);
+    }
+  }
   .ring-white\/10 {
     --tw-ring-color: color-mix(in srgb, #fff 10%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
@@ -1304,6 +1341,12 @@
     .sm\:mt-0 {
       margin-top: 0px;
     }
+    .sm\:mt-20 {
+      margin-top: calc(var(--spacing) * 20);
+    }
+    .sm\:ml-auto {
+      margin-left: auto;
+    }
     .sm\:flex {
       display: flex;
     }
@@ -1336,6 +1379,9 @@
     }
     .sm\:grid-cols-\[0\.22fr_0\.78fr\] {
       grid-template-columns: 0.22fr 0.78fr;
+    }
+    .sm\:grid-cols-\[0\.26fr_0\.74fr\] {
+      grid-template-columns: 0.26fr 0.74fr;
     }
     .sm\:grid-cols-\[0\.28fr_0\.72fr\] {
       grid-template-columns: 0.28fr 0.72fr;
@@ -1403,6 +1449,12 @@
     .sm\:py-28 {
       padding-block: calc(var(--spacing) * 28);
     }
+    .sm\:pt-1 {
+      padding-top: var(--spacing);
+    }
+    .sm\:pt-20 {
+      padding-top: calc(var(--spacing) * 20);
+    }
     .sm\:pt-36 {
       padding-top: calc(var(--spacing) * 36);
     }
@@ -1444,9 +1496,6 @@
     }
     .lg\:row-start-2 {
       grid-row-start: 2;
-    }
-    .lg\:row-start-3 {
-      grid-row-start: 3;
     }
     .lg\:mt-3 {
       margin-top: calc(var(--spacing) * 3);
@@ -1496,6 +1545,9 @@
     .lg\:grid-cols-\[0\.52fr_0\.48fr\] {
       grid-template-columns: 0.52fr 0.48fr;
     }
+    .lg\:grid-cols-\[0\.62fr_0\.38fr\] {
+      grid-template-columns: 0.62fr 0.38fr;
+    }
     .lg\:grid-cols-\[0\.64fr_0\.36fr\] {
       grid-template-columns: 0.64fr 0.36fr;
     }
@@ -1505,8 +1557,8 @@
     .lg\:grid-cols-\[minmax\(0\,1\.35fr\)_minmax\(17rem\,0\.65fr\)\] {
       grid-template-columns: minmax(0,1.35fr) minmax(17rem,0.65fr);
     }
-    .lg\:grid-rows-\[auto_1fr_auto\] {
-      grid-template-rows: auto 1fr auto;
+    .lg\:grid-rows-\[auto_1fr\] {
+      grid-template-rows: auto 1fr;
     }
     .lg\:items-center {
       align-items: center;

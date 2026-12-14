@@ -1,9 +1,9 @@
 //! Swedish copy for page chrome and the non-project sections.
 
 use crate::data::{
-    Bio, BioEntry, BioFact, ConnectLink, Consulting, Group, GroupFact, Link, NavLink, Note,
-    Product, Project, ProjectCategory, Screenshot, SectionCopy, Site, StackGroup, Technology,
-    TechnologySection, Template, UiCopy,
+    Bio, BioFact, ConnectLink, Consulting, Education, EducationProject, Experience, ExperienceKind,
+    Group, GroupFact, Link, NavLink, Note, Product, Project, ProjectCategory, Screenshot,
+    SectionCopy, Site, StackGroup, Technology, TechnologySection, Template, UiCopy,
 };
 
 pub const SITE: Site = Site {
@@ -659,10 +659,10 @@ pub const CONSULTING: Consulting = Consulting {
 
 pub const BIO: Bio = Bio {
     eyebrow: "Om",
-    intro: "Jag bygger native verktyg och webbplattformar, mest i Rust och TypeScript. Jag leder tekniken på Elezta och tar kunduppdrag via Osolo.",
+    intro: "Jag bygger native verktyg och webbplattformar, mest i Rust och TypeScript. Jag var med och grundade Elezta 2026 och leder tekniken där, och jag arbetar som senior webbutvecklare på Osolo.",
     paragraphs: &[
-        "Jag heter Max Trewhitt. Jag leder tekniken på Elezta, där vi bygger en plattform för svenska elentreprenörer: offerter, arbetsorder, tidrapportering, fakturering, egenkontroll och CAD. Jag arbetar över appen, adminpanelen och den publika sajten.",
-        "Kund- och kontraktsuppdrag går via Osolo, en webbyrå i Stockholm och Örebro. Där arbetar jag som senior webbutvecklare med WordPress, WooCommerce, medlemsplattformar och stora multisite-nätverk. Det är där jag har lärt mig att hålla sajter med höga besöksvolymer underhållbara under verklig redaktionell och kommersiell press.",
+        "Jag heter Max Trewhitt. Jag var med och grundade Elezta 2026 och leder tekniken där, där vi bygger en plattform för svenska elentreprenörer: offerter, arbetsorder, tidrapportering, fakturering, egenkontroll och CAD. Jag arbetar över appen, adminpanelen och den publika sajten.",
+        "Jag är anställd på Osolo, en webbyrå i Stockholm och Örebro, där jag arbetar som senior webbutvecklare med WordPress, WooCommerce, medlemsplattformar och stora multisite-nätverk. Det är där jag har lärt mig att hålla sajter med höga besöksvolymer underhållbara under verklig redaktionell och kommersiell press.",
         "Jag bygger också egna verktyg. DevWP är det viktigaste: en lokal WordPress-hanterare skriven i Rust, med ett Dioxus-gränssnitt, Docker-tjänster och en enda binär som ersätter en hög med skalskript. Jag underhåller också zola-tailwind, Zola- och Tailwind-mallen bakom Zola-sajterna här.",
         "Jag föredrar små system med tydliga gränser. Det mesta av min stack är Rust, TypeScript, Docker, SQLite och Linux. Jag bryr mig om verktyg som håller sig ur vägen, sajter som laddar snabbt och infrastruktur som går att förstå för den som tar över den.",
         "Sajten är tvåspråkig: engelska på trewhitt.au och svenska på trewhitt.se. Anteckningarna är korta texter om beslut jag har behövt förklara mer än en gång.",
@@ -673,7 +673,7 @@ pub const BIO: Bio = Bio {
             value: "Elezta, DevWP, Osolo",
         },
         BioFact {
-            label: "Konsultverksamhet",
+            label: "Arbetsgivare",
             value: "Osolo",
         },
         BioFact {
@@ -685,23 +685,74 @@ pub const BIO: Bio = Bio {
             value: "@SpiZeak",
         },
     ],
-    timeline: &[
-        BioEntry {
-            period: "Nu",
-            title: "Elezta",
-            body: "Medgrundare och chefsingenjör för appen, adminpanelen och den publika sajten.",
+    experience: &[
+        Experience {
+            period: "juli 2026-nu",
+            role: "Medgrundare och teknisk chef",
+            company: "Elezta",
+            location: "",
+            summary: "Ansvar för appen, adminpanelen och den publika sajten.",
+            kind: ExperienceKind::Venture,
+            current: true,
         },
-        BioEntry {
-            period: "Konsult",
-            title: "Osolo",
-            body: "Seniorkonsult inom WordPress, WooCommerce, medlemsplattformar och multisite-nätverk.",
+        Experience {
+            period: "maj 2018-nu",
+            role: "Webb-/frontend-utvecklare",
+            company: "Osolo Consultant Group AB",
+            location: "Stockholm",
+            summary: "Konsultuppdrag inom WordPress, WooCommerce, medlemsplattformar och multisite-nätverk.",
+            kind: ExperienceKind::Employment,
+            current: true,
         },
-        BioEntry {
-            period: "Öppen källkod",
-            title: "DevWP",
-            body: "En lokal WordPress-hanterare skriven i Rust, med Docker-tjänster och ett Dioxus-gränssnitt.",
+        Experience {
+            period: "nov 2017-mars 2018",
+            role: "Praktikant, LIA",
+            company: "Lightweb AB",
+            location: "Stockholm",
+            summary: "Utvecklade hemsidor i WordPress under LIA.",
+            kind: ExperienceKind::Employment,
+            current: false,
+        },
+        Experience {
+            period: "apr-juni 2017",
+            role: "Utvecklare, projekt",
+            company: "Robotkodarn / Vinnovera",
+            location: "",
+            summary: "Webbapp för Vinnoveras programmeringsworkshops med Zumo-robotar i grundskolan.",
+            kind: ExperienceKind::Project,
+            current: false,
         },
     ],
+    education: &[
+        Education {
+            period: "2016-2018",
+            school: "KYH",
+            programme: "Front End Developer",
+            summary: "Front end-utbildning med kundprojekt.",
+            projects: &[
+                EducationProject {
+                    label: "Robotkodarn",
+                    href: None,
+                },
+                EducationProject {
+                    label: "Agile Board Game",
+                    href: Some("https://www.agileboardgame.com"),
+                },
+                EducationProject {
+                    label: "Den glada geten",
+                    href: Some("https://www.dengladageten.se"),
+                },
+            ],
+        },
+        Education {
+            period: "2012-2015",
+            school: "Cybergymnasiet",
+            programme: "Informations- och medieteknik mot spelprogrammering",
+            summary: "Gymnasieprogram i spelprogrammering och medieteknik.",
+            projects: &[],
+        },
+    ],
+    earlier_work: "Tidigare: lager och logistik 2015-2017, hos Autorekrytering (Euromaster, Älvsjö) och Storesupport (Dagab, Jordbro).",
 };
 
 pub const UI: UiCopy = UiCopy {
@@ -766,5 +817,9 @@ pub const UI: UiCopy = UiCopy {
     support_open_source:
         "Det här arbetet är öppen källkod. Om det hjälpte dig kan du bjuda mig på en kaffe.",
     opens_in_new_tab: "öppnas i en ny flik",
-    bio_timeline: "Tidslinje",
+    experience: "Erfarenhet",
+    education: "Utbildning",
+    present: "Nu",
+    project: "Projekt",
+    selected_projects: "Utvalda projekt",
 };

@@ -57,5 +57,8 @@ pub use related_notes::RelatedNotes;
 mod stack;
 pub use stack::StackSection;
 
+mod experience;
+pub use experience::ExperienceSection;
+
 mod footer;
 pub use footer::Footer;
