@@ -29,7 +29,8 @@ JavaScript runs. Swedish raw HTML has `lang="sv-SE"`.
 ## 2. Host-specific robots and sitemaps
 
 - `public/robots-en.txt` and `public/robots-sv.txt`
-- `public/sitemap-en.xml` and `public/sitemap-sv.xml` with 26 URLs each,
+- `public/sitemap-en.xml` and `public/sitemap-sv.xml` with 28 URLs each,
+  including the `/stack/rust` and `/stack/wordpress` deep dives,
   `xhtml:link` hreflang alternates, and `x-default`.
 - The prerender copies them into each locale tree as `/robots.txt` and
   `/sitemap.xml`, so Caddy serves the correct host file without rewrites.
@@ -78,6 +79,8 @@ JavaScript runs. Swedish raw HTML has `lang="sv-SE"`.
   author, publisher, canonical URL, image, and language.
 - Project pages add `CreativeWork` with name, summary, URL, creator, tags, and
   language.
+- Technology pages add `TechArticle` with headline, description, author,
+  publisher, proficiency, and language.
 - JSON-LD is rendered in the page body, so it unmounts with the route and does
   not accumulate.
 
@@ -111,13 +114,26 @@ robots, and description tags through it. A simulated five-step SPA navigation
 keeps exactly one canonical, one description, one `og:url`, and three hreflang
 links at every step.
 
+## 9. Toolbox and technology pages
+
+The merged toolbox work turns `/notes` into a combined Toolbox page and adds
+`/stack/:slug` deep dives. The SEO layer follows those routes:
+
+- `/notes` keeps its canonical, description, and breadcrumb, and the page now
+  covers the stack, technology cards, and notes.
+- `/stack/rust` and `/stack/wordpress` are in both sitemaps and the prerender
+  list.
+- Technology pages use the longer intro as the meta description, emit
+  `og:type=article`, add `BreadcrumbList`, and add `TechArticle` JSON-LD.
+- The sitemap test now checks every technology slug in both locales.
+
 ## Verification
 
-- `cargo test`: 33 passed.
+- `cargo test`: 37 passed.
 - `cargo clippy --all-targets -- -D warnings`: clean.
 - `caddy validate`: valid configuration.
-- Final Docker image (`portfolio-web:seo-final`, 73.2 MB):
-  - 26 sitemap URLs per host, 52 pages crawled successfully.
+- Final Docker image (`portfolio-web:seo-merged`, 73.1 MB):
+  - 28 sitemap URLs per host, 56 pages crawled successfully.
   - every page has one description (50-155 chars), one canonical, three
     hreflang links including `x-default`, one `og:image`, one `og:url`, one
     Twitter card, one robots tag, and exactly one `h1`.
@@ -135,7 +151,7 @@ links at every step.
   - one `h1` per page.
   - Swedish pages have `lang="sv-SE"`.
   - home canonical is `https://trewhitt.au` without a trailing slash.
-- 26-route rendered crawl (plus the 404):
+- 28-route rendered crawl (plus the 404):
   - every project has `BreadcrumbList` and `CreativeWork`.
   - every note has `og:type=article`, `BreadcrumbList`, and `BlogPosting`.
   - the 404 has `noindex` and no canonical.
@@ -222,7 +238,8 @@ must stay at one.
 - `src/data.rs`, `src/data_sv/content.rs`, `src/data_sv/mod.rs`
 - `src/views/about.rs`, `src/views/devwp.rs`, `src/views/not_found.rs`,
   `src/views/note.rs`, `src/views/notes.rs`, `src/views/project.rs`,
-  `src/views/ventures.rs`, `src/views/work.rs`
+  `src/views/ventures.rs`, `src/views/work.rs`, `src/views/toolbox.rs`,
+  `src/views/technology.rs`
 - New assets: `public/og-default.png`, `public/avatar-640.avif`,
   `public/robots-en.txt`, `public/robots-sv.txt`,
   `public/sitemap-en.xml`, `public/sitemap-sv.xml`,

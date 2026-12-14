@@ -2,7 +2,9 @@
 
 use dioxus::prelude::*;
 
-use crate::components::{Crumb, GroupsList, PageHeader, PageMeta};
+use crate::components::{
+    ActionLink, ActionVariant, Crumb, GroupsList, Icon, IconName, PageHeader, PageMeta,
+};
 use crate::data::Locale;
 
 #[component]
@@ -35,6 +37,39 @@ pub fn VenturesPage() -> Element {
                 }
                 div { class: "mt-12",
                     GroupsList {}
+                }
+
+                div { class: "mt-16 grid gap-8 border-t border-hairline pt-10 lg:grid-cols-[0.34fr_0.66fr] lg:gap-16",
+                    div {
+                        h2 { class: "font-display text-2xl leading-tight text-ink",
+                            "{ui.contact_consulting}"
+                        }
+                        p { class: "mt-3 max-w-xl text-sm leading-relaxed text-muted",
+                            "{locale.consulting.summary}"
+                        }
+                    }
+                    div { class: "flex flex-col items-start gap-4",
+                        ActionLink {
+                            label: ui.discuss_with_osolo.to_string(),
+                            href: locale.consulting.url.to_string(),
+                            variant: ActionVariant::Primary,
+                            new_tab_note: ui.opens_in_new_tab.to_string(),
+                        }
+                        div { class: "flex flex-wrap items-center gap-x-5 gap-y-2",
+                            a {
+                                href: "mailto:{locale.consulting.email}",
+                                class: "inline-flex items-center gap-1.5 text-sm text-ink underline decoration-hairline underline-offset-4 transition-colors duration-150 hover:decoration-rust",
+                                Icon { name: IconName::Mail, size: 15, class: "text-dim" }
+                                "{locale.consulting.email}"
+                            }
+                            a {
+                                href: "{locale.consulting.phone_href}",
+                                class: "inline-flex items-center gap-1.5 text-sm text-ink underline decoration-hairline underline-offset-4 transition-colors duration-150 hover:decoration-rust",
+                                Icon { name: IconName::Phone, size: 15, class: "text-dim" }
+                                "{locale.consulting.phone}"
+                            }
+                        }
+                    }
                 }
             }
         }

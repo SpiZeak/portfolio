@@ -2,8 +2,8 @@
 
 A portfolio for Max Trewhitt (SpiZeak). The home page is a hub that links into
 the deeper pages. Selected work lives at `/work`, including DevWP at
-`/work/devwp`, ventures at `/ventures`, notes at `/notes`, the biography at
-`/about`, and contact details at `/contact`. There are no section anchors in
+`/work/devwp`, ventures at `/ventures`, the toolbox at `/notes`, the biography
+at `/about`, and contact details at `/contact`. There are no section anchors in
 the navigation.
 Every standalone page starts with a breadcrumb trail instead of a back link.
 
@@ -14,8 +14,11 @@ platform, admin panel, and marketing site, with an architecture diagram and a
 note on the shared backend. Client builds include Fågelskyddsgruppen, Sveriges
 Tamfågelförening, and Ninjatay.
 
-Notes are individual pages at `/notes/{id}`. Project pages link to the relevant
-notes, and the note page links back to the projects that reference it.
+The toolbox at `/notes` collects the tools and languages, the Rust and
+WordPress deep dives, and the notes. Technology pages live at
+`/stack/{slug}`. Notes are individual pages at `/notes/{id}`; project pages
+link to the relevant notes, and the note page links back to the projects that
+reference it.
 
 The Trewhitt site is served in English at `trewhitt.au` and
 `max.trewhitt.au`, and in Swedish at `trewhitt.se` and `max.trewhitt.se`.
@@ -71,7 +74,7 @@ installed and every route is rendered once.
 - `src/components/` - page sections, the device gallery, shared primitives,
   and inline SVG icons.
 - `src/views/` - the home hub, work index, project detail, DevWP, ventures,
-  notes index, note detail, about, contact, and not found views.
+  toolbox, technology detail, note detail, about, contact, and not found views.
 - `src/screenshots.rs` - per-project desktop, tablet, and mobile assets.
 - `src/seo.rs` - description truncation and JSON-LD builders.
 - `src/components/seo_head.rs` - managed per-page head writer.
@@ -80,7 +83,7 @@ installed and every route is rendered once.
 - `assets/images/work/{slug}/` - responsive screenshots for each live site.
 - `public/fonts/` - self-hosted Instrument Serif and Inter subsets.
 - `public/robots-en.txt` and `public/robots-sv.txt` - host-specific robots files.
-- `public/sitemap-en.xml` and `public/sitemap-sv.xml` - 26 URLs per locale with
+- `public/sitemap-en.xml` and `public/sitemap-sv.xml` - 28 URLs per locale with
   hreflang alternates and `x-default`.
 - `public/og-default.png` - 1200x630 social card for pages without a screenshot.
 - `public/avatar-640.avif` - stable portrait used by Person JSON-LD.

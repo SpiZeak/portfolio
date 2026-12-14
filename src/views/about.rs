@@ -5,7 +5,7 @@
 
 use dioxus::prelude::*;
 
-use crate::components::{ActionLink, ActionVariant, Breadcrumbs, Crumb, PageMeta, StackSection};
+use crate::components::{ActionLink, ActionVariant, Breadcrumbs, Crumb, PageMeta};
 use crate::data::Locale;
 
 const AVATAR: Asset = asset!("/assets/images/spizeak-avatar.avif");
@@ -84,7 +84,7 @@ pub fn AboutPage() -> Element {
                                 alt: site.name,
                                 width: 320,
                                 height: 320,
-                                class: "aspect-square w-full border border-hairline object-cover grayscale-[40%] transition-[filter] duration-500 hover:grayscale-0",
+                                class: "aspect-square w-full border border-hairline object-cover",
                             }
                             figcaption { class: "mt-4 flex items-baseline justify-between gap-4 border-t border-hairline pt-3",
                                 span { class: "text-sm text-ink", "{site.name}" }
@@ -121,6 +121,5 @@ pub fn AboutPage() -> Element {
                 }
             }
         }
-        StackSection {}
     }
 }

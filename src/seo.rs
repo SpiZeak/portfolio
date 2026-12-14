@@ -5,7 +5,7 @@
 
 use serde_json::json;
 
-use crate::data::{Lang, Locale, Note, Project};
+use crate::data::{Lang, Locale, Note, Project, Technology};
 
 /// Google truncates descriptions at roughly 155 characters.
 pub const DESCRIPTION_LIMIT: usize = 155;
@@ -157,6 +157,13 @@ pub fn breadcrumbs_json(
             ));
             items.push((page_label.to_string(), format!("{origin}{path}")));
         }
+        _ if path.starts_with("/stack/") => {
+            items.push((
+                locale.toolbox_section.title.to_string(),
+                format!("{origin}/notes"),
+            ));
+            items.push((page_label.to_string(), format!("{origin}{path}")));
+        }
         _ => return None,
     }
 
@@ -218,6 +225,27 @@ pub fn creative_work_json(locale: &Locale, project: &Project, origin: &str) -> S
         "inLanguage": language_tag(locale.lang),
         "creator": { "@id": PERSON_ID },
         "about": project.tags,
+        "isPartOf": { "@id": format!("{origin}/#website") }
+    })
+    .to_string()
+}
+
+/// TechArticle entity for a technology deep dive.
+pub fn tech_article_json(locale: &Locale, technology: &Technology, origin: &str) -> String {
+    let url = format!("{origin}/stack/{}", technology.slug);
+    json!({
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": technology.name,
+        "description": technology.tagline,
+        "url": url,
+        "mainEntityOfPage": { "@id": url },
+        "image": format!("{origin}{DEFAULT_OG_IMAGE}"),
+        "inLanguage": language_tag(locale.lang),
+        "author": { "@id": PERSON_ID },
+        "publisher": { "@id": PERSON_ID },
+        "about": technology.name,
+        "proficiencyLevel": "Expert",
         "isPartOf": { "@id": format!("{origin}/#website") }
     })
     .to_string()

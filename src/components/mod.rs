@@ -36,6 +36,9 @@ pub use elezta_architecture::EleztaArchitecture;
 mod groups;
 pub use groups::GroupsList;
 
+mod technologies;
+pub use technologies::TechnologyCards;
+
 mod projects;
 pub use projects::ProjectList;
 

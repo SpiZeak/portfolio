@@ -108,10 +108,41 @@ pub struct Note {
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub struct GroupFact {
+    pub label: &'static str,
+    pub value: &'static str,
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub struct Group {
     pub name: &'static str,
     pub role: &'static str,
     pub summary: &'static str,
+    pub description: &'static str,
+    pub facts: &'static [GroupFact],
+    pub focus: &'static [&'static str],
+    pub related: &'static [Link],
+    pub links: &'static [Link],
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub struct TechnologySection {
+    pub title: &'static str,
+    pub body: &'static str,
+    pub points: &'static [&'static str],
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub struct Technology {
+    pub slug: &'static str,
+    pub name: &'static str,
+    pub monogram: &'static str,
+    pub eyebrow: &'static str,
+    pub tagline: &'static str,
+    pub intro: &'static str,
+    pub facts: &'static [GroupFact],
+    pub sections: &'static [TechnologySection],
+    pub related: &'static [Link],
     pub links: &'static [Link],
 }
 
@@ -193,6 +224,7 @@ impl Project {
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub struct StackGroup {
     pub label: &'static str,
+    pub description: &'static str,
     pub items: &'static [&'static str],
 }
 
@@ -274,6 +306,10 @@ pub struct UiCopy {
     pub period: &'static str,
     pub team: &'static str,
     pub related_notes: &'static str,
+    pub focus_areas: &'static str,
+    pub read_more: &'static str,
+    pub deep_dives: &'static str,
+    pub deep_dives_intro: &'static str,
     pub project_at_a_glance: &'static str,
     pub filter_label: &'static str,
     pub what_it_is: &'static str,
@@ -337,7 +373,7 @@ pub const NAV_LINKS: &[NavLink] = &[
         href: "/ventures",
     },
     NavLink {
-        label: "Notes",
+        label: "Toolbox",
         href: "/notes",
     },
     NavLink {
@@ -356,7 +392,7 @@ pub const HERO_CTAS: &[Link] = &[
         href: "/work/devwp",
     },
     Link {
-        label: "Read the notes",
+        label: "Open the toolbox",
         href: "/notes",
     },
 ];
@@ -521,10 +557,17 @@ pub const NOTES_SECTION: SectionCopy = SectionCopy {
     intro: "Short engineering notes on Rust, Dioxus, WordPress, Docker, and the tradeoffs behind the projects on this site.",
 };
 
+pub const TOOLBOX_SECTION: SectionCopy = SectionCopy {
+    id: "toolbox",
+    title: "Toolbox",
+    intro:
+        "The tools and languages I use, what I use them for, and the notes behind the decisions.",
+};
+
 pub const GROUPS_SECTION: SectionCopy = SectionCopy {
     id: "ventures",
     title: "Ventures",
-    intro: "Elezta builds an operations platform for Swedish electrical contractors. Osolo is the web consultancy where Max takes on WordPress, WooCommerce, and platform work.",
+    intro: "Elezta is the product company I co-founded. Osolo is the consultancy where I take on client work. Both run on the same engineering practice.",
 };
 
 pub const GROUPS: &[Group] = &[
@@ -532,6 +575,41 @@ pub const GROUPS: &[Group] = &[
         name: "Elezta",
         role: "Co-Founder & CTO",
         summary: "Quoting, work orders, supplier catalogs, and Swish/Stripe invoicing for electrical contractors.",
+        description: "I lead engineering across the whole product: the app for office and field work, the internal admin panel, and the public marketing site. The three surfaces share one Supabase project, one Postgres schema, and one auth model. Every external provider is called from an edge function, so no provider secret reaches the browser.",
+        facts: &[
+            GroupFact {
+                label: "Role",
+                value: "Co-founder & CTO",
+            },
+            GroupFact {
+                label: "Status",
+                value: "In production",
+            },
+            GroupFact {
+                label: "Surfaces",
+                value: "App, admin, marketing site",
+            },
+            GroupFact {
+                label: "Stack",
+                value: "React, Supabase, Cloudflare",
+            },
+        ],
+        focus: &[
+            "Quoting and invoicing with supplier price lists, ROT and grön teknik deductions",
+            "Digital self-inspection with nine legal chapters and revision history",
+            "EleztaCAD with symbols, layers, DXF export, and revision clouds",
+            "Fortnox accounting and MCP-based AI access under company permissions",
+        ],
+        related: &[
+            Link {
+                label: "Elezta case study",
+                href: "/work/elezta",
+            },
+            Link {
+                label: "One product, three surfaces",
+                href: "/notes/elezta-three-surfaces",
+            },
+        ],
         links: &[
             Link {
                 label: "Marketing site",
@@ -547,7 +625,51 @@ pub const GROUPS: &[Group] = &[
         name: "Osolo",
         role: "Senior Web Developer & Consultant",
         summary: "Senior consultancy work on high-traffic WordPress, WooCommerce, membership platforms, and large multisite networks.",
-        links: &[],
+        description: "All consulting and contract work runs through Osolo, a web consultancy in Stockholm and Örebro. I work as a senior web developer on WordPress, WooCommerce, membership platforms, and large multisite networks, usually on sites with high traffic and editorial teams that publish every day.",
+        facts: &[
+            GroupFact {
+                label: "Role",
+                value: "Senior web developer",
+            },
+            GroupFact {
+                label: "Base",
+                value: "Stockholm and Örebro",
+            },
+            GroupFact {
+                label: "Focus",
+                value: "WordPress & WooCommerce",
+            },
+            GroupFact {
+                label: "Contact",
+                value: "info@osolo.se",
+            },
+        ],
+        focus: &[
+            "Bedrock and Sage platforms with Composer-managed releases",
+            "A 600+ site multisite network under one release model",
+            "WooCommerce and membership sites with high traffic",
+            "Full-site-editing WordPress and WPML for bilingual sites",
+        ],
+        related: &[
+            Link {
+                label: "Enterprise WordPress platforms",
+                href: "/work/enterprise-wordpress",
+            },
+            Link {
+                label: "All work",
+                href: "/work",
+            },
+        ],
+        links: &[
+            Link {
+                label: "osolo.se",
+                href: "https://osolo.se",
+            },
+            Link {
+                label: "Contact",
+                href: "https://osolo.se/kontakt/",
+            },
+        ],
     },
 ];
 
@@ -959,36 +1081,304 @@ pub const PROJECTS: &[Project] = &[
 
 pub const STACK_SECTION: SectionCopy = SectionCopy {
     id: "stack",
-    title: "What I actually use",
-    intro: "The tools I reach for by default. Not a complete inventory, and not a ranking.",
+    title: "Tools and languages",
+    intro: "The parts of the stack I reach for most, grouped by where they belong. Not a complete inventory, and not a ranking.",
 };
 
 pub const STACK_GROUPS: &[StackGroup] = &[
     StackGroup {
-        label: "Daily",
-        items: &["Rust", "Dioxus", "DevWP", "Docker", "Linux (EndeavourOS)"],
+        label: "Languages",
+        description: "Rust is the default. TypeScript, PHP, Go, and C/C++ follow the project, and SQL and Bash show up wherever they are the right tool.",
+        items: &["Rust", "TypeScript", "PHP", "Go", "C/C++", "SQL", "Bash"],
     },
     StackGroup {
-        label: "Web",
+        label: "Daily",
+        description: "Most days start in a terminal: Rust and Dioxus for new tools, DevWP and Docker for local WordPress, Bun for TypeScript scripts, and EndeavourOS underneath.",
         items: &[
+            "Rust",
+            "Dioxus",
+            "DevWP",
+            "Docker",
+            "Bun",
+            "Linux (EndeavourOS)",
+        ],
+    },
+    StackGroup {
+        label: "Web & product",
+        description: "React and TypeScript carry the product UI: Vite and React Router for the app, Next.js for server-rendered pages, Electron for desktop, React Native for mobile, and Tailwind and Radix for the interface.",
+        items: &[
+            "React",
+            "React Router",
+            "Vite",
+            "Next.js",
             "Zola",
             "Tailwind CSS",
+            "Radix UI",
+            "Supabase",
+            "Electron",
+            "React Native",
+        ],
+    },
+    StackGroup {
+        label: "WordPress",
+        description: "Client sites run on Bedrock with Sage and Acorn, Blade templates, ACF blocks, WooCommerce, and WPML. FrankenPHP and Caddy serve them locally.",
+        items: &[
             "WordPress",
-            "Roots Sage",
-            "FrankenPHP",
+            "Roots Bedrock",
+            "Sage",
+            "Acorn",
+            "Blade",
+            "ACF",
+            "WooCommerce",
+            "WPML",
         ],
     },
     StackGroup {
         label: "Data",
-        items: &["SQLite", "Cloudflare D1", "MariaDB", "Redis"],
+        description: "PostgreSQL and Supabase for product data, SQLite for local tools, MySQL and MariaDB for WordPress and Go services, D1 at the edge, and Redis when a cache is needed.",
+        items: &[
+            "PostgreSQL",
+            "Supabase",
+            "SQLite",
+            "MySQL",
+            "MariaDB",
+            "Cloudflare D1",
+            "Redis",
+        ],
     },
     StackGroup {
-        label: "Runtime",
-        items: &["Axum", "Cloudflare Workers", "TypeScript"],
+        label: "Runtime & infrastructure",
+        description: "Axum for long-running Rust services, Cloudflare Workers and Pages for edge work, Bun and Node for scripts and servers, and Docker with Caddy for deployments.",
+        items: &[
+            "Axum",
+            "Cloudflare Workers",
+            "Cloudflare Pages",
+            "Bun",
+            "Node.js",
+            "Docker",
+            "Caddy",
+            "FrankenPHP",
+        ],
     },
     StackGroup {
-        label: "Hardware",
-        items: &["Embassy", "probe-rs"],
+        label: "Embedded & networking",
+        description: "Embassy and Ariel OS for Rust firmware, probe-rs for flashing and debugging, ESP-IDF and Zephyr for C projects, and OpenWrt for router builds.",
+        items: &[
+            "Embassy",
+            "Ariel OS",
+            "probe-rs",
+            "ESP-IDF",
+            "Zephyr",
+            "nRF Connect SDK",
+            "OpenWrt",
+        ],
+    },
+    StackGroup {
+        label: "Tooling",
+        description: "Cargo, clippy, and rust-analyzer for Rust, Composer and WP-CLI for WordPress, Biome and Playwright for TypeScript, and Git for everything.",
+        items: &[
+            "Cargo",
+            "clippy",
+            "rust-analyzer",
+            "Composer",
+            "WP-CLI",
+            "Biome",
+            "Playwright",
+            "Git",
+        ],
+    },
+];
+
+pub const TECHNOLOGIES: &[Technology] = &[
+    Technology {
+        slug: "rust",
+        name: "Rust",
+        monogram: "R",
+        eyebrow: "Language",
+        tagline: "The language I reach for when a tool has to last.",
+        intro: "I use Rust for native tools, services, WebAssembly, and embedded firmware. It is the default when the result has to ship as a single binary and keep working without a runtime to maintain.",
+        facts: &[
+            GroupFact {
+                label: "Role",
+                value: "Primary language",
+            },
+            GroupFact {
+                label: "Used in",
+                value: "DevWP, Gasjakten, Växtquizet, Elbil, Lumitide",
+            },
+            GroupFact {
+                label: "Runs on",
+                value: "Linux, Cloudflare Workers, nRF54L15",
+            },
+            GroupFact {
+                label: "Tooling",
+                value: "cargo, clippy, rust-analyzer",
+            },
+        ],
+        sections: &[
+            TechnologySection {
+                title: "Why I use it",
+                body: "Rust covers the whole path from a command-line tool to an HTTP service to firmware. Ownership removes a class of runtime bugs, exhaustive errors make failure paths explicit, and releases are static binaries with nothing to install.",
+                points: &[
+                    "No garbage collector and no runtime: one binary per tool",
+                    "Ownership and exhaustive errors make concurrency and failure paths explicit",
+                    "Cargo, clippy, and rust-analyzer keep the feedback loop short",
+                    "One language from CLI and web services to embedded firmware",
+                ],
+            },
+            TechnologySection {
+                title: "How I use it",
+                body: "DevWP is a single Rust binary with a Dioxus UI. Gasjakten runs the same scraper core in a Cloudflare Worker and an Axum server. Växtquizet and Maxade Prints are Dioxus fullstack apps with SQLite, and Elbil is Ariel OS firmware on an nRF54L15.",
+                points: &[
+                    "DevWP: Docker Engine API, a Dioxus UI, and one binary for desktop",
+                    "Gasjakten: shared provider scrapers in a Cloudflare Worker and an Axum server",
+                    "Växtquizet and Maxade Prints: Dioxus fullstack, SQLite, and Axum",
+                    "Elbil: async Rust on Ariel OS with Embassy and probe-rs",
+                ],
+            },
+            TechnologySection {
+                title: "Why others use it",
+                body: "Rust has moved from systems programming into browsers, cloud infrastructure, developer tools, and embedded devices. It is chosen where correctness, memory use, and predictable latency matter, and the ecosystem now covers web services, WebAssembly, and firmware.",
+                points: &[
+                    "Operating systems, browsers, and infrastructure components",
+                    "Cloud services and serverless runtimes, including Cloudflare Workers",
+                    "Developer tools such as rust-analyzer and ripgrep",
+                    "Embedded firmware through Embassy and similar crates",
+                ],
+            },
+            TechnologySection {
+                title: "Where it fits less well",
+                body: "Rust is not the shortest path for a small script or a CMS-backed site. Compile times and a strict type system have a cost, and a team that mostly edits content may move faster in PHP or TypeScript. I still choose Rust when the tool will be maintained.",
+                points: &[],
+            },
+        ],
+        related: &[
+            Link {
+                label: "DevWP",
+                href: "/work/devwp",
+            },
+            Link {
+                label: "Gasjakten",
+                href: "/work/gasjakten",
+            },
+            Link {
+                label: "Växtquizet",
+                href: "/work/vaxtquizet",
+            },
+            Link {
+                label: "Elbil",
+                href: "/work/embedded-rust",
+            },
+        ],
+        links: &[
+            Link {
+                label: "rust-lang.org",
+                href: "https://www.rust-lang.org",
+            },
+            Link {
+                label: "The Rust Programming Language",
+                href: "https://doc.rust-lang.org/book/",
+            },
+            Link {
+                label: "Rust by Example",
+                href: "https://doc.rust-lang.org/rust-by-example/",
+            },
+        ],
+    },
+    Technology {
+        slug: "wordpress",
+        name: "WordPress",
+        monogram: "W",
+        eyebrow: "Platform",
+        tagline: "The platform behind most of my client work.",
+        intro: "I build on WordPress when a site has to be handed to an editorial team, run for years, and survive real traffic without a custom admin. It is the default for content-heavy client work.",
+        facts: &[
+            GroupFact {
+                label: "Role",
+                value: "Client platform",
+            },
+            GroupFact {
+                label: "Used in",
+                value: "Fågelskyddsgruppen, Sveriges Tamfågelförening, Ninjatay, Enterprise WordPress",
+            },
+            GroupFact {
+                label: "Stack",
+                value: "Bedrock, Sage, ACF, WooCommerce, WPML",
+            },
+            GroupFact {
+                label: "Runtime",
+                value: "PHP, MySQL or MariaDB",
+            },
+        ],
+        sections: &[
+            TechnologySection {
+                title: "Why I use it",
+                body: "WordPress gives editors a familiar interface, a mature plugin ecosystem, and a server-side runtime that is easy to host. That matters for associations and businesses that publish continuously and do not want a bespoke CMS.",
+                points: &[
+                    "Editors can publish without a developer",
+                    "Mature hosting, caching, and plugin ecosystem",
+                    "ACF and custom post types keep structured content in the admin",
+                    "WooCommerce and membership plugins cover common business needs",
+                ],
+            },
+            TechnologySection {
+                title: "How I use it",
+                body: "I build with Roots Bedrock, Sage, and Acorn where the project allows it: Composer-managed dependencies, Blade templates, and ACF blocks. A 600+ site network shares must-use plugins and one release path. WPML keeps bilingual sites in step, and WooCommerce and membership flows cover commerce.",
+                points: &[
+                    "Roots Bedrock, Sage, and Acorn with Composer and Blade",
+                    "ACF blocks and custom post types for editor-managed pages",
+                    "A 600+ site multisite network under one release model",
+                    "WPML for Swedish and English, plus WooCommerce and membership flows",
+                ],
+            },
+            TechnologySection {
+                title: "Why others use it",
+                body: "WordPress runs a large share of the public web because it is open source, well documented, and supported by hosts and agencies everywhere. The plugin ecosystem covers commerce, membership, SEO, and multilingual publishing, and the REST API makes it usable as a backend for another front end.",
+                points: &[
+                    "Open source with a large agency and host ecosystem",
+                    "Themes, plugins, and block patterns for common needs",
+                    "REST API and headless setups when another front end is needed",
+                    "A large pool of editors and developers who already know it",
+                ],
+            },
+            TechnologySection {
+                title: "Where it fits less well",
+                body: "WordPress is a poor fit when the product needs a custom data model, tight real-time behaviour, or performance guarantees that the plugin stack cannot provide. For a SaaS product I would choose a typed application stack; for a content site with editors, WordPress is usually the cheaper and more durable choice.",
+                points: &[],
+            },
+        ],
+        related: &[
+            Link {
+                label: "Enterprise WordPress Platforms",
+                href: "/work/enterprise-wordpress",
+            },
+            Link {
+                label: "Fågelskyddsgruppen",
+                href: "/work/fagelskyddsgruppen",
+            },
+            Link {
+                label: "Sveriges Tamfågelförening",
+                href: "/work/sveriges-tamfagelforening",
+            },
+            Link {
+                label: "Ninjatay",
+                href: "/work/ninjatay",
+            },
+        ],
+        links: &[
+            Link {
+                label: "wordpress.org",
+                href: "https://wordpress.org",
+            },
+            Link {
+                label: "Developer resources",
+                href: "https://developer.wordpress.org",
+            },
+            Link {
+                label: "Roots",
+                href: "https://roots.io",
+            },
+        ],
     },
 ];
 
@@ -1083,6 +1473,10 @@ pub const UI: UiCopy = UiCopy {
     team: "Team",
     result: "Result",
     related_notes: "Related notes",
+    focus_areas: "Focus areas",
+    read_more: "Read more",
+    deep_dives: "Deep dives",
+    deep_dives_intro: "Two platforms carry most of the work: Rust for tools and services, WordPress for client sites.",
     project_at_a_glance: "At a glance",
     screenshots_heading: "Responsive screenshots",
     screenshots_intro: "The same page at desktop, tablet, and mobile widths.",
@@ -1138,6 +1532,8 @@ pub struct Locale {
     pub notes_section: &'static SectionCopy,
     pub groups_section: &'static SectionCopy,
     pub groups: &'static [Group],
+    pub toolbox_section: &'static SectionCopy,
+    pub technologies: &'static [Technology],
     pub projects_section: &'static SectionCopy,
     pub projects: &'static [Project],
     pub devwp_project: &'static Project,
@@ -1163,6 +1559,8 @@ pub const EN: Locale = Locale {
     notes_section: &NOTES_SECTION,
     groups_section: &GROUPS_SECTION,
     groups: GROUPS,
+    toolbox_section: &TOOLBOX_SECTION,
+    technologies: TECHNOLOGIES,
     projects_section: &PROJECTS_SECTION,
     projects: PROJECTS,
     devwp_project: &DEVWP_PROJECT,

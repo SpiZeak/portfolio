@@ -22,7 +22,7 @@ pub fn Navbar(
     let current_path = match use_route::<Route>() {
         Route::WorkIndex {} | Route::ProjectPage { .. } | Route::DevWpPage {} => "/work",
         Route::VenturesPage {} => "/ventures",
-        Route::NotesIndex {} | Route::NotePage { .. } => "/notes",
+        Route::ToolboxPage {} | Route::NotePage { .. } | Route::TechnologyPage { .. } => "/notes",
         Route::AboutPage {} => "/about",
         Route::ContactPage {} => "/contact",
         _ => "",

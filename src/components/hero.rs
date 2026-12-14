@@ -70,7 +70,7 @@ pub fn Hero() -> Element {
                                     height: 320,
                                     fetchpriority: "high",
                                     decoding: "async",
-                                    class: "aspect-square w-full border border-hairline object-cover grayscale-[40%] transition-[filter] duration-500 hover:grayscale-0",
+                                    class: "aspect-square w-full border border-hairline object-cover",
                                 }
                                 figcaption { class: "mt-4 flex items-baseline justify-between gap-4 border-t border-hairline pt-3",
                                     span { class: "text-sm text-ink", "{site.name}" }

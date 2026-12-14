@@ -24,14 +24,14 @@
   </url>
   <url>
     <loc>https://trewhitt.se/ventures</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="sv-SE" href="https://trewhitt.se/ventures"/>
     <xhtml:link rel="alternate" hreflang="en-AU" href="https://trewhitt.au/ventures"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://trewhitt.au/ventures"/>
   </url>
   <url>
     <loc>https://trewhitt.se/notes</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="sv-SE" href="https://trewhitt.se/notes"/>
     <xhtml:link rel="alternate" hreflang="en-AU" href="https://trewhitt.au/notes"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://trewhitt.au/notes"/>
@@ -182,5 +182,19 @@
     <xhtml:link rel="alternate" hreflang="sv-SE" href="https://trewhitt.se/notes/elezta-three-surfaces"/>
     <xhtml:link rel="alternate" hreflang="en-AU" href="https://trewhitt.au/notes/elezta-three-surfaces"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://trewhitt.au/notes/elezta-three-surfaces"/>
+  </url>
+  <url>
+    <loc>https://trewhitt.se/stack/rust</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://trewhitt.se/stack/rust"/>
+    <xhtml:link rel="alternate" hreflang="sv-SE" href="https://trewhitt.au/stack/rust"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trewhitt.au/stack/rust"/>
+  </url>
+  <url>
+    <loc>https://trewhitt.se/stack/wordpress</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://trewhitt.se/stack/wordpress"/>
+    <xhtml:link rel="alternate" hreflang="sv-SE" href="https://trewhitt.au/stack/wordpress"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trewhitt.au/stack/wordpress"/>
   </url>
 </urlset>
