@@ -578,7 +578,7 @@ pub const TOOLBOX_SECTION: SectionCopy = SectionCopy {
     id: "toolbox",
     title: "Toolbox",
     intro:
-        "The tools and languages I use, what I use them for, and the notes behind the decisions.",
+        "The tools and languages I reach for most, grouped by where they belong, plus the deep dives and notes behind the decisions.",
 };
 
 pub const GROUPS_SECTION: SectionCopy = SectionCopy {
@@ -1101,7 +1101,7 @@ pub const PROJECTS: &[Project] = &[
 pub const STACK_SECTION: SectionCopy = SectionCopy {
     id: "stack",
     title: "Tools and languages",
-    intro: "The parts of the stack I reach for most, grouped by where they belong. Not a complete inventory, and not a ranking.",
+    intro: "Not a complete inventory, and not a ranking.",
 };
 
 pub const STACK_GROUPS: &[StackGroup] = &[

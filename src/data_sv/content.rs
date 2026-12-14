@@ -219,7 +219,7 @@ pub const TOOLBOX_SECTION: SectionCopy = SectionCopy {
     id: "toolbox",
     title: "Verktygslådan",
     intro:
-        "Verktygen och språken jag använder, vad jag använder dem till och texterna bakom besluten.",
+        "Verktygen och språken jag använder mest, grupperade efter var de hör hemma, plus fördjupningarna och texterna bakom besluten.",
 };
 
 pub const GROUPS_SECTION: SectionCopy = SectionCopy {
@@ -336,7 +336,7 @@ pub const GROUPS: &[Group] = &[
 pub const STACK_SECTION: SectionCopy = SectionCopy {
     id: "stack",
     title: "Verktyg och språk",
-    intro: "Delarna av stacken jag använder mest, grupperade efter var de hör hemma. Ingen fullständig inventering och ingen rangordning.",
+    intro: "Ingen fullständig inventering och ingen rangordning.",
 };
 
 pub const STACK_GROUPS: &[StackGroup] = &[

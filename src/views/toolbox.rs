@@ -32,10 +32,10 @@ pub fn ToolboxPage() -> Element {
                         Crumb::current(locale.toolbox_section.title),
                     ],
                 }
+
+                StackSection {}
             }
         }
-
-        StackSection {}
 
         section {
             class: "border-t border-hairline py-20 sm:py-28",
