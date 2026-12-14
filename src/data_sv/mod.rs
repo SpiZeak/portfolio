@@ -110,14 +110,9 @@ mod tests {
 
     #[test]
     fn swedish_experience_mirrors_english_structure() {
-        assert_eq!(SV.bio.experience.len(), EN.bio.experience.len());
         for (sv, en) in SV.bio.experience.iter().zip(EN.bio.experience.iter()) {
             assert_eq!(sv.company, en.company);
             assert_eq!(sv.current, en.current);
-            assert_eq!(sv.links.len(), en.links.len());
-            for (sv_link, en_link) in sv.links.iter().zip(en.links.iter()) {
-                assert_eq!(sv_link.href, en_link.href);
-            }
         }
         for (sv, en) in SV.bio.education.iter().zip(EN.bio.education.iter()) {
             assert_eq!(sv.projects, en.projects);

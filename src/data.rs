@@ -260,7 +260,6 @@ pub struct Experience {
     pub company: &'static str,
     pub location: &'static str,
     pub summary: &'static str,
-    pub links: &'static [Link],
     pub current: bool,
 }
 
@@ -1464,7 +1463,6 @@ pub const BIO: Bio = Bio {
             company: "Elezta",
             location: "",
             summary: "Responsible for the app, admin panel, and public site.",
-            links: &[],
             current: true,
         },
         Experience {
@@ -1473,7 +1471,6 @@ pub const BIO: Bio = Bio {
             company: "Osolo Consultant Group AB",
             location: "Stockholm",
             summary: "Client web applications and interfaces across WordPress, WooCommerce, multisite, React, Node, and PWAs, with agile cross-functional delivery.",
-            links: &[],
             current: true,
         },
         Experience {
@@ -1482,7 +1479,6 @@ pub const BIO: Bio = Bio {
             company: "Lightweb AB",
             location: "Stockholm",
             summary: "Custom WordPress themes and plugins, performance work, support, and an internal project during the LIA placement.",
-            links: &[],
             current: false,
         },
         Experience {
@@ -1491,16 +1487,6 @@ pub const BIO: Bio = Bio {
             company: "Robotkodarn / Vinnovera",
             location: "",
             summary: "Robotkodarn: a React, Redux, and Node platform that introduced programming through Arduino robots in Swedish schools, built with a KYH team. Arduino code was compiled in the browser and sent to the robot over USB through a Chrome app.",
-            links: &[
-                Link {
-                    label: "Case study",
-                    href: "https://www.hiddenvillage.se/work/robotkodarn",
-                },
-                Link {
-                    label: "Workshop example",
-                    href: "https://www.kosmosklubben.se/2018/03/25/kom-och-prova-pa-problemlosning-med-robotar/",
-                },
-            ],
             current: false,
         },
     ],
