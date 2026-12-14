@@ -68,8 +68,6 @@ pub fn Hero() -> Element {
                                     alt: site.name,
                                     width: 320,
                                     height: 320,
-                                    fetchpriority: "high",
-                                    decoding: "async",
                                     class: "aspect-square w-full border border-hairline object-cover",
                                 }
                                 figcaption { class: "mt-4 flex items-baseline justify-between gap-4 border-t border-hairline pt-3",

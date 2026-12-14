@@ -94,8 +94,7 @@ JavaScript runs. Swedish raw HTML has `lang="sv-SE"`.
 ## 7. Images
 
 - Generated `spizeak-avatar-320.avif` and `spizeak-avatar-640.avif`.
-- The hero avatar now has `srcset`, `sizes="320px"`, `fetchpriority="high"`,
-  and `decoding="async"`.
+- The hero avatar now has `srcset` and `sizes="320px"`.
 - Project thumbnails now use the existing mobile, tablet, and desktop
   screenshots as a `srcset`.
 - The Docker build re-encodes bundled WebP at quality 82 with `cwebp` before
