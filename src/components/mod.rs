@@ -3,6 +3,8 @@
 mod icons;
 pub use icons::{Icon, IconName};
 
+mod tech_icons;
+
 mod primitives;
 pub use primitives::{ActionLink, ActionVariant, PageHeader, SectionHeader};
 

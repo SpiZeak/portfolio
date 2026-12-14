@@ -282,8 +282,8 @@ pub const GROUPS: &[Group] = &[
     Group {
         name: "Osolo",
         role: "Fullstack-webbutvecklare & konsult",
-        summary: "Fullstackkonsult inom WordPress med höga besöksvolymer, WooCommerce, medlemsplattformar och stora multisite-nätverk.",
-        description: "Allt konsult- och kontraktsarbete går via Osolo, en webbyrå i Stockholm och Örebro. Jag arbetar som fullstack-webbutvecklare med WordPress, WooCommerce, medlemsplattformar och stora multisite-nätverk, oftast på sajter med höga besöksvolymer och redaktionella team som publicerar varje dag.",
+        summary: "Fullstackkonsult inom WordPress med höga besöksvolymer, WooCommerce, medlemsplattformar och native appar för iOS och Android.",
+        description: "Allt konsult- och kontraktsarbete går via Osolo, en webbyrå i Stockholm och Örebro. Jag arbetar som fullstack-webbutvecklare med WordPress, WooCommerce, medlemsplattformar, stora multisite-nätverk och native appar för iOS och Android, oftast på sajter med höga besöksvolymer och redaktionella team som publicerar varje dag. Mobilarbetet omfattar flera medlemsvarumärken som delar en React Native-kodbas.",
         facts: &[
             GroupFact {
                 label: "Roll",
@@ -295,7 +295,7 @@ pub const GROUPS: &[Group] = &[
             },
             GroupFact {
                 label: "Fokus",
-                value: "WordPress och WooCommerce",
+                value: "WordPress, WooCommerce och React Native",
             },
             GroupFact {
                 label: "Kontakt",
@@ -306,6 +306,8 @@ pub const GROUPS: &[Group] = &[
             "Bedrock- och Sage-plattformar med Composer-hanterade utgåvor",
             "Ett multisite-nätverk med över 600 sajter under en release-modell",
             "WooCommerce och medlemssajter med höga besöksvolymer",
+            "React Native-appar för iOS och Android från en delad kodbas",
+            "Pushnotiser, kraschrapportering och butiksutgåvor för flera medlemsvarumärken",
             "Full site editing och WPML för tvåspråkiga sajter",
         ],
         related: &[
@@ -357,7 +359,7 @@ pub const STACK_GROUPS: &[StackGroup] = &[
     },
     StackGroup {
         label: "Webb & produkt",
-        description: "React och TypeScript bär produktgränssnitten: Vite och React Router för appen, Next.js för serverrenderade sidor, Electron för skrivbordet, React Native för mobil, PWA för installerbar webb och Tailwind och Radix för gränssnittet.",
+        description: "React och TypeScript bär produktgränssnitten: Vite och React Router för appen, Next.js för serverrenderade sidor, Electron för skrivbordet, PWA för installerbar webb och Tailwind och Radix för gränssnittet.",
         items: &[
             "React",
             "React Router",
@@ -368,22 +370,34 @@ pub const STACK_GROUPS: &[StackGroup] = &[
             "Radix UI",
             "Supabase",
             "Electron",
-            "React Native",
             "PWA",
         ],
     },
     StackGroup {
-        label: "WordPress",
-        description: "Kundsajterna kör Bedrock med Sage och Acorn, Blade-mallar, ACF-block, WooCommerce och WPML. Lokalt serveras de av FrankenPHP och Caddy.",
+        label: "Mobil",
+        description: "React Native bär de delade iOS- och Android-apparna för flera medlemsvarumärken. Redux håller apptillståndet, Firebase sköter meddelanden, Sentry och Intercom täcker kraschar och support, och Xcode Cloud skeppar byggena.",
+        items: &[
+            "React Native",
+            "Redux",
+            "Firebase",
+            "Sentry",
+            "Intercom",
+            "Xcode Cloud",
+            "iOS",
+            "Android",
+        ],
+    },
+    StackGroup {
+        label: "WordPress & PHP",
+        description: "Kundsajterna kör WordPress med Bedrock, Sage, Acorn och Blade-mallar, samt WooCommerce för butiker. Laravel täcker PHP-applikationer utanför WordPress, och FrankenPHP och Caddy serverar båda lokalt.",
         items: &[
             "WordPress",
+            "WooCommerce",
+            "Laravel",
             "Roots Bedrock",
             "Sage",
             "Acorn",
             "Blade",
-            "ACF",
-            "WooCommerce",
-            "WPML",
         ],
     },
     StackGroup {
@@ -663,7 +677,7 @@ pub const BIO: Bio = Bio {
     intro: "Jag bygger webbplattformar och native verktyg, mest i Rust, TypeScript, React och WordPress. Jag var med och grundade Elezta 2026 och leder tekniken där, och jag arbetar som fullstack-webbutvecklare på Osolo.",
     paragraphs: &[
         "Jag heter Max Trewhitt. Jag var med och grundade Elezta 2026 och leder tekniken där, där vi bygger en plattform för svenska elentreprenörer: offerter, arbetsorder, tidrapportering, fakturering, egenkontroll och CAD. Jag arbetar över appen, adminpanelen och den publika sajten.",
-        "Jag är anställd på Osolo, en webbyrå i Stockholm och Örebro, där jag arbetar som fullstack-webbutvecklare med WordPress, WooCommerce, medlemsplattformar, multisite-nätverk och React/Node-applikationer. Jag arbetar i agila tvärfunktionella team och bryr mig om snabba, underhållbara gränssnitt.",
+        "Jag är anställd på Osolo, en webbyrå i Stockholm och Örebro, där jag arbetar som fullstack-webbutvecklare med WordPress, WooCommerce, medlemsplattformar, multisite-nätverk och React/Node-applikationer. Jag underhåller också native appar för iOS och Android i React Native för flera medlemsvarumärken, byggda från en delad kodbas. Jag arbetar i agila tvärfunktionella team och bryr mig om snabba, underhållbara gränssnitt.",
         "Jag bygger också egna verktyg. DevWP är det viktigaste: en lokal WordPress-hanterare skriven i Rust, med ett Dioxus-gränssnitt, Docker-tjänster och en enda binär som ersätter en hög med skalskript. Jag underhåller också zola-tailwind, Zola- och Tailwind-mallen bakom Zola-sajterna här.",
         "Jag föredrar små system med tydliga gränser. Det mesta av min stack är Rust, TypeScript, Docker, SQLite och Linux. Jag bryr mig om verktyg som håller sig ur vägen, sajter som laddar snabbt och infrastruktur som går att förstå för den som tar över den.",
         "Sajten är tvåspråkig: engelska på trewhitt.au och svenska på trewhitt.se. Anteckningarna är korta texter om beslut jag har behövt förklara mer än en gång.",
@@ -704,7 +718,7 @@ pub const BIO: Bio = Bio {
             role: "Webbutvecklare",
             company: "Osolo Consultant Group AB",
             location: "Stockholm",
-            summary: "Webbapplikationer och gränssnitt för kunder inom WordPress, WooCommerce, medlemsplattformar, multisite-nätverk, React, Node och PWA, levererade i agila tvärfunktionella team.",
+            summary: "Webbapplikationer och gränssnitt för kunder inom WordPress, WooCommerce, medlemsplattformar, multisite-nätverk, React, Node, PWA och React Native-appar för iOS och Android, levererade i agila tvärfunktionella team.",
             current: true,
         },
         Experience {
