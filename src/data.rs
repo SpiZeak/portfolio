@@ -1462,7 +1462,7 @@ pub const BIO: Bio = Bio {
             role: "Co-founder & CTO",
             company: "Elezta",
             location: "",
-            summary: "Responsible for the app, admin panel, and public site.",
+            summary: "Co-founder and CTO of an operations platform for Swedish electrical contractors, covering quoting, work orders, time reporting, invoicing, self-inspection, and CAD. I work across the app, admin panel, and public site.",
             current: true,
         },
         Experience {
@@ -1470,7 +1470,7 @@ pub const BIO: Bio = Bio {
             role: "Web developer",
             company: "Osolo Consultant Group AB",
             location: "Stockholm",
-            summary: "Client web applications and interfaces across WordPress, WooCommerce, multisite, React, Node, and PWAs, with agile cross-functional delivery.",
+            summary: "Client web applications and interfaces across WordPress, WooCommerce, membership platforms, multisite networks, React, Node, and PWAs, delivered in agile cross-functional teams.",
             current: true,
         },
         Experience {

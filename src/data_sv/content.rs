@@ -696,7 +696,7 @@ pub const BIO: Bio = Bio {
             role: "Medgrundare och teknisk chef",
             company: "Elezta",
             location: "",
-            summary: "Ansvar för appen, adminpanelen och den publika sajten.",
+            summary: "Medgrundare och teknisk chef för en plattform för svenska elentreprenörer, med offerter, arbetsorder, tidrapportering, fakturering, egenkontroll och CAD. Jag arbetar över appen, adminpanelen och den publika sajten.",
             current: true,
         },
         Experience {
@@ -704,7 +704,7 @@ pub const BIO: Bio = Bio {
             role: "Webbutvecklare",
             company: "Osolo Consultant Group AB",
             location: "Stockholm",
-            summary: "Webbapplikationer och gränssnitt för kunder inom WordPress, WooCommerce, multisite, React, Node och PWA, med agilt arbete i tvärfunktionella team.",
+            summary: "Webbapplikationer och gränssnitt för kunder inom WordPress, WooCommerce, medlemsplattformar, multisite-nätverk, React, Node och PWA, levererade i agila tvärfunktionella team.",
             current: true,
         },
         Experience {
