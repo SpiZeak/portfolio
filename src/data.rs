@@ -355,7 +355,7 @@ pub const SITE: Site = Site {
     name: "Max Trewhitt",
     handle: "@SpiZeak",
     role: "Co-Founder & CTO",
-    headline: "I build the platform Swedish electricians run their business on.",
+    headline: "I build software Swedish electricians depend on.",
     subheadline: "I'm Max Trewhitt. I lead engineering at Elezta and work as a full-stack web developer at Osolo. Most of my time goes into web platforms, native tooling, and the infrastructure underneath both.",
     motto: "An idiot admires complexity, a genius admires simplicity.",
     motto_author: "Terry A. Davis",
