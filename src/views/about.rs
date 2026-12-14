@@ -11,6 +11,8 @@ use crate::components::{
 use crate::data::Locale;
 
 const AVATAR: Asset = asset!("/assets/images/spizeak-avatar.avif");
+const AVATAR_640: Asset = asset!("/assets/images/spizeak-avatar-640.avif");
+const AVATAR_320: Asset = asset!("/assets/images/spizeak-avatar-320.avif");
 
 /// Full biography page, linked from the primary navigation.
 #[component]
@@ -20,6 +22,7 @@ pub fn AboutPage() -> Element {
     let ui = locale.ui;
     let bio = locale.bio;
     let consulting = locale.consulting;
+    let avatar_srcset = format!("{AVATAR_320} 320w, {AVATAR_640} 640w, {AVATAR} 1280w");
 
     rsx! {
         PageMeta {
@@ -42,50 +45,51 @@ pub fn AboutPage() -> Element {
                     ],
                 }
 
-                div { class: "mt-10 grid gap-12 lg:grid-cols-[0.36fr_0.64fr] lg:grid-rows-[auto_1fr] lg:gap-x-16 lg:gap-y-10",
-                    header { class: "lg:col-start-1 lg:row-start-1",
-                        p { class: "text-sm text-muted", "{bio.eyebrow}" }
+                header { class: "mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start lg:gap-16",
+                    div {
+                        p { class: "text-sm text-muted", "{site.role}" }
                         h1 {
                             id: "about-title",
-                            class: "mt-4 font-display text-5xl font-normal leading-[1.02] tracking-tight text-balance text-ink sm:text-6xl",
+                            class: "mt-4 max-w-3xl font-display text-5xl font-normal leading-[1.02] tracking-tight text-balance text-ink sm:text-6xl lg:text-7xl",
                             "{site.name}"
                         }
-                        p { class: "mt-4 text-sm text-dim", "{site.role}" }
-                        p { class: "mt-6 text-base leading-relaxed text-muted", "{bio.intro}" }
+                        p { class: "mt-6 max-w-xl text-lg leading-relaxed text-muted sm:text-xl", "{bio.intro}" }
                     }
 
-                    div { class: "lg:col-start-2 lg:row-span-2 lg:row-start-1",
-                        div { class: "space-y-6",
-                            for paragraph in bio.paragraphs {
-                                p { class: "text-base leading-relaxed text-muted", "{paragraph}" }
-                            }
+                    figure { class: "max-w-[20rem] lg:justify-self-end",
+                        img {
+                            src: AVATAR,
+                            srcset: "{avatar_srcset}",
+                            sizes: "320px",
+                            alt: site.name,
+                            width: 320,
+                            height: 320,
+                            class: "aspect-square w-full border border-hairline object-cover",
+                        }
+                        figcaption { class: "mt-4 flex items-baseline justify-between gap-4 border-t border-hairline pt-3",
+                            span { class: "text-sm text-ink", "{site.name}" }
+                            span { class: "text-xs text-dim", "{site.handle}" }
                         }
                     }
+                }
 
-                    div { class: "lg:col-start-1 lg:row-start-2",
-                        figure { class: "max-w-[20rem]",
-                            img {
-                                src: AVATAR,
-                                alt: site.name,
-                                width: 320,
-                                height: 320,
-                                class: "aspect-square w-full border border-hairline object-cover",
-                            }
-                            figcaption { class: "mt-4 flex items-baseline justify-between gap-4 border-t border-hairline pt-3",
-                                span { class: "text-sm text-ink", "{site.name}" }
-                                span { class: "text-xs text-dim", "{site.handle}" }
-                            }
-                        }
-
-                        dl { class: "mt-10 border-t border-hairline",
+                div { class: "mt-14 grid gap-12 border-t border-hairline pt-10 lg:grid-cols-[0.32fr_0.68fr] lg:items-start lg:gap-x-16",
+                    aside { class: "order-2 lg:order-1 lg:sticky lg:top-28",
+                        dl {
                             for fact in bio.facts {
                                 div {
                                     key: "{fact.label}",
-                                    class: "grid gap-1 border-b border-hairline py-4 sm:grid-cols-[0.4fr_0.6fr] sm:gap-4",
-                                    dt { class: "text-sm text-dim", "{fact.label}" }
-                                    dd { class: "text-sm text-ink", "{fact.value}" }
+                                    class: "flex items-baseline justify-between gap-6 border-b border-hairline py-3.5",
+                                    dt { class: "text-xs uppercase tracking-[0.16em] text-dim", "{fact.label}" }
+                                    dd { class: "text-right text-sm text-ink", "{fact.value}" }
                                 }
                             }
+                        }
+                    }
+
+                    div { class: "order-1 max-w-[62ch] space-y-6 lg:order-2",
+                        for paragraph in bio.paragraphs {
+                            p { class: "text-base leading-relaxed text-muted", "{paragraph}" }
                         }
                     }
                 }

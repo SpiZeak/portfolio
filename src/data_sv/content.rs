@@ -671,7 +671,6 @@ pub const BIO: Bio = Bio {
     eyebrow: "Om",
     intro: "Jag bygger webbplattformar och native verktyg, mest i Rust, TypeScript, React och WordPress. Jag var med och grundade Elezta 2026 och leder tekniken där, och jag arbetar som fullstack-webbutvecklare på Osolo.",
     paragraphs: &[
-        "Jag heter Max Trewhitt. Jag var med och grundade Elezta 2026 och leder tekniken där, där vi bygger en plattform för svenska elentreprenörer: offerter, arbetsorder, tidrapportering, fakturering, egenkontroll och CAD. Jag arbetar över appen, adminpanelen och den publika sajten.",
         "Jag är anställd på Osolo, en webbyrå i Stockholm och Örebro, där jag arbetar som fullstack-webbutvecklare med WordPress, WooCommerce, medlemsplattformar, multisite-nätverk och React/Node-applikationer. Jag underhåller också native appar för iOS och Android i React Native för flera medlemsvarumärken, byggda från en delad kodbas. Jag arbetar i agila tvärfunktionella team och bryr mig om snabba, underhållbara gränssnitt.",
         "Jag bygger också egna verktyg. DevWP är det viktigaste: en lokal WordPress-hanterare skriven i Rust, med ett Dioxus-gränssnitt, Docker-tjänster och en enda binär som ersätter en hög med skalskript. Jag underhåller också zola-tailwind, Zola- och Tailwind-mallen bakom Zola-sajterna här.",
         "Jag föredrar små system med tydliga gränser. Det mesta av min stack är Rust, TypeScript, Docker, SQLite och Linux. Jag bryr mig om verktyg som håller sig ur vägen, sajter som laddar snabbt och infrastruktur som går att förstå för den som tar över den.",
