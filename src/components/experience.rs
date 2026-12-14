@@ -129,18 +129,8 @@ fn EducationRow(entry: Education) -> Element {
                     }
                     ul { class: "mt-2 flex flex-wrap gap-x-4 gap-y-1",
                         for project in entry.projects {
-                            li { key: "{project.label}",
-                                if let Some(href) = project.href {
-                                    a {
-                                        href,
-                                        target: "_blank",
-                                        rel: "noopener noreferrer",
-                                        class: "text-sm text-ink underline decoration-hairline underline-offset-4 hover:decoration-rust",
-                                        "{project.label}"
-                                    }
-                                } else {
-                                    span { class: "text-sm text-muted", "{project.label}" }
-                                }
+                            li { key: "{project}",
+                                span { class: "text-sm text-muted", "{project}" }
                             }
                         }
                     }

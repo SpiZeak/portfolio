@@ -1,9 +1,9 @@
 //! Swedish copy for page chrome and the non-project sections.
 
 use crate::data::{
-    Bio, BioFact, ConnectLink, Consulting, Education, EducationProject, Experience, ExperienceKind,
-    Group, GroupFact, Link, NavLink, Note, Product, Project, ProjectCategory, Screenshot,
-    SectionCopy, Site, StackGroup, Technology, TechnologySection, Template, UiCopy,
+    Bio, BioFact, ConnectLink, Consulting, Education, Experience, ExperienceKind, Group, GroupFact,
+    Link, NavLink, Note, Product, Project, ProjectCategory, Screenshot, SectionCopy, Site,
+    StackGroup, Technology, TechnologySection, Template, UiCopy,
 };
 
 pub const SITE: Site = Site {
@@ -729,20 +729,7 @@ pub const BIO: Bio = Bio {
             school: "KYH",
             programme: "Front End Developer",
             summary: "Front end-utbildning med kundprojekt.",
-            projects: &[
-                EducationProject {
-                    label: "Robotkodarn",
-                    href: None,
-                },
-                EducationProject {
-                    label: "Agile Board Game",
-                    href: Some("https://www.agileboardgame.com"),
-                },
-                EducationProject {
-                    label: "Den glada geten",
-                    href: Some("https://www.dengladageten.se"),
-                },
-            ],
+            projects: &["Robotkodarn", "Agile Board Game", "Den glada geten"],
         },
         Education {
             period: "2012-2015",

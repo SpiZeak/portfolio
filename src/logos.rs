@@ -17,6 +17,10 @@ const SVERIGES_TAMFAGELFORENING: Asset =
     asset!("/assets/images/logos/sveriges-tamfagelforening.webp");
 const NINJATAY: Asset = asset!("/assets/images/logos/ninjatay.jpg");
 const OSOLO: Asset = asset!("/assets/images/logos/osolo.svg");
+const LIGHTWEB: Asset = asset!("/assets/images/logos/lightweb.png");
+const VINNOVERA: Asset = asset!("/assets/images/logos/vinnovera.png");
+const KYH: Asset = asset!("/assets/images/logos/kyh.svg");
+const CYBERGYMNASIET: Asset = asset!("/assets/images/logos/cybergymnasiet.svg");
 
 /// Brand mark for a project slug. Projects without an owned mark return `None`.
 pub fn for_project(slug: &str) -> Option<Asset> {
@@ -49,6 +53,10 @@ pub fn for_company(name: &str) -> Option<Asset> {
     match name {
         "Elezta" => Some(ELEZTA),
         "Osolo" | "Osolo Consultant Group AB" => Some(OSOLO),
+        "Lightweb AB" => Some(LIGHTWEB),
+        "Vinnovera" | "Robotkodarn / Vinnovera" => Some(VINNOVERA),
+        "KYH" => Some(KYH),
+        "Cybergymnasiet" => Some(CYBERGYMNASIET),
         _ => None,
     }
 }
@@ -97,7 +105,10 @@ mod tests {
     fn companies_have_logos_and_others_fall_back() {
         assert!(for_company("Elezta").is_some());
         assert!(for_company("Osolo Consultant Group AB").is_some());
-        assert!(for_company("Lightweb AB").is_none());
-        assert!(for_company("KYH").is_none());
+        assert!(for_company("Lightweb AB").is_some());
+        assert!(for_company("Robotkodarn / Vinnovera").is_some());
+        assert!(for_company("KYH").is_some());
+        assert!(for_company("Cybergymnasiet").is_some());
+        assert!(for_company("Unknown AB").is_none());
     }
 }

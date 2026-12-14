@@ -272,18 +272,12 @@ pub struct Experience {
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
-pub struct EducationProject {
-    pub label: &'static str,
-    pub href: Option<&'static str>,
-}
-
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub struct Education {
     pub period: &'static str,
     pub school: &'static str,
     pub programme: &'static str,
     pub summary: &'static str,
-    pub projects: &'static [EducationProject],
+    pub projects: &'static [&'static str],
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -1510,20 +1504,7 @@ pub const BIO: Bio = Bio {
             school: "KYH",
             programme: "Front End Developer",
             summary: "Front end programme with client projects.",
-            projects: &[
-                EducationProject {
-                    label: "Robotkodarn",
-                    href: None,
-                },
-                EducationProject {
-                    label: "Agile Board Game",
-                    href: Some("https://www.agileboardgame.com"),
-                },
-                EducationProject {
-                    label: "Den glada geten",
-                    href: Some("https://www.dengladageten.se"),
-                },
-            ],
+            projects: &["Robotkodarn", "Agile Board Game", "Den glada geten"],
         },
         Education {
             period: "2012-2015",

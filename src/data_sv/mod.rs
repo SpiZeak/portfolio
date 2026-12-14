@@ -116,10 +116,7 @@ mod tests {
             assert_eq!(sv.current, en.current);
         }
         for (sv, en) in SV.bio.education.iter().zip(EN.bio.education.iter()) {
-            assert_eq!(sv.projects.len(), en.projects.len());
-            for (sv_project, en_project) in sv.projects.iter().zip(en.projects.iter()) {
-                assert_eq!(sv_project.href, en_project.href);
-            }
+            assert_eq!(sv.projects, en.projects);
         }
     }
 
