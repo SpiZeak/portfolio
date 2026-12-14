@@ -54,6 +54,12 @@ pub fn EleztaArchitecture() -> Element {
         ),
     };
 
+    let provider_label = if locale.lang == Lang::En {
+        "Provider calls".to_string()
+    } else {
+        "Leverantörsanrop".to_string()
+    };
+
     rsx! {
         section {
             class: "mt-14 border-t border-hairline pt-10",
@@ -93,13 +99,7 @@ pub fn EleztaArchitecture() -> Element {
                     }
                 }
 
-                Connector {
-                    label: if locale.lang == Lang::En {
-                        "Provider calls".to_string()
-                    } else {
-                        "Leverantörsanrop".to_string()
-                    },
-                }
+                Connector { label: provider_label }
 
                 div { class: "grid gap-3 sm:grid-cols-3",
                     for (title, detail) in integrations {
