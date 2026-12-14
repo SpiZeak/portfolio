@@ -14,7 +14,7 @@ pub fn GroupsList() -> Element {
     let ui = locale.ui;
 
     rsx! {
-        div { class: "border-y border-hairline",
+        div { class: "border-t border-hairline",
             for group in locale.groups {
                 article {
                     key: "{group.name}",
@@ -40,11 +40,11 @@ pub fn GroupsList() -> Element {
                                 p { class: "mt-1 text-sm text-muted", "{group.role}" }
                             }
                         }
-                        dl { class: "mt-8 border-t border-hairline",
+                        dl { class: "mt-8 space-y-3",
                             for fact in group.facts {
                                 div {
                                     key: "{fact.label}",
-                                    class: "grid grid-cols-[0.42fr_0.58fr] gap-4 border-b border-hairline py-3",
+                                    class: "grid grid-cols-[0.42fr_0.58fr] gap-4",
                                     dt { class: "text-xs text-dim", "{fact.label}" }
                                     dd { class: "text-sm text-ink", "{fact.value}" }
                                 }
@@ -96,7 +96,7 @@ pub fn GroupsList() -> Element {
                         }
 
                         if !group.links.is_empty() {
-                            div { class: "mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-hairline pt-5",
+                            div { class: "mt-8 flex flex-wrap items-center gap-x-5 gap-y-2",
                                 for link in group.links {
                                     a {
                                         key: "{link.href}",

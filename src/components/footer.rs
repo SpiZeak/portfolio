@@ -34,7 +34,7 @@ pub fn Footer() -> Element {
                     }
                 }
 
-                div { class: "mt-10 flex flex-col gap-3 border-t border-hairline pt-8 sm:flex-row sm:items-center sm:justify-between",
+                div { class: "mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between",
                     p { class: "text-sm text-muted", "{site.footer_note}" }
                     div { class: "flex flex-wrap items-center gap-x-5 gap-y-2",
                         a {
@@ -59,7 +59,7 @@ pub fn Footer() -> Element {
             }
 
             div { class: "mx-auto max-w-[1200px] px-6 pb-16 sm:px-8 sm:pb-20 lg:px-12",
-                blockquote { class: "max-w-2xl border-t border-hairline pt-8",
+                blockquote { class: "max-w-2xl",
                     p { class: "font-display text-xl italic leading-snug text-ink", "“{site.motto}”" }
                     cite { class: "mt-2 block text-sm not-italic text-dim", "{site.motto_author}" }
                 }
