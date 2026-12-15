@@ -12,7 +12,7 @@ pub const SITE: Site = Site {
     email: "max@trewhitt.se",
     role: "Medgrundare och teknisk chef",
     headline: "Jag bygger mjukvaran svenska elektriker litar på.",
-    subheadline: "Jag heter Max Trewhitt, medgrundare med ansvar för tekniken på Elezta och fullstack-webbutvecklare på Osolo. Det mesta av min tid går till webbplattformar, native verktyg och infrastrukturen bakom dem.",
+    subheadline: "Jag heter Max. Jag leder tekniken på Elezta, bygger kundsajter på Osolo och skriver egna verktyg i Rust när jag inte kan låta bli. Oftast handlar det om webbplattformar, native appar och infrastrukturen som håller dem igång.",
     motto: "An idiot admires complexity, a genius admires simplicity.",
     motto_author: "Terry A. Davis",
     footer_note: "Max Trewhitt • Byggd med Dioxus.",
@@ -337,7 +337,7 @@ pub const GROUPS: &[Group] = &[
 pub const STACK_SECTION: SectionCopy = SectionCopy {
     id: "stack",
     title: "Verktyg och språk",
-    intro: "Ingen fullständig inventering och ingen rangordning.",
+    intro: "Inte en komplett lista, och ingen rangordning. Bara det som ligger närmast till hands när jag bygger.",
 };
 
 pub const STACK_GROUPS: &[StackGroup] = &[
@@ -648,7 +648,7 @@ pub const TECHNOLOGIES: &[Technology] = &[
 pub const CONNECT_SECTION: SectionCopy = SectionCopy {
     id: "contact",
     title: "Kontakt",
-    intro: "Support går till mig. Nya uppdrag och konsultarbete går via Osolo.",
+    intro: "Använder du DevWP eller undrar något om det jag byggt? Mejla mig direkt. Ska du starta ett projekt går det via Osolo.",
 };
 
 pub const CONNECT_LINKS: &[ConnectLink] = &[ConnectLink {
@@ -665,14 +665,14 @@ pub const CONSULTING: Consulting = Consulting {
     email: "info@osolo.se",
     phone: "08-551 173 30",
     phone_href: "tel:+46855117330",
-    summary: "Allt konsult- och kontraktsarbete går via Osolo, från nya förfrågningar till pågående uppdrag.",
+    summary: "Nya uppdrag och kontraktsarbete landar hos Osolo. Hör av dig dit så kopplar de in mig.",
 };
 
 pub const BIO: Bio = Bio {
     eyebrow: "Om",
     intro: "Jag bygger webbplattformar och native verktyg, mest i Rust, TypeScript, React och WordPress. Jag var med och grundade Elezta 2026 och leder tekniken där, och jag arbetar som fullstack-webbutvecklare på Osolo.",
     paragraphs: &[
-        "Jag är anställd på Osolo, en webbyrå i Stockholm och Örebro, där jag arbetar som fullstack-webbutvecklare med WordPress, WooCommerce, medlemsplattformar, multisite-nätverk och React/Node-applikationer. Jag underhåller också native appar för iOS och Android i React Native för flera medlemsvarumärken, byggda från en delad kodbas. Jag arbetar i agila tvärfunktionella team och bryr mig om snabba, underhållbara gränssnitt.",
+        "På Osolo, en webbyrå i Stockholm och Örebro, jobbar jag som fullstack-webbutvecklare med WordPress, WooCommerce, medlemsplattformar, multisite-nätverk och React/Node-applikationer. Jag underhåller också native appar för iOS och Android i React Native för flera medlemsvarumärken, byggda från en delad kodbas. Jag trivs bäst i team där man kan lita på varandra och där gränssnittet får ta den tid det behöver.",
         "Jag bygger också egna verktyg. DevWP är det viktigaste: en lokal WordPress-hanterare skriven i Rust, med ett Dioxus-gränssnitt, Docker-tjänster och en enda binär som ersätter en hög med skalskript. Jag underhåller också zola-tailwind, Zola- och Tailwind-mallen bakom Zola-sajterna här.",
         "Jag föredrar små system med tydliga gränser. Det mesta av min stack är Rust, TypeScript, Docker, SQLite och Linux. Jag bryr mig om verktyg som håller sig ur vägen, sajter som laddar snabbt och infrastruktur som går att förstå för den som tar över den.",
         "Sajten är tvåspråkig: engelska på trewhitt.au och svenska på trewhitt.se. Anteckningarna är korta texter om beslut jag har behövt förklara mer än en gång.",

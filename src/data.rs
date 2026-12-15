@@ -358,7 +358,7 @@ pub const SITE: Site = Site {
     email: "max@trewhitt.au",
     role: "Co-Founder & CTO",
     headline: "I build software Swedish electricians depend on.",
-    subheadline: "I'm Max Trewhitt. I lead engineering at Elezta and work as a full-stack web developer at Osolo. Most of my time goes into web platforms, native tooling, and the infrastructure underneath both.",
+    subheadline: "I'm Max. I lead engineering at Elezta, build client sites at Osolo, and write my own tools in Rust when I can't help myself. Most of it is web platforms, native apps, and the infrastructure that keeps them running.",
     motto: "An idiot admires complexity, a genius admires simplicity.",
     motto_author: "Terry A. Davis",
     footer_note: "Max Trewhitt • Built with Dioxus.",
@@ -1103,7 +1103,7 @@ pub const PROJECTS: &[Project] = &[
 pub const STACK_SECTION: SectionCopy = SectionCopy {
     id: "stack",
     title: "Tools and languages",
-    intro: "Not a complete inventory, and not a ranking.",
+    intro: "Not a complete list, and no ranking. Just what is closest at hand when I build.",
 };
 
 pub const STACK_GROUPS: &[StackGroup] = &[
@@ -1414,7 +1414,7 @@ pub const TECHNOLOGIES: &[Technology] = &[
 pub const CONNECT_SECTION: SectionCopy = SectionCopy {
     id: "contact",
     title: "Contact",
-    intro: "Support goes to me. New projects and consulting work run through Osolo.",
+    intro: "Using DevWP or wondering about something I have built? Email me directly. Starting a project goes through Osolo.",
 };
 
 pub const CONNECT_LINKS: &[ConnectLink] = &[ConnectLink {
@@ -1431,14 +1431,14 @@ pub const CONSULTING: Consulting = Consulting {
     email: "max@trewhitt.au",
     phone: "08-551 173 30",
     phone_href: "tel:+46855117330",
-    summary: "All consulting and contract work goes through Osolo, from new enquiries to ongoing engagements.",
+    summary: "New projects and contract work land at Osolo. Get in touch there and they will bring me in.",
 };
 
 pub const BIO: Bio = Bio {
     eyebrow: "About",
     intro: "I build web platforms and native tools, mostly in Rust, TypeScript, React, and WordPress. I co-founded Elezta in 2026 and lead engineering there, and I work as a full-stack web developer at Osolo.",
     paragraphs: &[
-        "I'm employed at Osolo, a web consultancy in Stockholm and Örebro, where I work as a full-stack web developer on WordPress, WooCommerce, membership platforms, multisite networks, and React/Node applications. I also maintain native iOS and Android apps in React Native for several membership brands, built from one shared codebase. I work in agile cross-functional teams and care about fast, maintainable interfaces.",
+        "At Osolo, a web consultancy in Stockholm and Örebro, I work as a full-stack web developer on WordPress, WooCommerce, membership platforms, multisite networks, and React/Node applications. I also maintain native iOS and Android apps in React Native for several membership brands, built from one shared codebase. I do my best work in teams where people can rely on each other and interfaces get the time they need.",
         "I build my own tools too. DevWP is the main one: a local WordPress manager written in Rust, with a Dioxus UI, Docker services, and a single binary that replaces a pile of shell scripts. I also maintain zola-tailwind, the Zola and Tailwind boilerplate behind the Zola sites here.",
         "I prefer small systems with clear boundaries. Most of my stack is Rust, TypeScript, Docker, SQLite, and Linux. I care about tools that stay out of the way, sites that load quickly, and infrastructure that can be understood by the person who inherits it.",
         "The site is bilingual: English at trewhitt.au and Swedish at trewhitt.se. The notes are short write-ups on decisions I have had to explain more than once.",
