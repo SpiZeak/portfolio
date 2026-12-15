@@ -27,6 +27,17 @@ const MAIN_CSS: Asset = asset!("/assets/styling/main.css");
 const TAILWIND_CSS: Asset = asset!("/assets/tailwind.css");
 
 fn main() {
+    // Prerendered documents arrive with the rendered tree already inside
+    // #main. Dioxus appends its own tree on mount, so clear the snapshot
+    // first; otherwise the page renders twice in the DOM.
+    #[cfg(target_arch = "wasm32")]
+    if let Some(root) = web_sys::window()
+        .and_then(|window| window.document())
+        .and_then(|document| document.get_element_by_id("main"))
+    {
+        root.set_inner_html("");
+    }
+
     dioxus::launch(App);
 }
 
