@@ -40,7 +40,8 @@ RUN --mount=type=cache,target=/usr/local/cargo/registry \
     && python3 scripts/prerender.py \
         --root "target/dx/$CRATE/release/web/public" \
         --out /out/public \
-        --chrome chromium
+        --chrome chromium \
+    && python3 scripts/verify_seo.py --out /out/public
 
 FROM caddy:2-alpine
 

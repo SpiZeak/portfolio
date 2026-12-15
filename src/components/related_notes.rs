@@ -30,9 +30,9 @@ pub fn RelatedNotes(ids: Vec<String>) -> Element {
             }
             div { class: "mt-4 border-y border-hairline",
                 for note in notes {
-                    a {
+                    Link {
                         key: "{note.id}",
-                        href: "/notes/{note.id}",
+                        to: format!("/notes/{}", note.id),
                         class: "group flex items-start justify-between gap-6 border-b border-hairline py-5 last:border-0",
                         span { class: "font-display text-xl leading-tight text-ink transition-colors duration-150 group-hover:text-rust",
                             "{note.title}"

@@ -98,21 +98,39 @@ pub fn ActionLink(
     } else {
         IconName::ArrowRight
     });
+    let link_class = format!(
+        "group inline-flex items-center gap-2 text-sm font-medium transition duration-150 {variant_class} {class}"
+    );
 
-    rsx! {
-        a {
-            href: "{href}",
-            class: "group inline-flex items-center gap-2 text-sm font-medium transition duration-150 {variant_class} {class}",
-            target: external.then_some("_blank"),
-            rel: external.then_some("noopener noreferrer"),
-            span { "{label}" }
-            if external && !new_tab_note.is_empty() {
-                span { class: "sr-only", " ({new_tab_note})" }
+    if href.starts_with('/') {
+        rsx! {
+            Link {
+                to: href,
+                class: "{link_class}",
+                span { "{label}" }
+                Icon {
+                    name: trailing,
+                    size: 15,
+                    class: "transition-transform duration-150 group-hover:translate-x-0.5",
+                }
             }
-            Icon {
-                name: trailing,
-                size: 15,
-                class: "transition-transform duration-150 group-hover:translate-x-0.5",
+        }
+    } else {
+        rsx! {
+            a {
+                href: "{href}",
+                class: "{link_class}",
+                target: external.then_some("_blank"),
+                rel: external.then_some("noopener noreferrer"),
+                span { "{label}" }
+                if external && !new_tab_note.is_empty() {
+                    span { class: "sr-only", " ({new_tab_note})" }
+                }
+                Icon {
+                    name: trailing,
+                    size: 15,
+                    class: "transition-transform duration-150 group-hover:translate-x-0.5",
+                }
             }
         }
     }

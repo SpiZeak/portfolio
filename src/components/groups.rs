@@ -80,9 +80,9 @@ pub fn GroupsList() -> Element {
                             }
                             div { class: "mt-3 flex flex-wrap items-center gap-x-6 gap-y-2",
                                 for link in group.related {
-                                    a {
+                                    Link {
                                         key: "{link.href}",
-                                        href: "{link.href}",
+                                        to: link.href,
                                         class: "group inline-flex items-center gap-1.5 text-sm text-ink underline decoration-hairline underline-offset-4 transition-colors duration-150 hover:decoration-rust",
                                         span { "{link.label}" }
                                         Icon {

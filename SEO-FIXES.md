@@ -13,14 +13,14 @@ ships prerendered HTML.
 
 - `scripts/prerender.py` starts a local history-fallback server, reads both
   sitemaps, renders every route in headless Chrome, rewrites the local origin
-  to `trewhitt.au` / `trewhitt.se`, removes the no-JS fallback that would
+  to `max.trewhitt.au` / `max.trewhitt.se`, removes the no-JS fallback that would
   duplicate the `h1`, and writes `en/**` and `sv/**` trees plus a real
   `404.html`.
 - `Dockerfile` installs Chromium and Python in the build stage, runs the
   prerender after `dx build`, and copies only the two prerendered trees into
   the final Caddy image.
-- `Caddyfile` maps `trewhitt.au` and `max.trewhitt.au` to `/srv/en`, and
-  `trewhitt.se` and `max.trewhitt.se` to `/srv/sv`.
+- `Caddyfile` redirects `trewhitt.au` to `max.trewhitt.au` and `trewhitt.se` to
+  `max.trewhitt.se`, mapping the `max.*` hosts to `/srv/en` and `/srv/sv`.
 
 Result: `curl`ing a deep URL now returns the correct title, description,
 canonical, hreflang, Open Graph, Twitter, JSON-LD, and page content before any
@@ -149,7 +149,7 @@ The merged toolbox work turns `/notes` into a combined Toolbox page and adds
   - no `127.0.0.1`, no `?lang=`, no `noscript`.
   - one `h1` per page.
   - Swedish pages have `lang="sv-SE"`.
-  - home canonical is `https://trewhitt.au` without a trailing slash.
+  - home canonical is `https://max.trewhitt.au` without a trailing slash.
 - 28-route rendered crawl (plus the 404):
   - every project has `BreadcrumbList` and `CreativeWork`.
   - every note has `og:type=article`, `BreadcrumbList`, and `BlogPosting`.

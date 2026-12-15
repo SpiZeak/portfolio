@@ -53,8 +53,8 @@ pub fn Home() -> Element {
                     "{ui.current_focus}"
                 }
                 div { class: "mt-10 grid gap-6 lg:grid-cols-2",
-                    a {
-                        href: "/work/devwp",
+                    Link {
+                        to: "/work/devwp",
                         class: "group block border border-hairline bg-panel p-6 transition-colors duration-150 hover:border-rust sm:p-8",
                         p { class: "text-xs uppercase tracking-[0.18em] text-rust", "{locale.devwp.release_line}" }
                         div { class: "mt-4 flex items-center gap-3",
@@ -85,8 +85,8 @@ pub fn Home() -> Element {
                             }
                         }
                     }
-                    a {
-                        href: "/ventures",
+                    Link {
+                        to: "/ventures",
                         class: "group block border border-hairline bg-panel p-6 transition-colors duration-150 hover:border-rust sm:p-8",
                         p { class: "text-xs uppercase tracking-[0.18em] text-rust", "{venture_names}" }
                         h3 { class: "mt-4 font-display text-3xl leading-tight text-ink transition-colors duration-150 group-hover:text-rust",

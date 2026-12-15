@@ -63,9 +63,9 @@ pub fn NotePage(id: String) -> Element {
                         }
                         div { class: "mt-4 border-y border-hairline",
                             for project in related {
-                                a {
+                                Link {
                                     key: "{project.slug}",
-                                    href: "/work/{project.slug}",
+                                    to: format!("/work/{}", project.slug),
                                     class: "group flex items-start justify-between gap-6 border-b border-hairline py-5 last:border-0",
                                     span {
                                         span { class: "block font-display text-xl leading-tight text-ink transition-colors duration-150 group-hover:text-rust",

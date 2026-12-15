@@ -29,7 +29,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from urllib.parse import urlsplit
 
-LANGS = {"en": "https://trewhitt.au", "sv": "https://trewhitt.se"}
+LANGS = {"en": "https://max.trewhitt.au", "sv": "https://max.trewhitt.se"}
 SITEMAP_NS = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
 
 

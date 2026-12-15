@@ -205,8 +205,8 @@ pub fn ProjectPage(slug: String) -> Element {
                 nav {
                     class: "mt-16 grid gap-6 border-t border-hairline pt-8 sm:grid-cols-2",
                     aria_label: ui.project_navigation,
-                    a {
-                        href: format!("/work/{}", previous.slug),
+                    Link {
+                        to: format!("/work/{}", previous.slug),
                         class: "group border border-hairline p-5 transition-colors duration-150 hover:border-rust hover:bg-panel/40",
                         span { class: "flex items-center gap-2 text-xs text-dim",
                             Icon { name: IconName::ArrowLeft, size: 14, class: "transition duration-150 group-hover:-translate-x-0.5 group-hover:text-rust" }
@@ -216,8 +216,8 @@ pub fn ProjectPage(slug: String) -> Element {
                             "{previous.title}"
                         }
                     }
-                    a {
-                        href: format!("/work/{}", next.slug),
+                    Link {
+                        to: format!("/work/{}", next.slug),
                         class: "group border border-hairline p-5 text-right transition-colors duration-150 hover:border-rust hover:bg-panel/40",
                         span { class: "flex items-center justify-end gap-2 text-xs text-dim",
                             "{ui.next_project}"

@@ -364,19 +364,19 @@ pub const SITE: Site = Site {
     footer_note: "Max Trewhitt • Built with Dioxus.",
     github_url: "https://github.com/SpiZeak",
     kofi_url: "https://ko-fi.com/spizeak",
-    website_url: "https://trewhitt.au",
+    website_url: "https://max.trewhitt.au",
     github_cta: "GitHub",
 };
 
 /// Language metadata for the English build. The Swedish build at
-/// `trewhitt.se` mirrors the same page in Swedish.
+/// `max.trewhitt.se` mirrors the same page in Swedish.
 pub const LANGUAGE: &str = "en-AU";
 pub const OG_LOCALE: &str = "en_AU";
 pub const ALTERNATE_LANGUAGE: &str = "sv-SE";
 pub const ALTERNATE_OG_LOCALE: &str = "sv_SE";
 pub const SITE_DOMAIN: &str = "trewhitt.au";
 pub const ALTERNATE_DOMAIN: &str = "trewhitt.se";
-pub const ALTERNATE_URL: &str = "https://trewhitt.se";
+pub const ALTERNATE_URL: &str = "https://max.trewhitt.se";
 /// Label for the header language link, written in the alternate language.
 pub const ALTERNATE_LABEL: &str = "Svenska";
 /// Label for the header language link when the current page is Swedish.
@@ -1441,7 +1441,7 @@ pub const BIO: Bio = Bio {
         "At Osolo, a web consultancy in Stockholm and Örebro, I work as a full-stack web developer on WordPress, WooCommerce, membership platforms, multisite networks, and React/Node applications. I also maintain native iOS and Android apps in React Native for several membership brands, built from one shared codebase. I do my best work in teams where people can rely on each other and interfaces get the time they need.",
         "I build my own tools too. DevWP is the main one: a local WordPress manager written in Rust, with a Dioxus UI, Docker services, and a single binary that replaces a pile of shell scripts. I also maintain zola-tailwind, the Zola and Tailwind boilerplate behind the Zola sites here.",
         "I prefer small systems with clear boundaries. Most of my stack is Rust, TypeScript, Docker, SQLite, and Linux. I care about tools that stay out of the way, sites that load quickly, and infrastructure that can be understood by the person who inherits it.",
-        "The site is bilingual: English at trewhitt.au and Swedish at trewhitt.se. The notes are short write-ups on decisions I have had to explain more than once.",
+        "The site is bilingual: English at max.trewhitt.au and Swedish at max.trewhitt.se. The notes are short write-ups on decisions I have had to explain more than once.",
     ],
     facts: &[
         BioFact {
@@ -1614,7 +1614,7 @@ pub struct Locale {
     pub ui: &'static UiCopy,
 }
 
-/// English content, served at `trewhitt.au`.
+/// English content, served at `max.trewhitt.au`.
 pub const EN: Locale = Locale {
     lang: Lang::En,
     site: &SITE,

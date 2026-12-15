@@ -20,9 +20,10 @@ WordPress deep dives, and the notes. Technology pages live at
 link to the relevant notes, and the note page links back to the projects that
 reference it.
 
-The Trewhitt site is served in English at `trewhitt.au` and
-`max.trewhitt.au`, and in Swedish at `trewhitt.se` and `max.trewhitt.se`.
-`https://trewhitt.au` is the canonical URL for this build.
+The Trewhitt site is served in English at `max.trewhitt.au` and in Swedish
+at `max.trewhitt.se`. The apex hosts `trewhitt.au` and `trewhitt.se` redirect
+to the matching `max.*` host. `https://max.trewhitt.au` is the canonical URL
+for the English build and `https://max.trewhitt.se` for the Swedish build.
 
 ## Run
 
@@ -36,7 +37,7 @@ the same dev server serves both languages through a query parameter:
 - `http://localhost:8080/?lang=en` for English
 - `http://localhost:8080/?lang=se` for Swedish
 
-Production keeps `https://trewhitt.au` and `https://trewhitt.se`.
+Production keeps `https://max.trewhitt.au` and `https://max.trewhitt.se`.
 
 ## Build
 
@@ -46,12 +47,15 @@ python3 scripts/prerender.py \
     --root target/dx/portfolio/release/web/public \
     --out /tmp/portfolio-public \
     --chrome google-chrome-stable
+python3 scripts/verify_seo.py --out /tmp/portfolio-public
 ```
 
 The second step loads every route from both sitemaps in headless Chrome and
 writes `/tmp/portfolio-public/en` and `/tmp/portfolio-public/sv`. Each tree has
 per-page titles, descriptions, canonicals, hreflang, Open Graph, Twitter, and
-JSON-LD in the raw HTML, plus a real `404.html`.
+JSON-LD in the raw HTML, plus a real `404.html`. The verifier fails the build
+on non-canonical hosts, hreflang mismatches, duplicate titles or descriptions,
+missing structured data, a broken robots file, or a bad 404 document.
 
 ## Docker
 
@@ -59,16 +63,17 @@ JSON-LD in the raw HTML, plus a real `404.html`.
 docker compose up --build
 ```
 
-The build stage installs Chromium, runs the prerender, and writes both locale
-trees. Caddy maps `trewhitt.au` to `/srv/en` and `trewhitt.se` to `/srv/sv`,
-serves the prerendered files directly, and keeps a real 404 for unknown paths.
-The final image stays Caddy-only. The build takes longer because Chromium is
-installed and every route is rendered once.
+The build stage installs Chromium, runs the prerender and SEO verifier, and
+writes both locale trees. Caddy redirects `trewhitt.au` to `max.trewhitt.au`
+and `trewhitt.se` to `max.trewhitt.se`, then serves `/srv/en` and `/srv/sv` on
+the `max.*` hosts, serves the prerendered files directly, and keeps a real 404
+for unknown paths. The final image stays Caddy-only. The build takes longer
+because Chromium is installed and every route is rendered once.
 
 ## Structure
 
 - `src/data.rs` - typed content contract, English copy, and the `Locale` type.
-- `src/data_sv/` - Swedish copy for `trewhitt.se`; `content.rs` covers page
+- `src/data_sv/` - Swedish copy for `max.trewhitt.se`; `content.rs` covers page
   chrome and sections, `projects.rs` covers selected work.
 - `src/routes.rs` - client-side routes and the shared page shell.
 - `src/components/` - page sections, the device gallery, shared primitives,
@@ -79,21 +84,36 @@ installed and every route is rendered once.
 - `src/seo.rs` - description truncation and JSON-LD builders.
 - `src/components/seo_head.rs` - managed per-page head writer.
 - `scripts/prerender.py` - headless Chrome prerender for both locales.
+- `scripts/verify_seo.py` - build-time SEO and crawlability checks for both trees.
 - `assets/images/` - real DevWP screenshots and profile avatar.
 - `assets/images/work/{slug}/` - responsive screenshots for each live site.
 - `public/fonts/` - self-hosted Instrument Serif and Inter subsets.
 - `public/robots-en.txt` and `public/robots-sv.txt` - host-specific robots files.
 - `public/sitemap-en.xml` and `public/sitemap-sv.xml` - 28 URLs per locale with
-  hreflang alternates and `x-default`.
+  hreflang alternates and Swedish `x-default`.
 - `public/og-default.png` - 1200x630 social card for pages without a screenshot.
 - `public/avatar-640.avif` - stable portrait used by Person JSON-LD.
 - `assets/styling/main.css` - global document defaults.
 - `tailwind.css` - Tailwind v4 input and theme tokens.
 
 The app is still a client-rendered SPA. The prerender step exists so crawlers
-and social scrapers get real HTML before the wasm bundle runs. Client-side
-navigation still reloads the document until internal anchors move to Dioxus
-`Link` components.
+and social scrapers get real HTML before the wasm bundle runs. Internal
+navigation uses Dioxus `Link` components, which still render real anchors in
+the prerendered HTML while navigating without a full document reload.
+
+## Post-deploy SEO checks
+
+After deploying, confirm the parts that live outside the repository:
+
+- Cloudflare managed `robots.txt` / content-signals injection is disabled so
+  each origin serves `public/robots-en.txt` or `public/robots-sv.txt` verbatim.
+- `trewhitt.au` and `trewhitt.se` return a single `301` to the matching `max.*`
+  host with path and query preserved.
+- `max.trewhitt.au` and `max.trewhitt.se` serve the same origin infrastructure
+  and cache headers.
+- Both `max.*` hosts are added to Google Search Console and Bing Webmaster
+  Tools, with their sitemaps submitted.
+- External profiles and backlinks point at `https://max.trewhitt.au`.
 
 ## Assets
 

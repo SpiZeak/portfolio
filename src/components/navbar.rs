@@ -44,8 +44,8 @@ pub fn Navbar(
             nav {
                 class: "mx-auto flex h-[72px] max-w-[1200px] items-center justify-between px-6 sm:px-8 lg:px-12",
                 aria_label: ui.primary_nav,
-                a {
-                    href: "/",
+                Link {
+                    to: "/",
                     class: "flex items-baseline gap-3",
                     onclick: move |_| menu_open.set(false),
                     span { class: "font-display text-xl leading-none text-ink", "{site.name}" }
@@ -53,11 +53,11 @@ pub fn Navbar(
                 }
                 div { class: "hidden items-center gap-7 lg:flex",
                     for link in locale.nav_links {
-                        a {
+                        Link {
                             key: "{link.href}",
-                            href: "{link.href}",
+                            to: link.href,
                             class: "nav-link text-sm text-muted transition-colors duration-150 hover:text-ink",
-                            aria_current: if link.href == current_path { "page" } else { "false" },
+                            "data-active": if link.href == current_path { "true" } else { "false" },
                             "{link.label}"
                         }
                     }
@@ -97,15 +97,15 @@ pub fn Navbar(
                     class: "menu-in border-t border-hairline bg-void px-6 pb-6 pt-2 lg:hidden",
                     nav { aria_label: ui.mobile_nav, class: "flex flex-col",
                         for link in locale.nav_links {
-                            a {
+                            Link {
                                 key: "{link.href}",
-                                href: "{link.href}",
+                                to: link.href,
                                 class: if link.href == current_path {
                                     "border-b border-hairline/70 py-3 text-sm text-ink transition-colors duration-150 hover:text-ink"
                                 } else {
                                     "border-b border-hairline/70 py-3 text-sm text-muted transition-colors duration-150 hover:text-ink"
                                 },
-                                aria_current: if link.href == current_path { "page" } else { "false" },
+                                "data-active": if link.href == current_path { "true" } else { "false" },
                                 onclick: move |_| menu_open.set(false),
                                 "{link.label}"
                             }

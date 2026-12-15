@@ -18,7 +18,7 @@ pub const SITE: Site = Site {
     footer_note: "Max Trewhitt • Byggd med Dioxus.",
     github_url: "https://github.com/SpiZeak",
     kofi_url: "https://ko-fi.com/spizeak",
-    website_url: "https://trewhitt.se",
+    website_url: "https://max.trewhitt.se",
     github_cta: "GitHub",
 };
 
@@ -675,7 +675,7 @@ pub const BIO: Bio = Bio {
         "På Osolo, en webbyrå i Stockholm och Örebro, jobbar jag som fullstack-webbutvecklare med WordPress, WooCommerce, medlemsplattformar, multisite-nätverk och React/Node-applikationer. Jag underhåller också native appar för iOS och Android i React Native för flera medlemsvarumärken, byggda från en delad kodbas. Jag trivs bäst i team där man kan lita på varandra och där gränssnittet får ta den tid det behöver.",
         "Jag bygger också egna verktyg. DevWP är det viktigaste: en lokal WordPress-hanterare skriven i Rust, med ett Dioxus-gränssnitt, Docker-tjänster och en enda binär som ersätter en hög med skalskript. Jag underhåller också zola-tailwind, Zola- och Tailwind-mallen bakom Zola-sajterna här.",
         "Jag föredrar små system med tydliga gränser. Det mesta av min stack är Rust, TypeScript, Docker, SQLite och Linux. Jag bryr mig om verktyg som håller sig ur vägen, sajter som laddar snabbt och infrastruktur som går att förstå för den som tar över den.",
-        "Sajten är tvåspråkig: engelska på trewhitt.au och svenska på trewhitt.se. Anteckningarna är korta texter om beslut jag har behövt förklara mer än en gång.",
+        "Sajten är tvåspråkig: engelska på max.trewhitt.au och svenska på max.trewhitt.se. Anteckningarna är korta texter om beslut jag har behövt förklara mer än en gång.",
     ],
     facts: &[
         BioFact {

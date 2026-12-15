@@ -102,9 +102,9 @@ fn ProjectRow(project: Project) -> Element {
     let ui = use_context::<Locale>().ui;
     let href = format!("/work/{}", project.slug);
     rsx! {
-        a {
+        Link {
             id: format!("project-card-{}", project.slug),
-            href: "{href}",
+            to: href,
             class: "project-row group block w-full border-b border-hairline py-10 text-left",
             span { class: "sr-only", "{ui.view_project}: " }
             span { class: "grid gap-6 lg:grid-cols-[0.42fr_0.58fr] lg:items-center lg:gap-10",

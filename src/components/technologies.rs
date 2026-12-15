@@ -14,9 +14,9 @@ pub fn TechnologyCards() -> Element {
     rsx! {
         div { class: "grid gap-6 sm:grid-cols-2",
             for technology in locale.technologies {
-                a {
+                Link {
                     key: "{technology.slug}",
-                    href: "/stack/{technology.slug}",
+                    to: format!("/stack/{}", technology.slug),
                     class: "group block border border-hairline bg-panel p-6 transition-colors duration-150 hover:border-rust sm:p-8",
                     div { class: "flex items-center justify-between gap-4",
                         span { class: "grid h-12 w-12 place-items-center border border-hairline font-display text-2xl leading-none text-ink",

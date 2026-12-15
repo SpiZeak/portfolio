@@ -5,7 +5,7 @@
 use dioxus::prelude::*;
 use serde_json::json;
 
-use crate::data::{Lang, Locale};
+use crate::data::Locale;
 use crate::seo;
 use crate::site_urls;
 
@@ -60,10 +60,7 @@ pub fn PageMeta(
     let alternate = urls.alternate.clone();
     let language = urls.language;
     let alternate_language = urls.alternate_language;
-    let x_default = match locale.lang {
-        Lang::En => urls.canonical.clone(),
-        Lang::Sv => urls.alternate.clone(),
-    };
+    let x_default = urls.x_default().to_string();
 
     let breadcrumbs = if noindex {
         None

@@ -44,8 +44,8 @@ pub fn Breadcrumbs(items: Vec<Crumb>) -> Element {
                             span { aria_hidden: "true", class: "text-dim", "/" }
                         }
                         if let Some(href) = item.href.as_ref() {
-                            a {
-                                href: "{href}",
+                            Link {
+                                to: href.clone(),
                                 class: "transition-colors duration-150 hover:text-ink",
                                 "{item.label}"
                             }

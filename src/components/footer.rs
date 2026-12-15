@@ -14,7 +14,9 @@ pub fn Footer() -> Element {
     rsx! {
         footer { class: "border-t border-hairline",
             div { class: "mx-auto flex max-w-[1200px] flex-col gap-6 px-6 py-10 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-x-10 sm:px-8 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-12 lg:py-12",
-                a { href: "/", class: "flex items-baseline gap-3",
+                Link {
+                    to: "/",
+                    class: "flex items-baseline gap-3",
                     span { class: "font-display text-xl leading-none text-ink", "{site.name}" }
                     span { class: "text-xs text-dim", "{site.handle}" }
                 }
@@ -22,9 +24,9 @@ pub fn Footer() -> Element {
                     aria_label: ui.primary_nav,
                     class: "flex flex-wrap items-center gap-x-5 gap-y-2",
                     for link in locale.nav_links {
-                        a {
+                        Link {
                             key: "{link.href}",
-                            href: "{link.href}",
+                            to: link.href,
                             class: "text-sm text-muted transition-colors duration-150 hover:text-ink",
                             "{link.label}"
                         }

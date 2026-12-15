@@ -26,6 +26,7 @@ pub fn DeviceGallery(project: Project) -> Element {
                     key: "{shot.device.label(locale.lang)}",
                     project,
                     shot: *shot,
+                    priority: index == 0 && shot.device == Device::Desktop,
                     on_open: move |_| open.set(Some(index)),
                 }
             }
@@ -40,7 +41,12 @@ pub fn DeviceGallery(project: Project) -> Element {
 }
 
 #[component]
-fn GalleryItem(project: Project, shot: DeviceShot, on_open: EventHandler<()>) -> Element {
+fn GalleryItem(
+    project: Project,
+    shot: DeviceShot,
+    #[props(default)] priority: bool,
+    on_open: EventHandler<()>,
+) -> Element {
     let locale = use_context::<Locale>();
     let ui = locale.ui;
     let alt = format!(
@@ -75,7 +81,7 @@ fn GalleryItem(project: Project, shot: DeviceShot, on_open: EventHandler<()>) ->
                     event.prevent_default();
                     on_open.call(());
                 },
-                DeviceFrame { shot, alt: alt.clone() }
+                DeviceFrame { shot, alt: alt.clone(), priority }
             }
             figcaption { class: "mt-3 flex items-baseline justify-between gap-3 border-t border-hairline pt-2 text-xs text-dim",
                 span { "{shot.device.label(locale.lang)}" }
@@ -198,6 +204,7 @@ fn ScreenshotLightbox(
                         alt,
                         width: shot.width,
                         height: shot.height,
+                        loading: "lazy",
                         decoding: "async",
                         class: "media-swap max-h-[66dvh] w-auto max-w-full border border-hairline bg-panel object-contain sm:max-h-[72dvh]",
                     }
@@ -250,8 +257,10 @@ fn ScreenshotLightbox(
 }
 
 #[component]
-fn DeviceFrame(shot: DeviceShot, alt: String) -> Element {
+fn DeviceFrame(shot: DeviceShot, alt: String, #[props(default)] priority: bool) -> Element {
     let image_class = "block w-full";
+    let loading = if priority { "eager" } else { "lazy" };
+    let fetchpriority = if priority { "high" } else { "auto" };
     match shot.device {
         Device::Desktop => rsx! {
             div { class: "flex w-full flex-col items-center",
@@ -270,7 +279,8 @@ fn DeviceFrame(shot: DeviceShot, alt: String) -> Element {
                             alt,
                             width: shot.width,
                             height: shot.height,
-                            loading: "lazy",
+                            loading: loading,
+                            fetchpriority: fetchpriority,
                             decoding: "async",
                             class: "{image_class}",
                         }
@@ -296,7 +306,8 @@ fn DeviceFrame(shot: DeviceShot, alt: String) -> Element {
                             alt,
                             width: shot.width,
                             height: shot.height,
-                            loading: "lazy",
+                            loading: loading,
+                            fetchpriority: fetchpriority,
                             decoding: "async",
                             class: "{image_class}",
                         }
@@ -318,7 +329,8 @@ fn DeviceFrame(shot: DeviceShot, alt: String) -> Element {
                             alt,
                             width: shot.width,
                             height: shot.height,
-                            loading: "lazy",
+                            loading: loading,
+                            fetchpriority: fetchpriority,
                             decoding: "async",
                             class: "{image_class}",
                         }

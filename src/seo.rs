@@ -16,7 +16,7 @@ pub const OG_IMAGE_HEIGHT: u32 = 630;
 /// Stable portrait used by the Person entity.
 pub const PERSON_IMAGE: &str = "/avatar-640.avif";
 /// One entity id across both domains so search engines see one person.
-pub const PERSON_ID: &str = "https://trewhitt.au/#person";
+pub const PERSON_ID: &str = "https://max.trewhitt.au/#person";
 
 /// Collapse whitespace and cut at a word boundary.
 pub fn describe(input: &str) -> String {
@@ -295,7 +295,7 @@ mod tests {
 
     #[test]
     fn person_graph_uses_current_employment_and_education() {
-        let graph = site_graph(&crate::data::EN, "https://trewhitt.au");
+        let graph = site_graph(&crate::data::EN, "https://max.trewhitt.au");
         let value: serde_json::Value = serde_json::from_str(&graph).unwrap();
         let person = &value["@graph"][0];
 

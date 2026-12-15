@@ -37,6 +37,8 @@ pub fn DevWpCaseStudy() -> Element {
                 alt: screenshot.alt,
                 width: 1200,
                 height: 800,
+                loading: if active == 0 { "eager" } else { "lazy" },
+                fetchpriority: if active == 0 { "high" } else { "auto" },
                 decoding: "async",
                 class: "media-swap w-full border border-hairline bg-panel",
             }

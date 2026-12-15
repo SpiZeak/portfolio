@@ -28,6 +28,17 @@ pub struct SiteUrls {
     pub alternate_label: &'static str,
 }
 
+impl SiteUrls {
+    /// Swedish is the primary edition, so it is the `x-default` target for
+    /// every page.
+    pub fn x_default(&self) -> &str {
+        match self.lang {
+            Lang::En => &self.alternate,
+            Lang::Sv => &self.canonical,
+        }
+    }
+}
+
 /// Resolve URLs for the current browser location.
 pub fn resolve() -> SiteUrls {
     match browser_location() {
@@ -323,16 +334,31 @@ mod tests {
     fn production_urls_keep_the_current_path() {
         let urls = production(Lang::Sv, "/work/spira-botanik");
         assert_eq!(urls.lang, Lang::Sv);
-        assert_eq!(urls.canonical, "https://trewhitt.se/work/spira-botanik");
-        assert_eq!(urls.alternate, "https://trewhitt.au/work/spira-botanik");
-        assert_eq!(urls.origin, "https://trewhitt.se");
+        assert_eq!(urls.canonical, "https://max.trewhitt.se/work/spira-botanik");
+        assert_eq!(urls.alternate, "https://max.trewhitt.au/work/spira-botanik");
+        assert_eq!(urls.origin, "https://max.trewhitt.se");
+    }
+
+    #[test]
+    fn x_default_always_points_at_the_swedish_edition() {
+        let english = production(Lang::En, "/work/gasjakten");
+        assert_eq!(
+            english.x_default(),
+            "https://max.trewhitt.se/work/gasjakten"
+        );
+
+        let swedish = production(Lang::Sv, "/work/gasjakten");
+        assert_eq!(
+            swedish.x_default(),
+            "https://max.trewhitt.se/work/gasjakten"
+        );
     }
 
     #[test]
     fn production_root_has_no_trailing_slash() {
         let urls = production(Lang::En, "/");
-        assert_eq!(urls.canonical, "https://trewhitt.au");
-        assert_eq!(urls.alternate, "https://trewhitt.se");
+        assert_eq!(urls.canonical, "https://max.trewhitt.au");
+        assert_eq!(urls.alternate, "https://max.trewhitt.se");
     }
 
     #[test]
@@ -354,8 +380,8 @@ mod tests {
     #[test]
     fn resolve_for_lang_uses_the_requested_path_off_web() {
         let urls = resolve_for_lang("/work/gasjakten", Lang::Sv);
-        assert_eq!(urls.canonical, "https://trewhitt.se/work/gasjakten");
-        assert_eq!(urls.alternate, "https://trewhitt.au/work/gasjakten");
+        assert_eq!(urls.canonical, "https://max.trewhitt.se/work/gasjakten");
+        assert_eq!(urls.alternate, "https://max.trewhitt.au/work/gasjakten");
         assert_eq!(urls.alternate_label, LANGUAGE_LABEL);
     }
 

@@ -1,6 +1,13 @@
 :7880 {
 	encode gzip zstd
 
+	# Apex hosts redirect to the canonical max.* hosts before path rewrites so
+	# they never chain through a second redirect.
+	@apex_en host trewhitt.au
+	redir @apex_en https://max.trewhitt.au{uri} 301
+	@apex_sv host trewhitt.se
+	redir @apex_sv https://max.trewhitt.se{uri} 301
+
 	# Legacy and duplicate URL shapes.
 	@devwp path /devwp /devwp/
 	redir @devwp /work/devwp 301
@@ -8,7 +15,8 @@
 	redir @trailing {re.trailing.1} 301
 
 	# Each host gets its own prerendered tree. The build produces /srv/en and
-	# /srv/sv with the same routes in the matching language.
+	# /srv/sv with the same routes in the matching language. The max.* hosts
+	# are canonical; apex hosts redirect above.
 	map {host} {site_root} {
 		trewhitt.au /srv/en
 		max.trewhitt.au /srv/en

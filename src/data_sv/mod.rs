@@ -1,4 +1,4 @@
-//! Swedish content, served at `trewhitt.se`.
+//! Swedish content, served at `max.trewhitt.se`.
 //!
 //! This module mirrors the shape of [`crate::data`]. The typed structs and the
 //! content contract live in `data.rs`; here we only supply Swedish copies of
@@ -9,7 +9,7 @@ pub mod projects;
 
 use crate::data::{Lang, Locale};
 
-/// Swedish content, served at `trewhitt.se`.
+/// Swedish content, served at `max.trewhitt.se`.
 pub const SV: Locale = Locale {
     lang: Lang::Sv,
     site: &content::SITE,
@@ -44,7 +44,7 @@ mod tests {
     #[test]
     fn swedish_locale_selects_swedish() {
         assert_eq!(SV.lang, Lang::Sv);
-        assert_eq!(SV.site.website_url, "https://trewhitt.se");
+        assert_eq!(SV.site.website_url, "https://max.trewhitt.se");
         assert_eq!(SV.ui.source, "Källkod");
     }
 
@@ -244,10 +244,16 @@ mod tests {
         let robots_en = include_str!("../../public/robots-en.txt");
         let robots_sv = include_str!("../../public/robots-sv.txt");
 
-        assert!(robots_en.contains("Sitemap: https://trewhitt.au/sitemap.xml"));
-        assert!(robots_sv.contains("Sitemap: https://trewhitt.se/sitemap.xml"));
+        assert!(robots_en.contains("Sitemap: https://max.trewhitt.au/sitemap.xml"));
+        assert!(robots_sv.contains("Sitemap: https://max.trewhitt.se/sitemap.xml"));
 
-        for (sitemap, origin) in [(en, "https://trewhitt.au"), (sv, "https://trewhitt.se")] {
+        for (sitemap, origin) in [
+            (en, "https://max.trewhitt.au"),
+            (sv, "https://max.trewhitt.se"),
+        ] {
+            assert!(!sitemap.contains("https://trewhitt.au"));
+            assert!(!sitemap.contains("https://trewhitt.se"));
+            assert!(!sitemap.contains("x-default\" href=\"https://max.trewhitt.au"));
             for path in [
                 "/",
                 "/work",
