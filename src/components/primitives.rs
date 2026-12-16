@@ -41,22 +41,30 @@ pub fn PageHeader(
                 Breadcrumbs { items: breadcrumbs }
             }
             if let Some(logo) = logo {
-                div { class: "mt-8 flex h-16 w-16 items-center justify-center overflow-hidden",
-                    img {
-                        src: logo,
-                        alt: "",
-                        aria_hidden: "true",
-                        width: 64,
-                        height: 64,
-                        decoding: "async",
-                        class: "h-full w-full object-contain",
+                div { class: "mt-8 flex items-center gap-4",
+                    div { class: "flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden",
+                        img {
+                            src: logo,
+                            alt: "",
+                            aria_hidden: "true",
+                            width: 56,
+                            height: 56,
+                            decoding: "async",
+                            class: "h-full w-full object-contain",
+                        }
+                    }
+                    h1 {
+                        id: id,
+                        class: "min-w-0 font-display text-5xl font-normal leading-[1.02] tracking-tight text-balance text-ink sm:text-6xl",
+                        "{title}"
                     }
                 }
-            }
-            h1 {
-                id: id,
-                class: "mt-5 font-display text-5xl font-normal leading-[1.02] tracking-tight text-balance text-ink sm:text-6xl",
-                "{title}"
+            } else {
+                h1 {
+                    id: id,
+                    class: "mt-5 font-display text-5xl font-normal leading-[1.02] tracking-tight text-balance text-ink sm:text-6xl",
+                    "{title}"
+                }
             }
             if !intro.is_empty() {
                 p { class: "mt-5 max-w-xl text-base leading-relaxed text-muted", "{intro}" }

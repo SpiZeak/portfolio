@@ -9,6 +9,7 @@ use dioxus::prelude::*;
 mod components;
 mod data;
 mod data_sv;
+mod languages;
 mod logos;
 mod routes;
 mod screenshots;

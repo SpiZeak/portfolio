@@ -5,7 +5,7 @@ use dioxus::prelude::*;
 
 use crate::components::{
     ActionLink, ActionVariant, Breadcrumbs, Crumb, DeviceGallery, EleztaArchitecture, Icon,
-    IconName, PageMeta, RelatedNotes, SketchMcpCaseStudy,
+    IconName, LanguageCoverage, PageMeta, RelatedNotes, SketchMcpCaseStudy,
 };
 use crate::data::Locale;
 use crate::{logos, screenshots, seo, site_urls};
@@ -66,22 +66,24 @@ pub fn ProjectPage(slug: String) -> Element {
 
                 header { class: "mt-8 grid gap-10 lg:grid-cols-[0.64fr_0.36fr] lg:gap-16",
                     div {
-                        if let Some(logo) = logos::for_project(project.slug) {
-                            div { class: "mb-5 flex h-14 w-14 items-center justify-center overflow-hidden",
-                                img {
-                                    src: logo,
-                                    alt: "",
-                                    aria_hidden: "true",
-                                    width: 56,
-                                    height: 56,
-                                    decoding: "async",
-                                    class: "h-full w-full object-contain",
+                        p { class: "text-xs text-dim", "{project.status} · {category_line}" }
+                        div { class: "mt-3 flex items-center gap-4",
+                            if let Some(logo) = logos::for_project(project.slug) {
+                                div { class: "flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden",
+                                    img {
+                                        src: logo,
+                                        alt: "",
+                                        aria_hidden: "true",
+                                        width: 56,
+                                        height: 56,
+                                        decoding: "async",
+                                        class: "h-full w-full object-contain",
+                                    }
                                 }
                             }
-                        }
-                        p { class: "text-xs text-dim", "{project.status} · {category_line}" }
-                        h1 { class: "mt-3 max-w-3xl font-display text-5xl font-normal leading-[1.02] tracking-tight text-balance text-ink sm:text-6xl",
-                            "{project.title}"
+                            h1 { class: "min-w-0 max-w-3xl font-display text-5xl font-normal leading-[1.02] tracking-tight text-balance text-ink sm:text-6xl",
+                                "{project.title}"
+                            }
                         }
                         p { class: "mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg",
                             "{project.subtitle}"
@@ -106,6 +108,10 @@ pub fn ProjectPage(slug: String) -> Element {
                             }
                         }
                         p { class: "mt-5 text-sm text-dim", "{tag_line}" }
+                        LanguageCoverage {
+                            slug: project.slug.to_string(),
+                            with_label: true,
+                        }
                     }
 
                     aside { class: "lg:pt-1",

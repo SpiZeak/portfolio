@@ -81,6 +81,8 @@ because Chromium is installed and every route is rendered once.
 - `src/views/` - the home hub, work index, project detail, DevWP, ventures,
   toolbox, technology detail, note detail, about, contact, and not found views.
 - `src/screenshots.rs` - per-project desktop, tablet, and mobile assets.
+- `src/languages.rs` - per-project codebase language coverage for the work list
+  and case study headers.
 - `src/seo.rs` - description truncation and JSON-LD builders.
 - `src/components/seo_head.rs` - managed per-page head writer.
 - `scripts/prerender.py` - headless Chrome prerender for both locales.

@@ -352,6 +352,7 @@ pub struct UiCopy {
     pub education: &'static str,
     pub present: &'static str,
     pub selected_projects: &'static str,
+    pub language_coverage: &'static str,
 }
 
 pub const SITE: Site = Site {
@@ -432,11 +433,11 @@ pub const DEVWP: Product = Product {
     migration_note: "The first version was a Tauri app with a React and TypeScript renderer. The current version is one Dioxus binary. The React components became RSX, the IPC layer disappeared, and the UI now calls Rust functions directly. The hardest part was moving shared state into process-wide signals so Docker log streams and certificate threads could write to it safely. Packaging moved to cargo-packager, so the release path no longer includes a Node toolchain.",
     repo_url: "https://github.com/SpiZeak/DevWP",
     releases_url: "https://github.com/SpiZeak/DevWP/releases",
-    release_line: "v0.16.0 · 34 releases · MIT",
+    release_line: "v0.17.0 · 36 releases · MIT",
     screenshots: &[
         Screenshot {
             alt: "The DevWP desktop app showing Docker service status, a site list, and per-site WordPress update counts.",
-            caption: "DevWP 0.16.0: service health, site list, and WordPress update counts.",
+            caption: "DevWP 0.17.0: service health, site list, and WordPress update counts.",
         },
         Screenshot {
             alt: "The DevWP site detail view showing directory, URL, git activity, and WordPress core updates.",
@@ -449,6 +450,8 @@ pub const DEVWP: Product = Product {
         "FrankenPHP, MariaDB, Redis, and Mailpit",
         "Per-site Caddy config, database, WP-CLI, and export/import",
         "Per-site WordPress update counts, git status, and activity",
+        "Opt-in FrankenPHP worker mode, Xdebug, and multisite support",
+        "Search, sort, and filter the site list by activity and updates",
         "CLI and GUI from the same binary",
     ],
 };
@@ -1173,7 +1176,7 @@ pub const STACK_GROUPS: &[StackGroup] = &[
     },
     StackGroup {
         label: "AI",
-        description: "Claude Code, Gemini, Kilo Code, and Jcode are part of my daily workflow. Fireworks AI and DeepSeek cover model inference, and MCP connects the agents to the tools and data I already use.",
+        description: "Claude Code, Gemini, Kilo Code, and Jcode are part of my daily workflow. Fireworks AI and DeepSeek cover hosted model inference, llama.cpp runs models locally, and MCP connects the agents to the tools and data I already use.",
         items: &[
             "Claude Code",
             "Gemini",
@@ -1181,6 +1184,7 @@ pub const STACK_GROUPS: &[StackGroup] = &[
             "Jcode",
             "Fireworks AI",
             "DeepSeek",
+            "llama.cpp",
             "MCP",
         ],
     },
@@ -1209,7 +1213,7 @@ pub const STACK_GROUPS: &[StackGroup] = &[
     },
     StackGroup {
         label: "Data",
-        description: "PostgreSQL and Supabase for product data, SQLite for local tools, MySQL and MariaDB for WordPress and Go services, D1 at the edge, and Redis when a cache is needed.",
+        description: "PostgreSQL and Supabase for product data, SQLite for local tools, MySQL and MariaDB for WordPress and Go services, D1 at the edge, Redis when a cache is needed, and TablePlus to look inside any of them.",
         items: &[
             "PostgreSQL",
             "Supabase",
@@ -1218,6 +1222,7 @@ pub const STACK_GROUPS: &[StackGroup] = &[
             "MariaDB",
             "Cloudflare D1",
             "Redis",
+            "TablePlus",
         ],
     },
     StackGroup {
@@ -1246,11 +1251,13 @@ pub const STACK_GROUPS: &[StackGroup] = &[
     },
     StackGroup {
         label: "Tooling",
-        description: "Most days start in a terminal: Cargo, clippy, and rust-analyzer for Rust, DevWP, Composer, and WP-CLI for WordPress, Biome and Playwright for TypeScript, Git for everything, and EndeavourOS underneath.",
+        description: "Most days start in Ghostty and Helix: Cargo, clippy, and rust-analyzer for Rust, DevWP, Composer, and WP-CLI for WordPress, Biome and Playwright for TypeScript, Git for everything, and EndeavourOS underneath.",
         items: &[
             "Cargo",
             "clippy",
             "rust-analyzer",
+            "Ghostty",
+            "Helix",
             "DevWP",
             "Composer",
             "WP-CLI",
@@ -1632,6 +1639,7 @@ pub const UI: UiCopy = UiCopy {
     education: "Education",
     present: "present",
     selected_projects: "Selected projects",
+    language_coverage: "Language coverage",
 };
 
 /// Every localized string and content collection the page renders. The two

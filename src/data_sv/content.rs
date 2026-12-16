@@ -70,11 +70,11 @@ pub const DEVWP: Product = Product {
     migration_note: "Den första versionen var en Tauri-app med en React- och TypeScript-renderare. Nuvarande version är en enda Dioxus-binär. React-komponenterna blev RSX, IPC-lagret försvann och gränssnittet anropar Rust-funktioner direkt. Det svåraste var inte komponenterna, utan att flytta det gemensamma tillståndet till processglobala signaler så att Docker-loggströmmar och certifikattrådar kunde skriva till det säkert. Paketeringen flyttades till cargo-packager, så utgivningsflödet innehåller inte längre en Node-verktygskedja.",
     repo_url: "https://github.com/SpiZeak/DevWP",
     releases_url: "https://github.com/SpiZeak/DevWP/releases",
-    release_line: "v0.16.0 · 34 utgåvor · MIT",
+    release_line: "v0.17.0 · 36 utgåvor · MIT",
     screenshots: &[
         Screenshot {
             alt: "DevWP-appen med status för Docker-tjänsterna, sajtlistan och antal WordPress-uppdateringar per sajt.",
-            caption: "DevWP 0.16.0: tjänstestatus, sajtlista och antal WordPress-uppdateringar.",
+            caption: "DevWP 0.17.0: tjänstestatus, sajtlista och antal WordPress-uppdateringar.",
         },
         Screenshot {
             alt: "DevWP:s sajtdetalj med katalog, URL, git-aktivitet och uppdateringar av WordPress-kärnan.",
@@ -87,6 +87,8 @@ pub const DEVWP: Product = Product {
         "FrankenPHP, MariaDB, Redis och Mailpit",
         "Egen Caddy-konfiguration, databas, WP-CLI och export/import per sajt",
         "WordPress-uppdateringar, git-status och aktivitet per sajt",
+        "Frivilligt FrankenPHP-arbetarläge, Xdebug och multisite-stöd",
+        "Sök, sortera och filtrera sajtlistan efter aktivitet och uppdateringar",
         "CLI och GUI i samma binär",
     ],
 };
@@ -373,7 +375,7 @@ pub const STACK_GROUPS: &[StackGroup] = &[
     },
     StackGroup {
         label: "AI",
-        description: "Claude Code, Gemini, Kilo Code och Jcode är en del av min vardag. Fireworks AI och DeepSeek täcker modellinferens, och MCP kopplar agenterna till verktygen och datan jag redan använder.",
+        description: "Claude Code, Gemini, Kilo Code och Jcode är en del av min vardag. Fireworks AI och DeepSeek täcker hostad modellinferens, llama.cpp kör modeller lokalt, och MCP kopplar agenterna till verktygen och datan jag redan använder.",
         items: &[
             "Claude Code",
             "Gemini",
@@ -381,6 +383,7 @@ pub const STACK_GROUPS: &[StackGroup] = &[
             "Jcode",
             "Fireworks AI",
             "DeepSeek",
+            "llama.cpp",
             "MCP",
         ],
     },
@@ -409,7 +412,7 @@ pub const STACK_GROUPS: &[StackGroup] = &[
     },
     StackGroup {
         label: "Data",
-        description: "PostgreSQL och Supabase för produktdata, SQLite för lokala verktyg, MySQL och MariaDB för WordPress och Go-tjänster, D1 i kanten och Redis när en cache behövs.",
+        description: "PostgreSQL och Supabase för produktdata, SQLite för lokala verktyg, MySQL och MariaDB för WordPress och Go-tjänster, D1 i kanten, Redis när en cache behövs och TablePlus för att titta in i vilken av dem som helst.",
         items: &[
             "PostgreSQL",
             "Supabase",
@@ -418,6 +421,7 @@ pub const STACK_GROUPS: &[StackGroup] = &[
             "MariaDB",
             "Cloudflare D1",
             "Redis",
+            "TablePlus",
         ],
     },
     StackGroup {
@@ -446,11 +450,13 @@ pub const STACK_GROUPS: &[StackGroup] = &[
     },
     StackGroup {
         label: "Verktyg",
-        description: "De flesta dagar börjar i en terminal: Cargo, clippy och rust-analyzer för Rust, DevWP, Composer och WP-CLI för WordPress, Biome och Playwright för TypeScript, Git för allt och EndeavourOS under allt.",
+        description: "De flesta dagar börjar i Ghostty och Helix: Cargo, clippy och rust-analyzer för Rust, DevWP, Composer och WP-CLI för WordPress, Biome och Playwright för TypeScript, Git för allt och EndeavourOS under allt.",
         items: &[
             "Cargo",
             "clippy",
             "rust-analyzer",
+            "Ghostty",
+            "Helix",
             "DevWP",
             "Composer",
             "WP-CLI",
@@ -833,4 +839,5 @@ pub const UI: UiCopy = UiCopy {
     education: "Utbildning",
     present: "nu",
     selected_projects: "Utvalda projekt",
+    language_coverage: "Språkfördelning",
 };

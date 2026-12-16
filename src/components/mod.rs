@@ -44,6 +44,9 @@ pub use groups::GroupsList;
 mod technologies;
 pub use technologies::TechnologyCards;
 
+mod languages;
+pub use languages::LanguageCoverage;
+
 mod projects;
 pub use projects::ProjectList;
 

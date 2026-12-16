@@ -2,7 +2,7 @@
 
 use dioxus::prelude::*;
 
-use crate::components::{Crumb, DevWpCaseStudy, PageHeader, PageMeta};
+use crate::components::{Crumb, DevWpCaseStudy, LanguageCoverage, PageHeader, PageMeta};
 use crate::data::Locale;
 use crate::{logos, screenshots, seo, site_urls};
 
@@ -48,6 +48,10 @@ pub fn DevWpPage() -> Element {
                         Crumb::current(locale.devwp_section.title),
                     ],
                     logo: Some(logos::DEVWP),
+                }
+                LanguageCoverage {
+                    slug: "devwp".to_string(),
+                    with_label: true,
                 }
                 DevWpCaseStudy {}
             }

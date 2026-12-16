@@ -841,6 +841,12 @@
   .bg-hairline {
     background-color: var(--color-hairline);
   }
+  .bg-hairline\/60 {
+    background-color: color-mix(in srgb, #3a332b 60%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-hairline) 60%, transparent);
+    }
+  }
   .bg-muted\/30 {
     background-color: color-mix(in srgb, #b6aa9c 30%, transparent);
     @supports (color: color-mix(in lab, red, red)) {

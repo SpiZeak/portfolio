@@ -39,6 +39,9 @@ pub fn Home() -> Element {
                     projects,
                     limit: Some(4),
                     show_all_link: true,
+                    show_result: false,
+                    show_subtitle: false,
+                    show_status: false,
                 }
             }
         }

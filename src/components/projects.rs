@@ -4,6 +4,7 @@
 use dioxus::prelude::*;
 
 use super::icons::{Icon, IconName};
+use super::languages::LanguageCoverage;
 use super::primitives::ActionLink;
 use crate::data::{Locale, Project, ProjectCategory};
 use crate::logos;
@@ -35,6 +36,9 @@ pub fn ProjectList(
     #[props(default = false)] show_filters: bool,
     #[props(default)] limit: Option<usize>,
     #[props(default = false)] show_all_link: bool,
+    #[props(default = true)] show_result: bool,
+    #[props(default = true)] show_subtitle: bool,
+    #[props(default = true)] show_status: bool,
 ) -> Element {
     let locale = use_context::<Locale>();
     let ui = locale.ui;
@@ -81,6 +85,9 @@ pub fn ProjectList(
                 ProjectRow {
                     key: "{project.slug}",
                     project,
+                    show_result,
+                    show_subtitle,
+                    show_status,
                 }
             }
         }
@@ -98,7 +105,12 @@ pub fn ProjectList(
 
 /// One project row: a large screenshot with the case study text to the right.
 #[component]
-fn ProjectRow(project: Project) -> Element {
+fn ProjectRow(
+    project: Project,
+    #[props(default = true)] show_result: bool,
+    #[props(default = true)] show_subtitle: bool,
+    #[props(default = true)] show_status: bool,
+) -> Element {
     let ui = use_context::<Locale>().ui;
     let href = format!("/work/{}", project.slug);
     rsx! {
@@ -109,31 +121,60 @@ fn ProjectRow(project: Project) -> Element {
             span { class: "grid gap-6 lg:grid-cols-[0.42fr_0.58fr] lg:items-center lg:gap-10",
                 ProjectThumb { project }
                 span { class: "block min-w-0",
-                    span { class: "flex min-h-8 items-center gap-3",
-                        if let Some(logo) = logos::for_project(project.slug) {
-                            span { class: "flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden",
-                                img {
-                                    src: logo,
-                                    alt: "",
-                                    aria_hidden: "true",
-                                    width: 32,
-                                    height: 32,
-                                    loading: "lazy",
-                                    decoding: "async",
-                                    class: "h-full w-full object-contain",
+                    if show_status {
+                        span { class: "flex min-h-8 items-center gap-3",
+                            if let Some(logo) = logos::for_project(project.slug) {
+                                span { class: "flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden",
+                                    img {
+                                        src: logo,
+                                        alt: "",
+                                        aria_hidden: "true",
+                                        width: 32,
+                                        height: 32,
+                                        loading: "lazy",
+                                        decoding: "async",
+                                        class: "h-full w-full object-contain",
+                                    }
+                                }
+                            }
+                            span { class: "text-xs text-dim", "{project.status}" }
+                        }
+                    }
+                    span {
+                        class: if show_status {
+                            "mt-2 flex items-center gap-3"
+                        } else {
+                            "flex items-center gap-3"
+                        },
+                        if !show_status {
+                            if let Some(logo) = logos::for_project(project.slug) {
+                                span { class: "flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden",
+                                    img {
+                                        src: logo,
+                                        alt: "",
+                                        aria_hidden: "true",
+                                        width: 32,
+                                        height: 32,
+                                        loading: "lazy",
+                                        decoding: "async",
+                                        class: "h-full w-full object-contain",
+                                    }
                                 }
                             }
                         }
-                        span { class: "text-xs text-dim", "{project.status}" }
+                        h3 { class: "block max-w-2xl font-display text-3xl leading-tight text-ink transition-colors duration-150 group-hover:text-rust sm:text-4xl",
+                            "{project.title}"
+                        }
                     }
-                    h3 { class: "mt-2 block max-w-2xl font-display text-3xl leading-tight text-ink transition-colors duration-150 group-hover:text-rust sm:text-4xl",
-                        "{project.title}"
+                    if show_subtitle {
+                        span { class: "mt-2 block max-w-2xl text-sm text-dim", "{project.subtitle}" }
                     }
-                    span { class: "mt-2 block max-w-2xl text-sm text-dim", "{project.subtitle}" }
                     span { class: "mt-4 block max-w-2xl text-base leading-relaxed text-muted", "{project.summary}" }
-                    span { class: "mt-4 flex items-start gap-3 text-sm leading-relaxed text-ink",
-                        span { class: "mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-rust" }
-                        span { "{project.result}" }
+                    if show_result {
+                        span { class: "mt-4 flex items-start gap-3 text-sm leading-relaxed text-ink",
+                            span { class: "mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-rust" }
+                            span { "{project.result}" }
+                        }
                     }
                     span { class: "mt-4 block text-sm text-dim",
                         for (index, tag) in project.tags.iter().enumerate() {
@@ -142,6 +183,10 @@ fn ProjectRow(project: Project) -> Element {
                             }
                             span { "{tag}" }
                         }
+                    }
+                    LanguageCoverage {
+                        slug: project.slug.to_string(),
+                        with_label: true,
                     }
                     span { class: "mt-6 inline-flex items-center gap-2 text-sm text-ink",
                         "{ui.view_project}"
