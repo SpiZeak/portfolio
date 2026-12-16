@@ -16,6 +16,8 @@ pub fn NotesList(
 ) -> Element {
     let locale = use_context::<Locale>();
     let ui = locale.ui;
+    let mut notes = notes;
+    notes.sort_by(|a, b| b.published.cmp(a.published));
     let total = notes.len();
     let visible = match limit {
         Some(limit) => notes.iter().take(limit).copied().collect::<Vec<_>>(),
@@ -30,7 +32,7 @@ pub fn NotesList(
                     to: format!("/notes/{}", note.id),
                     class: "group flex items-start justify-between gap-6 border-b border-hairline py-6 last:border-0",
                     span { class: "min-w-0",
-                        span { class: "block font-display text-2xl leading-tight text-ink transition-colors duration-150 group-hover:text-rust",
+                        h3 { class: "block font-display text-2xl leading-tight text-ink transition-colors duration-150 group-hover:text-rust",
                             "{note.title}"
                         }
                         span { class: "mt-1 block text-sm leading-relaxed text-muted",

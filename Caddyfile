@@ -55,7 +55,7 @@
 	# Fonts, icons, robots, sitemaps, and the social image change rarely.
 	@static path /fonts/* /robots.txt /sitemap.xml /og-default.png /avatar-640.avif /favicon.ico
 	handle @static {
-		header Cache-Control "public, max-age=86400"
+		header Cache-Control "public, max-age=2592000"
 		file_server
 	}
 

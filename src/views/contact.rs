@@ -35,7 +35,7 @@ pub fn ContactPage() -> Element {
 
                     div { class: "border-y border-hairline",
                         div { class: "border-b border-hairline py-8",
-                            p { class: "text-sm text-dim", "{ui.support}" }
+                            p { class: "text-sm text-dim", "{ui.email}" }
                             a {
                                 href: "mailto:{site.email}",
                                 class: "mt-4 inline-flex items-center gap-1.5 text-sm text-ink underline decoration-hairline underline-offset-4 transition-colors duration-150 hover:decoration-rust",

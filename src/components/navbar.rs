@@ -58,6 +58,7 @@ pub fn Navbar(
                             to: link.href,
                             class: "nav-link text-sm text-muted transition-colors duration-150 hover:text-ink",
                             "data-active": if link.href == current_path { "true" } else { "false" },
+                            aria_current: if link.href == current_path { "page" } else { "false" },
                             "{link.label}"
                         }
                     }
@@ -79,7 +80,7 @@ pub fn Navbar(
                     }
                     button {
                         r#type: "button",
-                        class: "grid h-10 w-10 place-items-center text-ink lg:hidden",
+                        class: "grid h-11 w-11 place-items-center text-ink lg:hidden",
                         aria_label: if menu_open() { ui.close_menu } else { ui.open_menu },
                         aria_expanded: if menu_open() { "true" } else { "false" },
                         aria_controls: "mobile-nav",
@@ -106,6 +107,7 @@ pub fn Navbar(
                                     "border-b border-hairline/70 py-3 text-sm text-muted transition-colors duration-150 hover:text-ink"
                                 },
                                 "data-active": if link.href == current_path { "true" } else { "false" },
+                                aria_current: if link.href == current_path { "page" } else { "false" },
                                 onclick: move |_| menu_open.set(false),
                                 "{link.label}"
                             }

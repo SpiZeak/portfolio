@@ -21,7 +21,7 @@ pub fn Footer() -> Element {
                     span { class: "text-xs text-dim", "{site.handle}" }
                 }
                 nav {
-                    aria_label: ui.primary_nav,
+                    aria_label: ui.footer_nav,
                     class: "flex flex-wrap items-center gap-x-5 gap-y-2",
                     for link in locale.nav_links {
                         Link {

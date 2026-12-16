@@ -17,6 +17,8 @@ pub const OG_IMAGE_HEIGHT: u32 = 630;
 pub const PERSON_IMAGE: &str = "/avatar-640.avif";
 /// One entity id across both domains so search engines see one person.
 pub const PERSON_ID: &str = "https://max.trewhitt.au/#person";
+/// Elezta organization entity, referenced by the Person affiliation.
+pub const ELEZTA_ID: &str = "https://elezta.se/#organization";
 
 /// Collapse whitespace and cut at a word boundary.
 pub fn describe(input: &str) -> String {
@@ -82,15 +84,8 @@ pub fn site_graph(locale: &Locale, origin: &str) -> String {
             "name": "Osolo Consultant Group AB",
             "url": "https://osolo.se"
         },
-        "founder": {
-            "@type": "Organization",
-            "name": "Elezta",
-            "url": "https://elezta.se"
-        },
         "affiliation": {
-            "@type": "Organization",
-            "name": "Elezta",
-            "url": "https://elezta.se"
+            "@id": ELEZTA_ID
         },
         "alumniOf": [
             { "@type": "EducationalOrganization", "name": "KYH" },
@@ -122,10 +117,17 @@ pub fn site_graph(locale: &Locale, origin: &str) -> String {
         "inLanguage": language_tag(locale.lang),
         "publisher": { "@id": PERSON_ID }
     });
+    let elezta = json!({
+        "@type": "Organization",
+        "@id": ELEZTA_ID,
+        "name": "Elezta",
+        "url": "https://elezta.se",
+        "founder": { "@id": PERSON_ID }
+    });
 
     json!({
         "@context": "https://schema.org",
-        "@graph": [person, website]
+        "@graph": [person, website, elezta]
     })
     .to_string()
 }
@@ -300,7 +302,16 @@ mod tests {
         let person = &value["@graph"][0];
 
         assert_eq!(person["worksFor"]["name"], "Osolo Consultant Group AB");
-        assert_eq!(person["founder"]["name"], "Elezta");
+        assert!(person["founder"].is_null());
+        assert_eq!(person["affiliation"]["@id"], ELEZTA_ID);
+        let elezta = value["@graph"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|node| node["name"] == "Elezta")
+            .unwrap();
+        assert_eq!(elezta["@type"], "Organization");
+        assert_eq!(elezta["founder"]["@id"], PERSON_ID);
         assert_eq!(person["alumniOf"][0]["name"], "KYH");
         assert_eq!(person["alumniOf"][1]["name"], "Cybergymnasiet");
         assert_eq!(person["hasOccupation"]["name"], "Full-stack web developer");

@@ -26,6 +26,7 @@ import subprocess
 import tempfile
 import threading
 import xml.etree.ElementTree as ET
+from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -127,6 +128,13 @@ def target_file(tree: Path, path: str) -> Path:
     return tree / path.lstrip("/") / "index.html"
 
 
+def refresh_lastmod(path: Path) -> None:
+    today = datetime.now(timezone.utc).date().isoformat()
+    text = path.read_text(encoding="utf-8")
+    text = re.sub(r"<lastmod>[^<]*</lastmod>", f"<lastmod>{today}</lastmod>", text)
+    path.write_text(text, encoding="utf-8")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", required=True, type=Path)
@@ -160,6 +168,7 @@ def main() -> None:
                 (tree / obsolete).unlink(missing_ok=True)
             shutil.copy(root / f"robots-{lang}.txt", tree / "robots.txt")
             shutil.copy(root / f"sitemap-{lang}.xml", tree / "sitemap.xml")
+            refresh_lastmod(tree / "sitemap.xml")
 
             for path in paths:
                 url = f"{local_origin}{path}?lang={lang}"

@@ -40,7 +40,7 @@ pub fn Hero() -> Element {
                 div { class: "grid gap-14 lg:grid-cols-[minmax(0,1.35fr)_minmax(17rem,0.65fr)] lg:gap-20",
                     div {
                         p { class: "rise-in text-sm text-muted", "{site.role}" }
-                        h1 { class: "rise-in rise-in-delay-1 mt-5 max-w-3xl font-display text-5xl font-normal {heading_leading} tracking-tight text-balance text-ink sm:text-6xl lg:text-7xl",
+                        h1 { class: "mt-5 max-w-3xl font-display text-5xl font-normal {heading_leading} tracking-tight text-balance text-ink sm:text-6xl lg:text-7xl",
                             {headline}
                         }
                         p { class: "rise-in rise-in-delay-2 mt-7 max-w-xl text-base leading-relaxed text-muted sm:text-lg",
@@ -58,7 +58,7 @@ pub fn Hero() -> Element {
                         }
                     }
 
-                    aside { class: "rise-in rise-in-delay-2 lg:pt-1",
+                    aside { class: "lg:pt-1",
                         div { class: "grid gap-3 sm:grid-cols-[20rem_minmax(0,1fr)] sm:items-start sm:gap-8 lg:block lg:max-w-[20rem]",
                             figure { class: "max-w-[20rem]",
                                 img {

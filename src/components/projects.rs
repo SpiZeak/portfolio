@@ -106,7 +106,6 @@ fn ProjectRow(project: Project) -> Element {
             id: format!("project-card-{}", project.slug),
             to: href,
             class: "project-row group block w-full border-b border-hairline py-10 text-left",
-            span { class: "sr-only", "{ui.view_project}: " }
             span { class: "grid gap-6 lg:grid-cols-[0.42fr_0.58fr] lg:items-center lg:gap-10",
                 ProjectThumb { project }
                 span { class: "block min-w-0",
@@ -127,7 +126,7 @@ fn ProjectRow(project: Project) -> Element {
                         }
                         span { class: "text-xs text-dim", "{project.status}" }
                     }
-                    span { class: "mt-2 block max-w-2xl font-display text-3xl leading-tight text-ink transition-colors duration-150 group-hover:text-rust sm:text-4xl",
+                    h3 { class: "mt-2 block max-w-2xl font-display text-3xl leading-tight text-ink transition-colors duration-150 group-hover:text-rust sm:text-4xl",
                         "{project.title}"
                     }
                     span { class: "mt-2 block max-w-2xl text-sm text-dim", "{project.subtitle}" }
