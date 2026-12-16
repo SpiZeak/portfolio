@@ -208,6 +208,14 @@ pub const NOTES: &[Note] = &[
         updated: "2026-12-11",
         body: "Elezta är en produkt på tre ytor: appen för kontor och fält, den interna adminpanelen och den publika marknadssajten. De delar ett Supabase-projekt, ett Postgres-schema och en auth-modell. Appen äger schemat, admin använder samma tabeller och edge-funktioner, och marknadssajten ligger kvar på Cloudflare Pages. Varje extern leverantör (Fortnox, Stripe, MCP) anropas från en edge-funktion, så ingen leverantörshemlighet når webbläsaren. Det svåra är inte uppdelningen, utan att hålla kopiorna ärliga: delade hjälpare och migreringar kan glida isär när de bor i två repon. Riktningen är ett gemensamt paket plus CI-kontroller som jämför speglade filer före deploy.",
     },
+    Note {
+        id: "sketch-mcp-rust-rewrite",
+        title: "Att läsa Sketch-filer utan Sketch",
+        summary: "Hur Sketch MCP Server avkodar stora Sketch-dokument tolerant, håller skrymmande JSON lat och renderar dem med resvg.",
+        published: "2026-12-16",
+        updated: "2026-12-16",
+        body: "Sketch MCP Server började som en MCP-server i TypeScript som packade upp varje fil i ett .sketch-arkiv till /tmp och parsade JSON för hand. Version 2 är en Rust-omskrivning på rmcp, resvg och HarfRust. Lagerträdet avkodas till typade structar, men fält som style, attributedString, points och overrides ligger kvar som rå JSON tills ett verktyg frågar efter dem, så ett dokument med 26 000 lager och 74 MB JSON laddas på cirka 190 ms med 84 MiB toppminne, mot 255 till 427 ms och 405 till 465 MiB i den gamla servern. Avkodningen är medvetet tolerant: ett värde av fel typ faller tillbaka till sitt standardvärde och en oläsbar sida hoppas över, så ett udda värde från en plugin kan inte göra hela filen oläsbar. PNG-utdata ritas med resvg, med text formad av HarfRust så att radbrytning och stacklayout tar hänsyn till kerning och ligaturer; allt renderaren approximerar listas som en varning i resultatets metadata. Frames klipper sitt innehåll som standard, precis som i Sketch, och getNodeCss skriver overflow: hidden för dem. Testfixturen är skriven på engelska och är cirka 3,5 MB, ned från 75 MB, så CI förblir snabb.",
+    },
 ];
 
 pub const NOTES_SECTION: SectionCopy = SectionCopy {
@@ -467,7 +475,7 @@ pub const TECHNOLOGIES: &[Technology] = &[
             },
             GroupFact {
                 label: "Används i",
-                value: "DevWP, Gasjakten, Växtquizet, Elbil, Lumitide",
+                value: "DevWP, Gasjakten, Växtquizet, Elbil, Lumitide, Sketch MCP Server",
             },
             GroupFact {
                 label: "Körs på",
@@ -491,12 +499,13 @@ pub const TECHNOLOGIES: &[Technology] = &[
             },
             TechnologySection {
                 title: "Hur jag använder det",
-                body: "DevWP är en enda Rust-binär med Dioxus-gränssnitt. Gasjakten kör samma skrapkärna i en Cloudflare Worker och en Axum-server. Växtquizet och Maxade Prints är Dioxus fullstack-appar med SQLite, och Elbil är Ariel OS-firmware på en nRF54L15.",
+                body: "DevWP är en enda Rust-binär med Dioxus-gränssnitt. Gasjakten kör samma skrapkärna i en Cloudflare Worker och en Axum-server. Växtquizet och Maxade Prints är Dioxus fullstack-appar med SQLite, Elbil är Ariel OS-firmware på en nRF54L15, och Sketch MCP Server ger AI-verktyg åtkomst till Sketch-filer över MCP.",
                 points: &[
                     "DevWP: Docker Engine API, Dioxus-gränssnitt och en binär för skrivbordet",
                     "Gasjakten: delade leverantörsskrapare i en Cloudflare Worker och en Axum-server",
                     "Växtquizet och Maxade Prints: Dioxus fullstack, SQLite och Axum",
                     "Elbil: async Rust på Ariel OS med Embassy och probe-rs",
+                    "Sketch MCP Server: tolerant Sketch-parsning, 20 MCP-verktyg och resvg-rendering",
                 ],
             },
             TechnologySection {
@@ -531,6 +540,10 @@ pub const TECHNOLOGIES: &[Technology] = &[
             Link {
                 label: "Elbil",
                 href: "/work/embedded-rust",
+            },
+            Link {
+                label: "Sketch MCP Server",
+                href: "/work/sketch-mcp-server",
             },
         ],
         links: &[

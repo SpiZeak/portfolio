@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Sketch MCP Server">
+  <title>Sketch MCP Server</title>
+  <rect width="32" height="32" rx="3" fill="#1c1917"/>
+  <path fill="#d97745" d="M16 6 25 13 16 26 7 13Z"/>
+  <path fill="#f3ede3" d="M16 6 20.5 13H11.5Z"/>
+  <path fill="#b6aa9c" fill-opacity=".8" d="M7 13h4.5L16 26Z"/>
+  <path fill="#b6aa9c" fill-opacity=".8" d="M25 13h-4.5L16 26Z"/>
+</svg>

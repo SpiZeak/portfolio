@@ -98,6 +98,13 @@ const DEVWP: &[DeviceShot] = &[shot(
     800,
 )];
 
+const SKETCH_MCP_SERVER_COVER: DeviceShot = shot(
+    Device::Desktop,
+    asset!("/assets/images/work/sketch-mcp-server/cover.webp"),
+    1440,
+    900,
+);
+
 const SPIRA_BOTANIK: &[DeviceShot] = &[
     shot(
         Device::Desktop,
@@ -266,6 +273,16 @@ const NINJATAY: &[DeviceShot] = &[
     ),
 ];
 
+/// Wide cover image for project cards and social metadata. Website projects
+/// use their desktop screenshot; projects without a gallery can define a cover
+/// without adding it to the device gallery.
+pub fn cover(slug: &str) -> Option<&'static DeviceShot> {
+    match slug {
+        "sketch-mcp-server" => Some(&SKETCH_MCP_SERVER_COVER),
+        _ => for_slug(slug).first(),
+    }
+}
+
 /// Screenshot set for a project slug. Projects without a public website return
 /// an empty slice and render without the gallery.
 pub fn for_slug(slug: &str) -> &'static [DeviceShot] {
@@ -316,10 +333,20 @@ mod tests {
 
     #[test]
     fn projects_without_a_website_have_no_gallery() {
+        assert!(for_slug("sketch-mcp-server").is_empty());
         assert!(for_slug("upstream-rust").is_empty());
         assert!(for_slug("embedded-rust").is_empty());
         assert!(for_slug("enterprise-wordpress").is_empty());
         assert!(for_slug("missing").is_empty());
+    }
+
+    #[test]
+    fn projects_without_a_gallery_still_have_a_cover() {
+        let shot = cover("sketch-mcp-server").expect("cover");
+        assert_eq!((shot.width, shot.height), (1440, 900));
+        assert!(for_slug("sketch-mcp-server").is_empty());
+        assert_eq!(cover("devwp").map(|shot| (shot.width, shot.height)), Some((1200, 800)));
+        assert!(cover("missing").is_none());
     }
 
     #[test]

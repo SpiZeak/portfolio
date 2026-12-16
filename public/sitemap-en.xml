@@ -58,6 +58,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://max.trewhitt.se/work/elezta"/>
   </url>
   <url>
+    <loc>https://max.trewhitt.au/work/sketch-mcp-server</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://max.trewhitt.au/work/sketch-mcp-server"/>
+    <xhtml:link rel="alternate" hreflang="sv-SE" href="https://max.trewhitt.se/work/sketch-mcp-server"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://max.trewhitt.se/work/sketch-mcp-server"/>
+  </url>
+  <url>
     <loc>https://max.trewhitt.au/work/spira-botanik</loc>
     <lastmod>2026-12-15</lastmod>
     <xhtml:link rel="alternate" hreflang="en-AU" href="https://max.trewhitt.au/work/spira-botanik"/>
@@ -182,6 +189,13 @@
     <xhtml:link rel="alternate" hreflang="en-AU" href="https://max.trewhitt.au/notes/elezta-three-surfaces"/>
     <xhtml:link rel="alternate" hreflang="sv-SE" href="https://max.trewhitt.se/notes/elezta-three-surfaces"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://max.trewhitt.se/notes/elezta-three-surfaces"/>
+  </url>
+  <url>
+    <loc>https://max.trewhitt.au/notes/sketch-mcp-rust-rewrite</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://max.trewhitt.au/notes/sketch-mcp-rust-rewrite"/>
+    <xhtml:link rel="alternate" hreflang="sv-SE" href="https://max.trewhitt.se/notes/sketch-mcp-rust-rewrite"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://max.trewhitt.se/notes/sketch-mcp-rust-rewrite"/>
   </url>
   <url>
     <loc>https://max.trewhitt.au/stack/rust</loc>

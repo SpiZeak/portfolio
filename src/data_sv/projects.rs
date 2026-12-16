@@ -42,6 +42,38 @@ pub const PROJECTS: &[Project] = &[
         ],
     },
     Project {
+        slug: "sketch-mcp-server",
+        title: "Sketch MCP Server",
+        subtitle: "En MCP-server som ger AI-verktyg struktur, stilar och renderingar från Sketch-filer",
+        status: "Öppen källkod",
+        role: "Skapare och underhållare",
+        period: "Pågående",
+        team: "Solo",
+        result: "En Rust-omskrivning som laddar Sketch-dokument på 74 MB på cirka 190 ms med 84 MiB toppminne och renderar riktiga PNG:er.",
+        related_notes: &["sketch-mcp-rust-rewrite"],
+        categories: &[ProjectCategory::RustSystems, ProjectCategory::OpenSource],
+        summary: "En MCP-server i Rust som laddar .sketch-filer och ger AI-verktyg deras struktur, stilar, text, design tokens, CSS samt renderade PNG- och SVG-bilder, för arbetsflöden från design till kod.",
+        tags: &["Rust", "MCP", "Sketch", "resvg", "Tokio"],
+        problem: "En .sketch-fil är ett zip-arkiv med JSON. Läst direkt måste en AI packa upp det och tolka formatet själv: färger är flyttal mellan 0 och 1, stilar och symboler är interna ID:n, stackar följer Sketches egna regler, och den enda bilden är den lilla förhandsvisning Sketch sparar. Stora dokument får inte plats alls: ett med 26 000 lager innehåller 74 MB JSON.",
+        solution: "Servern behåller de 17 ursprungliga verktygsnamnen och lägger till design tokens, CSS och komponentspecifikationer. Den avkodar lagerträd till typade structar medan skrymmande fält ligger kvar som rå JSON tills ett verktyg behöver dem, exponerar 20 verktyg över stdio eller Streamable HTTP och renderar PNG och SVG med resvg och HarfRust. Sketch 2025+ med frames, stackar, varianter och färgvariabler läses vid sidan av äldre artboards; frames klipper sitt innehåll som standard, precis som i Sketch, och CSS-utdata speglar det med overflow: hidden.",
+        highlights: &[
+            "Rust-omskrivning av TypeScript-servern 1.x: cirka 190 ms för att ladda ett dokument på 74 MB med 84 MiB toppminne, mot 255–427 ms och 405–465 MiB",
+            "20 MCP-verktyg: struktur, sökning, symboler, varianter, getDesignTokens som JSON eller CSS, getNodeCss, getComponentSpec och renderNodeAsBase64",
+            "Renderaren hanterar skuggor, blur, klippning av frames, formaterade textruns, symbol-overrides och Sketch 2025+ stackar; inre skuggor och text på bana rapporteras som varningar",
+            "Fem förbyggda binärer, ett taggat utgivningsflöde, robusthetstester som muterar riktiga dokument och en engelsk testfixture på 3,5 MB",
+        ],
+        links: &[
+            Link {
+                label: "Källkod",
+                href: "https://github.com/SpiZeak/sketch-mcp-server",
+            },
+            Link {
+                label: "Utgåvor",
+                href: "https://github.com/SpiZeak/sketch-mcp-server/releases",
+            },
+        ],
+    },
+    Project {
         slug: "spira-botanik",
         title: "Spira Botanik",
         subtitle: "Ett svenskt växtbibliotek med en engelsk upplaga",

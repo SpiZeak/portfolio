@@ -89,7 +89,7 @@ because Chromium is installed and every route is rendered once.
 - `assets/images/work/{slug}/` - responsive screenshots for each live site.
 - `public/fonts/` - self-hosted Instrument Serif and Inter subsets.
 - `public/robots-en.txt` and `public/robots-sv.txt` - host-specific robots files.
-- `public/sitemap-en.xml` and `public/sitemap-sv.xml` - 28 URLs per locale with
+- `public/sitemap-en.xml` and `public/sitemap-sv.xml` - 30 URLs per locale with
   hreflang alternates and Swedish `x-default`.
 - `public/og-default.png` - 1200x630 social card for pages without a screenshot.
 - `public/avatar-640.avif` - stable portrait used by Person JSON-LD.

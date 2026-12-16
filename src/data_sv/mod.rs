@@ -319,7 +319,7 @@ mod tests {
                 .filter(|project| project.is_open_source())
                 .map(|project| project.slug)
                 .collect::<Vec<_>>();
-            assert_eq!(open_source, vec!["upstream-rust"]);
+            assert_eq!(open_source, vec!["sketch-mcp-server", "upstream-rust"]);
         }
     }
 

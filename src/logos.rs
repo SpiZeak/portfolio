@@ -7,6 +7,7 @@
 use dioxus::prelude::*;
 
 pub const DEVWP: Asset = asset!("/assets/images/logos/devwp.png");
+const SKETCH_MCP_SERVER: Asset = asset!("/assets/images/logos/sketch-mcp-server.svg");
 const ELEZTA: Asset = asset!("/assets/images/logos/elezta.svg");
 const SPIRA_BOTANIK: Asset = asset!("/assets/images/logos/spira-botanik.svg");
 const VAXT_QUIZET: Asset = asset!("/assets/images/logos/vaxtquizet.png");
@@ -26,6 +27,7 @@ const CYBERGYMNASIET: Asset = asset!("/assets/images/logos/cybergymnasiet.svg");
 pub fn for_project(slug: &str) -> Option<Asset> {
     match slug {
         "devwp" => Some(DEVWP),
+        "sketch-mcp-server" => Some(SKETCH_MCP_SERVER),
         "elezta" => Some(ELEZTA),
         "spira-botanik" => Some(SPIRA_BOTANIK),
         "vaxtquizet" => Some(VAXT_QUIZET),
@@ -69,6 +71,7 @@ mod tests {
     fn live_sites_have_logos() {
         for slug in [
             "devwp",
+            "sketch-mcp-server",
             "elezta",
             "spira-botanik",
             "vaxtquizet",

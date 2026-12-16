@@ -168,7 +168,7 @@ fn ProjectThumb(project: Project) -> Element {
     let frame_class =
         "h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]";
 
-    if let Some(shot) = shots.first() {
+    if let Some(shot) = screenshots::cover(project.slug) {
         let alt = format!("{}: {}", ui.screenshot_label, project.title);
         let mut srcset = String::new();
         if let Some(mobile) = shots

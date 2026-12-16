@@ -35,6 +35,9 @@ pub use devwp::DevWpCaseStudy;
 mod elezta_architecture;
 pub use elezta_architecture::EleztaArchitecture;
 
+mod sketch_mcp;
+pub use sketch_mcp::SketchMcpCaseStudy;
+
 mod groups;
 pub use groups::GroupsList;
 

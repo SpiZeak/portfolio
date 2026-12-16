@@ -568,6 +568,14 @@ pub const NOTES: &[Note] = &[
         updated: "2026-12-11",
         body: "Elezta is one product on three surfaces: the app for office and field work, the internal admin panel, and the public marketing site. They share one Supabase project, one Postgres schema, and one auth model. The app owns the schema, admin uses the same tables and edge functions, and the marketing site stays on Cloudflare Pages. Every external provider (Fortnox, Stripe, MCP) is called from an edge function, so no provider secret reaches the browser. The hard part is not the split, it is keeping the copies honest: shared helpers and migrations can drift when they live in two repositories. The direction is a single shared package plus CI checks that compare mirrored files before a deploy.",
     },
+    Note {
+        id: "sketch-mcp-rust-rewrite",
+        title: "Reading Sketch files without Sketch",
+        summary: "How Sketch MCP Server decodes large Sketch documents leniently, keeps bulky JSON lazy, and renders them with resvg.",
+        published: "2026-12-16",
+        updated: "2026-12-16",
+        body: "Sketch MCP Server started as a TypeScript MCP server that extracted every file in a .sketch archive to /tmp and parsed the JSON by hand. Version 2 is a Rust rewrite on rmcp, resvg, and HarfRust. The layer tree is decoded into typed structs, but fields such as style, attributedString, points, and overrides stay raw JSON until a tool asks for them, so a document with 26,000 layers and 74 MB of JSON loads in about 190 ms with 84 MiB peak memory, against 255 to 427 ms and 405 to 465 MiB in the old server. Decoding is deliberately lenient: a value of the wrong type falls back to its default and an unreadable page is skipped, so one odd value written by a plugin cannot make the whole file unreadable. PNG output is drawn with resvg, with text shaped by HarfRust so wrapping and stack layout account for kerning and ligatures; anything the renderer approximates is listed as a warning in the result metadata. Frames clip their content by default, as in Sketch, and getNodeCss emits overflow: hidden for them. The test fixture is written in English and is about 3.5 MB, down from 75 MB, so CI stays quick.",
+    },
 ];
 
 pub const NOTES_SECTION: SectionCopy = SectionCopy {
@@ -730,6 +738,38 @@ pub const PROJECTS: &[Project] = &[
             Link {
                 label: "app.elezta.se",
                 href: "https://app.elezta.se",
+            },
+        ],
+    },
+    Project {
+        slug: "sketch-mcp-server",
+        title: "Sketch MCP Server",
+        subtitle: "An MCP server that gives AI tools the structure, styles, and renders of Sketch files",
+        status: "Open source",
+        role: "Creator & maintainer",
+        period: "Ongoing",
+        team: "Solo",
+        result: "A Rust rewrite that loads 74 MB Sketch documents in about 190 ms with 84 MiB peak memory and renders real PNGs.",
+        related_notes: &["sketch-mcp-rust-rewrite"],
+        categories: &[ProjectCategory::RustSystems, ProjectCategory::OpenSource],
+        summary: "An MCP server in Rust that loads .sketch files and exposes their structure, styles, text, design tokens, CSS, and rendered PNG or SVG images to AI tools, for design-to-code workflows.",
+        tags: &["Rust", "MCP", "Sketch", "resvg", "Tokio"],
+        problem: "A .sketch file is a zip archive of JSON. Read directly, an AI has to unpack it and interpret the format itself: colours are floats between 0 and 1, styles and symbols are internal IDs, stacks follow Sketch's own rules, and the only picture is the small preview Sketch saves. Large documents do not fit at all: one with 26,000 layers holds 74 MB of JSON.",
+        solution: "The server keeps the 17 original tool names and adds design tokens, CSS, and component specs. It decodes layer trees into typed structs while keeping bulky fields as raw JSON until a tool needs them, serves 20 tools over stdio or Streamable HTTP, and renders PNG and SVG with resvg and HarfRust. Sketch 2025+ frames, stacks, variants, and colour variables are read alongside older artboards; frames clip their content by default, as in Sketch, and the CSS output mirrors that with overflow: hidden.",
+        highlights: &[
+            "Rust rewrite of the TypeScript 1.x server: about 190 ms to load a 74 MB document with 84 MiB peak memory, against 255–427 ms and 405–465 MiB",
+            "20 MCP tools: structure, search, symbols, variants, getDesignTokens as JSON or CSS, getNodeCss, getComponentSpec, and renderNodeAsBase64",
+            "Renderer handles shadows, blur, frame clipping, styled text runs, symbol overrides, and Sketch 2025+ stacks; inner shadows and text on paths are reported as warnings",
+            "Five prebuilt binaries, a tagged release workflow, robustness tests that mutate real documents, and a 3.5 MB English test fixture",
+        ],
+        links: &[
+            Link {
+                label: "Source",
+                href: "https://github.com/SpiZeak/sketch-mcp-server",
+            },
+            Link {
+                label: "Releases",
+                href: "https://github.com/SpiZeak/sketch-mcp-server/releases",
             },
         ],
     },
@@ -1233,7 +1273,7 @@ pub const TECHNOLOGIES: &[Technology] = &[
             },
             GroupFact {
                 label: "Used in",
-                value: "DevWP, Gasjakten, Växtquizet, Elbil, Lumitide",
+                value: "DevWP, Gasjakten, Växtquizet, Elbil, Lumitide, Sketch MCP Server",
             },
             GroupFact {
                 label: "Runs on",
@@ -1257,12 +1297,13 @@ pub const TECHNOLOGIES: &[Technology] = &[
             },
             TechnologySection {
                 title: "How I use it",
-                body: "DevWP is a single Rust binary with a Dioxus UI. Gasjakten runs the same scraper core in a Cloudflare Worker and an Axum server. Växtquizet and Maxade Prints are Dioxus fullstack apps with SQLite, and Elbil is Ariel OS firmware on an nRF54L15.",
+                body: "DevWP is a single Rust binary with a Dioxus UI. Gasjakten runs the same scraper core in a Cloudflare Worker and an Axum server. Växtquizet and Maxade Prints are Dioxus fullstack apps with SQLite, Elbil is Ariel OS firmware on an nRF54L15, and Sketch MCP Server exposes Sketch files to AI tools over MCP.",
                 points: &[
                     "DevWP: Docker Engine API, a Dioxus UI, and one binary for desktop",
                     "Gasjakten: shared provider scrapers in a Cloudflare Worker and an Axum server",
                     "Växtquizet and Maxade Prints: Dioxus fullstack, SQLite, and Axum",
                     "Elbil: async Rust on Ariel OS with Embassy and probe-rs",
+                    "Sketch MCP Server: lenient Sketch parsing, 20 MCP tools, and resvg rendering",
                 ],
             },
             TechnologySection {
@@ -1297,6 +1338,10 @@ pub const TECHNOLOGIES: &[Technology] = &[
             Link {
                 label: "Elbil",
                 href: "/work/embedded-rust",
+            },
+            Link {
+                label: "Sketch MCP Server",
+                href: "/work/sketch-mcp-server",
             },
         ],
         links: &[

@@ -5,7 +5,7 @@ use dioxus::prelude::*;
 
 use crate::components::{
     ActionLink, ActionVariant, Breadcrumbs, Crumb, DeviceGallery, EleztaArchitecture, Icon,
-    IconName, PageMeta, RelatedNotes,
+    IconName, PageMeta, RelatedNotes, SketchMcpCaseStudy,
 };
 use crate::data::Locale;
 use crate::{logos, screenshots, seo, site_urls};
@@ -26,14 +26,12 @@ pub fn ProjectPage(slug: String) -> Element {
     let previous = projects[(index + projects.len() - 1) % projects.len()];
     let next = projects[(index + 1) % projects.len()];
     let screens = screenshots::for_slug(project.slug);
-    let screenshot = screens
-        .iter()
-        .find(|shot| shot.device == screenshots::Device::Desktop);
-    let og_image = screenshot.map(|shot| shot.src.to_string());
+    let cover = screenshots::cover(project.slug);
+    let og_image = cover.map(|shot| shot.src.to_string());
     let has_og_image = og_image.is_some();
     let og_image_alt = has_og_image.then(|| format!("{}: {}", ui.screenshot_label, project.title));
-    let og_image_width = has_og_image.then_some(1440);
-    let og_image_height = has_og_image.then_some(900);
+    let og_image_width = cover.map(|shot| shot.width);
+    let og_image_height = cover.map(|shot| shot.height);
     let origin =
         site_urls::resolve_for_lang(&format!("/work/{}", project.slug), locale.lang).origin;
     let json_ld = seo::creative_work_json(&locale, &project, &origin);
@@ -148,6 +146,10 @@ pub fn ProjectPage(slug: String) -> Element {
 
                 if project.slug == "elezta" {
                     EleztaArchitecture {}
+                }
+
+                if project.slug == "sketch-mcp-server" {
+                    SketchMcpCaseStudy {}
                 }
 
                 div { class: "mt-16 grid gap-10 border-t border-hairline pt-10 lg:grid-cols-[0.36fr_0.64fr] lg:gap-16",
