@@ -16,7 +16,7 @@ pub fn TemplateSection() -> Element {
     rsx! {
         section {
             id: "{template.id}",
-            class: "scroll-mt-24 border-t border-hairline py-20 sm:py-28",
+            class: "scroll-mt-24 py-20 sm:py-28",
             div { class: "mx-auto max-w-[1200px] px-6 sm:px-8 lg:px-12",
                 div { class: "border border-hairline bg-panel p-6 sm:p-10 lg:p-12",
                     div { class: "grid gap-10 lg:grid-cols-[0.52fr_0.48fr] lg:items-center lg:gap-16",
@@ -64,7 +64,7 @@ pub fn TemplateSection() -> Element {
                         }
                     }
 
-                    div { class: "mt-10 flex flex-col gap-3 border-t border-hairline pt-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8",
+                    div { class: "mt-8 flex flex-col gap-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8",
                         p { class: "text-xs text-dim", "{template.built_with_label}" }
                         div { class: "flex flex-wrap items-center gap-x-6 gap-y-2",
                             for link in template.built_with {

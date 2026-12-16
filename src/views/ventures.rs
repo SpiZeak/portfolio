@@ -39,7 +39,7 @@ pub fn VenturesPage() -> Element {
                     GroupsList {}
                 }
 
-                div { class: "mt-16 grid gap-8 border-t border-hairline pt-10 lg:grid-cols-[0.34fr_0.66fr] lg:gap-16",
+                div { class: "mt-16 grid gap-8 lg:grid-cols-[0.34fr_0.66fr] lg:gap-16",
                     div {
                         h2 { class: "font-display text-2xl leading-tight text-ink",
                             "{ui.contact_consulting}"

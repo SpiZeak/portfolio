@@ -72,7 +72,7 @@ pub fn Hero() -> Element {
                                     fetchpriority: "high",
                                     class: "aspect-square w-full border border-hairline object-cover",
                                 }
-                                figcaption { class: "mt-4 flex items-baseline justify-between gap-4 border-t border-hairline pt-3",
+                                figcaption { class: "mt-3 flex items-baseline justify-between gap-4",
                                     span { class: "text-sm text-ink", "{site.name}" }
                                     span { class: "text-xs text-dim", "{site.handle}" }
                                 }
@@ -87,7 +87,7 @@ pub fn Hero() -> Element {
                                     href: devwp.releases_url,
                                     target: "_blank",
                                     rel: "noopener noreferrer",
-                                    class: "group mt-3 flex items-center justify-between gap-4 border-t border-hairline pt-4 sm:mt-0 lg:mt-6",
+                                    class: "group mt-4 flex items-center justify-between gap-4 sm:mt-0 lg:mt-6",
                                     span { class: "flex items-center gap-2.5",
                                         span { class: "status-pulse h-1.5 w-1.5 shrink-0 rounded-full bg-rust" }
                                         span {

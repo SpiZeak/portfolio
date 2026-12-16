@@ -21,11 +21,11 @@ pub fn StackSection() -> Element {
                 "{locale.stack_section.title}"
             }
 
-            div { class: "mt-5 border-t border-hairline",
+            div { class: "mt-5",
                 for group in locale.stack_groups {
                     div {
                         key: "{group.label}",
-                        class: "grid gap-4 border-b border-hairline py-7 sm:py-8 lg:grid-cols-[0.22fr_0.44fr_0.34fr] lg:items-start lg:gap-12",
+                        class: "grid gap-4 py-7 sm:py-8 lg:grid-cols-[0.22fr_0.44fr_0.34fr] lg:items-start lg:gap-12",
                         h3 { class: "text-xs uppercase tracking-[0.18em] text-dim lg:pt-1",
                             "{group.label}"
                         }
@@ -36,7 +36,7 @@ pub fn StackSection() -> Element {
                                         {icon}
                                     } else {
                                         span {
-                                            class: "h-px w-3 shrink-0 bg-hairline",
+                                            class: "h-1 w-1 shrink-0 rounded-full bg-dim",
                                             aria_hidden: "true",
                                         }
                                     }

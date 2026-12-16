@@ -49,10 +49,7 @@ pub fn DevWpPage() -> Element {
                     ],
                     logo: Some(logos::DEVWP),
                 }
-                LanguageCoverage {
-                    slug: "devwp".to_string(),
-                    with_label: true,
-                }
+                LanguageCoverage { slug: "devwp".to_string() }
                 DevWpCaseStudy {}
             }
         }

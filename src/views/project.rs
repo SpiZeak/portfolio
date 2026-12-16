@@ -92,7 +92,7 @@ pub fn ProjectPage(slug: String) -> Element {
                             "{project.summary}"
                         }
                         dl {
-                            class: "mt-6 grid max-w-xl grid-cols-2 gap-x-6 gap-y-4 border-y border-hairline py-4 sm:grid-cols-3",
+                            class: "mt-8 grid max-w-xl grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3",
                             aria_label: ui.project_at_a_glance,
                             div {
                                 dt { class: "text-xs text-dim", "{ui.role}" }
@@ -108,10 +108,7 @@ pub fn ProjectPage(slug: String) -> Element {
                             }
                         }
                         p { class: "mt-5 text-sm text-dim", "{tag_line}" }
-                        LanguageCoverage {
-                            slug: project.slug.to_string(),
-                            with_label: true,
-                        }
+                        LanguageCoverage { slug: project.slug.to_string() }
                     }
 
                     aside { class: "lg:pt-1",
@@ -136,7 +133,7 @@ pub fn ProjectPage(slug: String) -> Element {
 
                 if !screens.is_empty() {
                     section {
-                        class: "mt-14 border-t border-hairline pt-10",
+                        class: "mt-16",
                         aria_labelledby: "screenshots-title",
                         h2 {
                             id: "screenshots-title",
@@ -158,7 +155,7 @@ pub fn ProjectPage(slug: String) -> Element {
                     SketchMcpCaseStudy {}
                 }
 
-                div { class: "mt-16 grid gap-10 border-t border-hairline pt-10 lg:grid-cols-[0.36fr_0.64fr] lg:gap-16",
+                div { class: "mt-16 grid gap-10 lg:grid-cols-[0.36fr_0.64fr] lg:gap-16",
                     div {
                         h2 { class: "font-display text-2xl text-ink", "{ui.problem}" }
                         p { class: "mt-3 text-base leading-relaxed text-muted", "{project.problem}" }
@@ -170,7 +167,7 @@ pub fn ProjectPage(slug: String) -> Element {
                 }
 
                 section {
-                    class: "mt-12 border-t border-hairline pt-10",
+                    class: "mt-16",
                     aria_labelledby: "highlights-title",
                     h2 {
                         id: "highlights-title",
@@ -194,7 +191,7 @@ pub fn ProjectPage(slug: String) -> Element {
                 }
 
                 if project.is_open_source() {
-                    div { class: "mt-12 flex flex-col gap-4 border-t border-hairline pt-6 sm:flex-row sm:items-center sm:justify-between sm:gap-8",
+                    div { class: "mt-12 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-8",
                         p { class: "max-w-xl text-sm leading-relaxed text-muted",
                             "{ui.support_open_source}"
                         }
@@ -211,7 +208,7 @@ pub fn ProjectPage(slug: String) -> Element {
                 }
 
                 nav {
-                    class: "mt-16 grid gap-6 border-t border-hairline pt-8 sm:grid-cols-2",
+                    class: "mt-16 grid gap-6 sm:grid-cols-2",
                     aria_label: ui.project_navigation,
                     Link {
                         to: format!("/work/{}", previous.slug),

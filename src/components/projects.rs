@@ -80,7 +80,7 @@ pub fn ProjectList(
             }
         }
 
-        div { class: "mt-10 border-t border-hairline",
+        div { class: "mt-8",
             for project in filtered() {
                 ProjectRow {
                     key: "{project.slug}",
@@ -117,7 +117,7 @@ fn ProjectRow(
         Link {
             id: format!("project-card-{}", project.slug),
             to: href,
-            class: "project-row group block w-full border-b border-hairline py-10 text-left",
+            class: "project-row group block w-full py-8 text-left",
             span { class: "grid gap-6 lg:grid-cols-[0.42fr_0.58fr] lg:items-center lg:gap-10",
                 ProjectThumb { project }
                 span { class: "block min-w-0",
@@ -184,10 +184,7 @@ fn ProjectRow(
                             span { "{tag}" }
                         }
                     }
-                    LanguageCoverage {
-                        slug: project.slug.to_string(),
-                        with_label: true,
-                    }
+                    LanguageCoverage { slug: project.slug.to_string() }
                     span { class: "mt-6 inline-flex items-center gap-2 text-sm text-ink",
                         "{ui.view_project}"
                         Icon {

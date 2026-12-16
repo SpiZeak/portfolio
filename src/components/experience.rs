@@ -15,7 +15,7 @@ pub fn ExperienceSection() -> Element {
     rsx! {
         section {
             id: "experience",
-            class: "mt-16 border-t border-hairline pt-16 sm:mt-20 sm:pt-20",
+            class: "mt-16 sm:mt-20",
             "aria-labelledby": "experience-title",
             div { class: "grid gap-12 lg:grid-cols-[0.62fr_0.38fr] lg:gap-16",
                 div {
@@ -24,7 +24,7 @@ pub fn ExperienceSection() -> Element {
                         class: "font-display text-3xl leading-tight text-ink sm:text-4xl",
                         "{ui.experience}"
                     }
-                    ol { class: "mt-8 border-t border-hairline",
+                    ol { class: "mt-6",
                         for entry in bio.experience {
                             ExperienceRow {
                                 key: "{entry.company}-{entry.period}",
@@ -43,7 +43,7 @@ pub fn ExperienceSection() -> Element {
                         class: "font-display text-3xl leading-tight text-ink sm:text-4xl",
                         "{ui.education}"
                     }
-                    ol { class: "mt-8 border-t border-hairline",
+                    ol { class: "mt-6",
                         for entry in bio.education {
                             EducationRow {
                                 key: "{entry.school}",
@@ -66,7 +66,7 @@ fn ExperienceRow(entry: Experience) -> Element {
     let has_current = entry.current && period_current == ui.present;
 
     rsx! {
-        li { class: "grid gap-3 border-b border-hairline py-5 sm:grid-cols-[0.26fr_0.74fr] sm:gap-6",
+        li { class: "grid gap-3 py-5 sm:grid-cols-[0.26fr_0.74fr] sm:gap-6",
             div { class: "sm:pt-1",
                 span { class: "text-sm text-dim",
                     if has_current {
@@ -102,7 +102,7 @@ fn EducationRow(entry: Education) -> Element {
     let ui = use_context::<Locale>().ui;
 
     rsx! {
-        li { class: "border-b border-hairline py-5",
+        li { class: "py-5",
             p { class: "text-sm text-dim", "{entry.period}" }
             div { class: "mt-2 flex items-center gap-3",
                 CompanyMark { name: entry.school.to_string() }

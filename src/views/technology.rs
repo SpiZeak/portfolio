@@ -63,7 +63,7 @@ pub fn TechnologyPage(slug: String) -> Element {
                 }
 
                 dl {
-                    class: "mt-8 grid max-w-3xl grid-cols-2 gap-x-6 gap-y-4 border-y border-hairline py-5 sm:grid-cols-4",
+                    class: "mt-8 grid max-w-3xl grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-4",
                     aria_label: ui.project_at_a_glance,
                     for fact in technology.facts {
                         div {
@@ -74,11 +74,11 @@ pub fn TechnologyPage(slug: String) -> Element {
                     }
                 }
 
-                div { class: "mt-16 border-t border-hairline",
+                div { class: "mt-16",
                     for section in technology.sections {
                         section {
                             key: "{section.title}",
-                            class: "grid gap-4 border-b border-hairline py-10 lg:grid-cols-[0.28fr_0.72fr] lg:gap-12",
+                            class: "grid gap-4 py-8 lg:grid-cols-[0.28fr_0.72fr] lg:gap-12",
                             h2 { class: "font-display text-2xl leading-tight text-ink", "{section.title}" }
                             div {
                                 p { class: "max-w-2xl text-base leading-relaxed text-muted", "{section.body}" }
@@ -100,7 +100,7 @@ pub fn TechnologyPage(slug: String) -> Element {
                 }
 
                 section {
-                    class: "mt-12 border-t border-hairline pt-10",
+                    class: "mt-16",
                     aria_labelledby: "technology-related-title",
                     h2 {
                         id: "technology-related-title",

@@ -21,19 +21,19 @@ pub fn RelatedNotes(ids: Vec<String>) -> Element {
 
     rsx! {
         section {
-            class: "mt-12 border-t border-hairline pt-10",
+            class: "mt-16",
             aria_labelledby: "related-notes-title",
             h2 {
                 id: "related-notes-title",
                 class: "font-display text-2xl text-ink",
                 "{ui.related_notes}"
             }
-            div { class: "mt-4 border-y border-hairline",
+            div { class: "mt-4 grid gap-2",
                 for note in notes {
                     Link {
                         key: "{note.id}",
                         to: format!("/notes/{}", note.id),
-                        class: "group flex items-start justify-between gap-6 border-b border-hairline py-5 last:border-0",
+                        class: "group flex items-start justify-between gap-6 py-4",
                         span { class: "font-display text-xl leading-tight text-ink transition-colors duration-150 group-hover:text-rust",
                             "{note.title}"
                         }

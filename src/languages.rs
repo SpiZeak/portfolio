@@ -1,9 +1,10 @@
 //! Codebase language coverage per project.
 //!
 //! Percentages are the share of non-blank source lines in each project's
-//! tracked source files. Generated data files, lockfiles, and test fixtures
-//! are excluded so a single seeded price list or generated type dump does not
-//! dominate the bar. Projects without a local checkout have no entry.
+//! tracked source files. Generated data files, lockfiles, test fixtures, and
+//! vendored assets are excluded so a single seeded price list or generated
+//! type dump does not dominate the bar. Client themes count only the main
+//! theme built for the site. Projects without a local checkout have no entry.
 
 /// One language's share of a codebase.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -106,6 +107,29 @@ pub const PROJECT_LANGUAGES: &[ProjectLanguages] = &[
         shares: &[lang("HTML", 56), lang("CSS", 44)],
     },
     ProjectLanguages {
+        slug: "fagelskyddsgruppen",
+        shares: &[lang("PHP", 60), lang("SCSS", 33), lang("JavaScript", 7)],
+    },
+    ProjectLanguages {
+        slug: "sveriges-tamfagelforening",
+        shares: &[
+            lang("SCSS", 50),
+            lang("PHP", 36),
+            lang("JavaScript", 13),
+            lang("CSS", 1),
+        ],
+    },
+    ProjectLanguages {
+        slug: "ninjatay",
+        shares: &[
+            lang("PHP", 80),
+            lang("SCSS", 11),
+            lang("CSS", 4),
+            lang("HTML", 4),
+            lang("JavaScript", 1),
+        ],
+    },
+    ProjectLanguages {
         slug: "embedded-rust",
         shares: &[
             lang("Rust", 89),
@@ -129,19 +153,22 @@ pub fn for_slug(slug: &str) -> Option<&'static [LanguageShare]> {
         .map(|entry| entry.shares)
 }
 
-/// Bar colour for a language segment, kept inside the warm editorial palette.
+/// Bar colour. Rust keeps the site accent, TypeScript and JavaScript share a
+/// second warm tone, and the rest use a neutral ramp so the bar reads as
+/// hierarchy rather than a rainbow.
 pub fn color(share: LanguageShare) -> &'static str {
     match share.language {
         Some("Rust") => "#d97745",
-        Some("TypeScript") => "#8aa1ba",
-        Some("JavaScript") => "#e6a36f",
-        Some("HTML") => "#c2704e",
-        Some("CSS") => "#7d9a83",
-        Some("SQL") => "#b49a67",
-        Some("Python") => "#7c9aa3",
-        Some("Shell") => "#9a8c7d",
-        Some("Dockerfile") => "#7f8796",
-        _ => "#5c544b",
+        Some("TypeScript") | Some("JavaScript") => "#e6a36f",
+        Some("HTML") => "#b6aa9c",
+        Some("PHP") => "#9a8c7d",
+        Some("SCSS") => "#7d766d",
+        Some("CSS") => "#8d8174",
+        Some("Python") => "#a89a86",
+        Some("SQL") => "#6f6459",
+        Some("Shell") => "#5f564d",
+        Some("Dockerfile") => "#5c544b",
+        _ => "#4a423b",
     }
 }
 

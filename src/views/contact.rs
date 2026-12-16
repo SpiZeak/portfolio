@@ -33,8 +33,8 @@ pub fn ContactPage() -> Element {
                         ],
                     }
 
-                    div { class: "border-y border-hairline",
-                        div { class: "border-b border-hairline py-8",
+                    div { class: "grid gap-10",
+                        div {
                             p { class: "text-sm text-dim", "{ui.email}" }
                             a {
                                 href: "mailto:{site.email}",
@@ -44,7 +44,7 @@ pub fn ContactPage() -> Element {
                             }
                         }
 
-                        div { class: "border-b border-hairline py-8",
+                        div {
                             p { class: "text-sm text-dim", "{ui.contact_consulting}" }
                             div { class: "mt-5 grid gap-5 sm:grid-cols-[0.28fr_0.72fr] sm:gap-6",
                                 div {
@@ -83,16 +83,16 @@ pub fn ContactPage() -> Element {
                             }
                         }
 
-                        div { class: "py-8",
+                        div {
                             p { class: "text-sm text-dim", "{ui.contact_elsewhere}" }
-                            div { class: "mt-4 border-t border-hairline",
+                            div { class: "mt-3 grid gap-2",
                                 for link in locale.connect_links {
                                     a {
                                         key: "{link.label}",
                                         href: "{link.href}",
                                         target: "_blank",
                                         rel: "noopener noreferrer",
-                                        class: "group grid gap-2 border-b border-hairline py-5 last:border-0 sm:grid-cols-[0.28fr_0.72fr] sm:gap-6",
+                                        class: "group grid gap-2 py-3 sm:grid-cols-[0.28fr_0.72fr] sm:gap-6",
                                         span { class: "text-sm text-dim", "{link.label}" }
                                         div {
                                             div { class: "flex items-baseline justify-between gap-4",

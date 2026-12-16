@@ -135,7 +135,7 @@ pub fn SketchMcpCaseStudy() -> Element {
 
     rsx! {
         section {
-            class: "mt-14 border-t border-hairline pt-10",
+            class: "mt-16",
             aria_labelledby: "sketch-mcp-architecture-title",
             h2 {
                 id: "sketch-mcp-architecture-title",
@@ -164,7 +164,7 @@ pub fn SketchMcpCaseStudy() -> Element {
                     }
                 }
 
-                div { class: "mt-8 border-t border-hairline pt-6",
+                div { class: "mt-8",
                     p { class: "text-xs uppercase tracking-[0.18em] text-dim", "{tools_heading}" }
                     div { class: "mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-5",
                         for (title, detail) in tools {
@@ -176,7 +176,7 @@ pub fn SketchMcpCaseStudy() -> Element {
                     }
                 }
 
-                div { class: "mt-8 grid gap-6 border-t border-hairline pt-6 sm:grid-cols-[auto_1fr] sm:items-center",
+                div { class: "mt-8 grid gap-6 sm:grid-cols-[auto_1fr] sm:items-center",
                     div { class: "flex justify-center",
                         img {
                             src: RENDER,

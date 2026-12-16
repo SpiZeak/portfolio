@@ -42,6 +42,9 @@ pub fn WorkIndex() -> Element {
                 ProjectList {
                     projects,
                     show_filters: true,
+                    show_result: false,
+                    show_subtitle: false,
+                    show_status: false,
                 }
             }
         }

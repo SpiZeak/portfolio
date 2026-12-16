@@ -28,7 +28,7 @@ pub fn Home() -> Element {
         section {
             id: "work",
             "aria-labelledby": "work-heading",
-            class: "border-t border-hairline py-20 sm:py-28",
+            class: "py-20 sm:py-28",
             div { class: "mx-auto max-w-[1200px] px-6 sm:px-8 lg:px-12",
                 SectionHeader {
                     id: Some("work-heading".to_string()),
@@ -46,7 +46,7 @@ pub fn Home() -> Element {
             }
         }
 
-        section { id: "notes", "aria-labelledby": "notes-heading", class: "border-t border-hairline py-20 sm:py-28",
+        section { id: "notes", "aria-labelledby": "notes-heading", class: "py-20 sm:py-28",
             div { class: "mx-auto max-w-[1200px] px-6 sm:px-8 lg:px-12",
                 SectionHeader {
                     id: Some("notes-heading".to_string()),
@@ -63,7 +63,7 @@ pub fn Home() -> Element {
             }
         }
 
-        section { id: "connect", "aria-labelledby": "connect-heading", class: "border-t border-hairline py-20 sm:py-28",
+        section { id: "connect", "aria-labelledby": "connect-heading", class: "py-20 sm:py-28",
             div { class: "mx-auto max-w-[1200px] px-6 sm:px-8 lg:px-12",
                 div { class: "grid gap-12 lg:grid-cols-[0.36fr_0.64fr] lg:gap-16",
                     SectionHeader {
@@ -71,7 +71,7 @@ pub fn Home() -> Element {
                         title: locale.connect_section.title.to_string(),
                         intro: locale.connect_section.intro.to_string(),
                     }
-                    div { class: "border-y border-hairline py-8",
+                    div {
                         p { class: "text-xs uppercase tracking-[0.18em] text-dim", "{ui.email}" }
                         a {
                             href: "mailto:{site.email}",

@@ -83,7 +83,7 @@ fn GalleryItem(
                 },
                 DeviceFrame { shot, alt: alt.clone(), priority }
             }
-            figcaption { class: "mt-3 flex items-baseline justify-between gap-3 border-t border-hairline pt-2 text-xs text-dim",
+            figcaption { class: "mt-3 flex items-baseline justify-between gap-3 text-xs text-dim",
                 span { "{shot.device.label(locale.lang)}" }
                 span { "{shot.device.viewport()}" }
             }

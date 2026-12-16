@@ -62,7 +62,7 @@ pub fn EleztaArchitecture() -> Element {
 
     rsx! {
         section {
-            class: "mt-14 border-t border-hairline pt-10",
+            class: "mt-16",
             aria_labelledby: "architecture-title",
             h2 {
                 id: "architecture-title",

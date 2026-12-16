@@ -25,12 +25,12 @@ pub fn NotesList(
     };
 
     rsx! {
-        div { class: "border-y border-hairline",
+        div { class: "grid gap-2",
             for note in visible {
                 Link {
                     key: "{note.id}",
                     to: format!("/notes/{}", note.id),
-                    class: "group flex items-start justify-between gap-6 border-b border-hairline py-6 last:border-0",
+                    class: "group flex items-start justify-between gap-6 py-4",
                     span { class: "min-w-0",
                         h3 { class: "block font-display text-2xl leading-tight text-ink transition-colors duration-150 group-hover:text-rust",
                             "{note.title}"

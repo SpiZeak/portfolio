@@ -105,7 +105,7 @@ pub fn DevWpCaseStudy() -> Element {
             }
         }
 
-        div { class: "mt-12 border-t border-hairline pt-8",
+        div { class: "mt-16",
             h2 { class: "font-display text-2xl text-ink", "{ui.migration_heading}" }
             p { class: "mt-3 max-w-3xl text-base leading-relaxed text-muted", "{devwp.migration_note}" }
         }

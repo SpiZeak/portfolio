@@ -67,20 +67,20 @@ pub fn AboutPage() -> Element {
                             decoding: "async",
                             class: "aspect-square w-full border border-hairline object-cover",
                         }
-                        figcaption { class: "mt-4 flex items-baseline justify-between gap-4 border-t border-hairline pt-3",
+                        figcaption { class: "mt-3 flex items-baseline justify-between gap-4",
                             span { class: "text-sm text-ink", "{site.name}" }
                             span { class: "text-xs text-dim", "{site.handle}" }
                         }
                     }
                 }
 
-                div { class: "mt-14 grid gap-12 border-t border-hairline pt-10 lg:grid-cols-[0.32fr_0.68fr] lg:items-start lg:gap-x-16",
+                div { class: "mt-16 grid gap-12 lg:grid-cols-[0.32fr_0.68fr] lg:items-start lg:gap-x-16",
                     aside { class: "order-2 lg:order-1 lg:sticky lg:top-28",
                         dl {
                             for fact in bio.facts {
                                 div {
                                     key: "{fact.label}",
-                                    class: "flex items-baseline justify-between gap-6 border-b border-hairline py-3.5",
+                                    class: "flex items-baseline justify-between gap-6 py-3",
                                     dt { class: "text-xs uppercase tracking-[0.16em] text-dim", "{fact.label}" }
                                     dd { class: "text-right text-sm text-ink", "{fact.value}" }
                                 }

@@ -14,11 +14,11 @@ pub fn GroupsList() -> Element {
     let ui = locale.ui;
 
     rsx! {
-        div { class: "border-t border-hairline",
+        div {
             for group in locale.groups {
                 article {
                     key: "{group.name}",
-                    class: "grid gap-8 border-b border-hairline py-10 last:border-0 sm:py-14 lg:grid-cols-[0.34fr_0.66fr] lg:gap-16",
+                    class: "grid gap-8 py-10 sm:py-14 lg:grid-cols-[0.34fr_0.66fr] lg:gap-16",
                     header {
                         div { class: "flex items-start gap-4",
                             if let Some(logo) = logos::for_group(group.name) {

@@ -38,7 +38,7 @@ pub fn ToolboxPage() -> Element {
         }
 
         section {
-            class: "border-t border-hairline py-20 sm:py-28",
+            class: "py-20 sm:py-28",
             "aria-labelledby": "deep-dives-title",
             div { class: "mx-auto max-w-[1200px] px-6 sm:px-8 lg:px-12",
                 h2 {
@@ -57,7 +57,7 @@ pub fn ToolboxPage() -> Element {
 
         section {
             id: "notes",
-            class: "scroll-mt-24 border-t border-hairline py-20 sm:py-28",
+            class: "scroll-mt-24 py-20 sm:py-28",
             "aria-labelledby": "notes-title",
             div { class: "mx-auto max-w-[1200px] px-6 sm:px-8 lg:px-12",
                 SectionHeader {

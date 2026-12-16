@@ -54,19 +54,19 @@ pub fn NotePage(id: String) -> Element {
 
                 if !related.is_empty() {
                     section {
-                        class: "mt-16 border-t border-hairline pt-10",
+                        class: "mt-16",
                         aria_labelledby: "related-work-title",
                         h2 {
                             id: "related-work-title",
                             class: "font-display text-2xl text-ink",
                             "{ui.related_work}"
                         }
-                        div { class: "mt-4 border-y border-hairline",
+                        div { class: "mt-4 grid gap-2",
                             for project in related {
                                 Link {
                                     key: "{project.slug}",
                                     to: format!("/work/{}", project.slug),
-                                    class: "group flex items-start justify-between gap-6 border-b border-hairline py-5 last:border-0",
+                                    class: "group flex items-start justify-between gap-6 py-4",
                                     span {
                                         span { class: "block font-display text-xl leading-tight text-ink transition-colors duration-150 group-hover:text-rust",
                                             "{project.title}"
